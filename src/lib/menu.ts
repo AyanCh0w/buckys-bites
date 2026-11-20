@@ -95,6 +95,7 @@ export function kitchenDishSections(
 export function browsingCatalog(
   catalog: Catalog,
   dietary: string[] = [],
+  screen: "menu" | "home" = "menu",
 ): Catalog {
   const stations = catalog.stations.filter((station) =>
     visibleKitchens.has(kitchenKey(station.name)),
@@ -110,7 +111,10 @@ export function browsingCatalog(
   return {
     ...catalog,
     stations,
-    offerings: preferredOfferings(catalog, offerings, dietary),
+    offerings:
+      screen === "home" || dietary.length
+        ? preferredOfferings(catalog, offerings, dietary)
+        : offerings,
     services: catalog.services.filter(
       (service) =>
         serviceIds.has(service.id) ||

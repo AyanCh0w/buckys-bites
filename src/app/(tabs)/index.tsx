@@ -35,7 +35,7 @@ export default function Home() {
     syncError,
   } = useApp();
   const catalog = useMemo(
-    () => browsingCatalog(fullCatalog, data.profile.dietary),
+    () => browsingCatalog(fullCatalog, data.profile.dietary, "home"),
     [fullCatalog, data.profile.dietary],
   );
   const [now, setNow] = useState(new Date());

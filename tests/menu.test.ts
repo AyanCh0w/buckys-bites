@@ -104,6 +104,41 @@ test("published station pairs follow the saved meal preference", () => {
   ]);
 });
 
+test("unfiltered Menu keeps both November 20 lunch variants while Home defaults to meat", () => {
+  const model = catalog as Catalog;
+  const date = "2026-11-20";
+  const menu = browsingCatalog(model);
+  const lunchIds = new Set(
+    menu.services
+      .filter((s) => s.service_date === date && s.name === "Lunch")
+      .map((s) => s.id),
+  );
+  const versions = new Set(
+    menu.offerings
+      .filter((o) => o.is_listed && lunchIds.has(o.menu_service_id))
+      .map((o) => o.food_version_id),
+  );
+  const menuNames = menu.foods
+    .filter((f) => versions.has(f.id))
+    .map((f) => f.name);
+  const home = dailyStationMenus(model, date, "Lunch", []);
+  for (const [index, meat, plant] of [
+    [
+      0,
+      "Korean Style Chicken Noodle Stir Fry",
+      "Korean Style Impossible Noodle Stir Fry",
+    ],
+    [1, "Pork Belly Bao Buns", "Lemongrass Tofu Bao Buns"],
+  ] as const) {
+    assert.ok(menuNames.includes(meat));
+    assert.ok(menuNames.includes(plant));
+    assert.deepEqual(
+      home[index].options.map(({ food }) => food.name),
+      [meat],
+    );
+  }
+});
+
 test("only a listed counterpart in the same service, station and section can replace an offering", () => {
   const base = catalog as Catalog;
   const station = base.stations.find((s) => s.name === "The Spice Market")!;
