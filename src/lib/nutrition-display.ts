@@ -1,4 +1,5 @@
 import { formatAmount } from "./domain";
+import { foodAmount, nutritionFields } from "./nutrition-values";
 import type { Food, FoodLog, Nutrient } from "./types";
 
 export function isEstimatedNutrient(food: Food, factKey: string) {
@@ -56,6 +57,11 @@ export function roundedNutritionFacts(
 export function foodNutritionFacts(food: Food): PublishedNutrition {
   const estimates = food.estimated_nutrition?.nutrients;
   const facts = { ...estimates, ...food.published_nutrition };
+  for (const [field, key, unit, label] of nutritionFields) {
+    if (nutrientValue(facts[key]?.value) != null) continue;
+    const value = foodAmount(food, field, key, unit);
+    if (value != null) facts[key] = { value: String(value), unit, label };
+  }
   return estimates || food.nutrition_source === "estimated"
     ? roundedNutritionFacts(facts, estimates)
     : facts;

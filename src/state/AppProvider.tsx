@@ -21,6 +21,10 @@ import {
   type AccountWrite,
 } from "./account-mutations";
 import { menuNutrition } from "../lib/menu-nutrition";
+import {
+  loggedFoodNutrition,
+  withCatalogNutrition,
+} from "../lib/catalog-nutrition";
 import snapshot from "../data/catalog.json";
 import { withCampusMenus } from "../lib/campus-catalog";
 import { supabase } from "../lib/supabase";
@@ -167,10 +171,23 @@ async function selectAll(table: string, columns = "*", orderBy = "id") {
 export function AppProvider({ children }: React.PropsWithChildren) {
   const [sourceCatalog, setCatalog] = useState<Catalog>(snapshot as Catalog);
   const catalog = useMemo(
-    () => withBurgerBreadOptions(withCampusMenus(sourceCatalog)),
+    () =>
+      withCatalogNutrition(
+        withBurgerBreadOptions(withCampusMenus(sourceCatalog)),
+      ),
     [sourceCatalog],
   );
-  const [data, renderData] = useState<AppData>(initial);
+  const [storedData, renderData] = useState<AppData>(initial);
+  const data = useMemo(
+    () => ({
+      ...storedData,
+      logs: storedData.logs.map((log) => ({
+        ...log,
+        food: loggedFoodNutrition(log, catalog),
+      })),
+    }),
+    [storedData, catalog],
+  );
   const [account] = useState(() => new AccountMutations(initial, renderData));
   const setData = account.update;
   const [reviewDraft, setReviewDraft] = useState<ReviewDraft | null>(null);

@@ -64,7 +64,8 @@ export function initialSize(offering?: Offering, requested?: string) {
   const sizes = offering?.serving_options ?? [];
   return (
     sizes.find((size) => size.label === requested)?.label ??
-    sizes.find((size) => size.published_serving)?.label
+    sizes.find((size) => size.published_serving)?.label ??
+    sizes[0]?.label
   );
 }
 

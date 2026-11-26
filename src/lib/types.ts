@@ -24,6 +24,7 @@ export type NutritionEstimate = {
 };
 export type Food = Nutrition & {
   id: string;
+  content_hash?: string;
   food_item_id: string;
   name: string;
   description: string | null;

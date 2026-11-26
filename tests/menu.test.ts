@@ -508,10 +508,10 @@ test("menu selections preview published ingredients, add-ons and partial meals",
   );
 
   const latte = select("Iced Latte", ["Add Vanilla Cold Foam"], "16 fl oz");
-  assert.equal(latte.calories_kcal, 130);
-  assert.ok(latte.incomplete_nutrients?.includes("calories_kcal"));
+  assert.equal(latte.calories_kcal, 250);
+  assert.deepEqual(latte.incomplete_nutrients, []);
   assert.deepEqual(
     nutritionTotals([{ food: latte, servings: 2 } as FoodLog]).calories_kcal,
-    { value: 260, missing: 1 },
+    { value: 500, missing: 0 },
   );
 });

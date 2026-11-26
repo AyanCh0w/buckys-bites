@@ -11,6 +11,7 @@ import {
 import { useApp } from "../../state/AppProvider";
 import { displayName } from "../../lib/domain";
 import { ingredientNutrition } from "../../lib/menu";
+import { componentNutrition } from "../../lib/component-nutrition";
 import { roundedNutritionFacts } from "../../lib/nutrition-display";
 
 export default function IngredientDetail() {
@@ -20,8 +21,8 @@ export default function IngredientDetail() {
   const ingredient = catalog.components.find((c) => c.id === id);
   const published = ingredient ? ingredientNutrition(ingredient) : null;
   const estimate = ingredient?.estimated_nutrition;
-  const facts =
-    published ?? (estimate && roundedNutritionFacts(estimate.nutrients));
+  const resolved = ingredient ? componentNutrition(ingredient) : null;
+  const facts = resolved && roundedNutritionFacts(resolved, estimate?.nutrients ?? {});
   const serving = published?.servingSize;
   return (
     <FixedScreen back title="">

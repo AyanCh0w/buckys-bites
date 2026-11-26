@@ -247,7 +247,7 @@ test("estimates round for display after serving calculations and preserve publis
     "5",
   );
   assert.equal(formatAmount(food.protein_g, 2, estimated), "5");
-  assert.equal(menuNutritionNote(food), undefined);
+  assert.equal(menuNutritionNote(food), "Estimated nutrition.");
   assert.equal(
     foodNutritionFacts({
       ...food,
@@ -261,5 +261,5 @@ test("estimates round for display after serving calculations and preserve publis
     published_nutrition: nutrients,
   };
   assert.equal(foodNutritionFacts(customized).proteinContent.value, "2");
-  assert.equal(menuNutritionNote(customized), undefined);
+  assert.equal(menuNutritionNote(customized), "Estimated nutrition.");
 });

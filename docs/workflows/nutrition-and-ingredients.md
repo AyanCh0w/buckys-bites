@@ -23,3 +23,11 @@ With no date arguments, the script uses the current date in America/Los_Angeles.
 4. Spot-check representative prepared dishes, beverages, variant sizes, and records with missing data against the site's “nutrition + ingredients” panels. Keep scope explicit when reporting coverage. A single run can collect available menus. Seasonal items, future rotations and historical pages the site no longer serves require additional dated runs or archived source pages.
 
 The fetcher updates a café-date snapshot after a successful read and leaves its last saved snapshot available if a later fetch errors. Saving a successful snapshot for a newer date adds to the catalog. The collector does not generate images.
+
+## Serving estimates in the app
+
+The app scales all known nutrients when a diner changes a drink size, scoop count, or measured food portion. It prefers the explicitly published size or documented reference volume. Legacy campus drink panels that label cup volume as `oz` can supply the reference for `fl oz` choices. Other food portions use compatible weights or counts. Add-ons contribute once; removed default ingredients are subtracted from the base recipe.
+
+Published facts remain intact. Values such as `< 1 g` supply a midpoint estimate for numeric totals while retaining the original label. Ingredient estimates use the published portion, or the median comparable portion in the same option group; an ingredient with no comparable portion uses its documented reference serving. Missing milk-replacement quantities and unsupported sizes retain the standard recipe as an explicitly partial estimate. Facts with no usable reference remain unavailable, rather than being treated as zero.
+
+The app calculator and the immutable food-log calculation are covered by matching database regression tests. Deploy `supabase/migrations/20261126110000_menu_nutrition_scaling.sql` with this change so new saved logs carry the same values as the preview. Existing configured logs can recover their estimates in the app while their original recipe and selected options remain available.
