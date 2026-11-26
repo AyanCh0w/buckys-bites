@@ -16,6 +16,7 @@ import {
 } from "../../components/ui";
 import { assets } from "../../data/assets";
 import { BuckyRating, FoodImage } from "../../components/Food";
+import { AddFoodButton } from "../../components/add-food-button";
 import {
   NutritionSummary,
   NutritionDetails,
@@ -23,6 +24,7 @@ import {
 import { MenuOptions } from "../../components/MenuOptions";
 import { IngredientRow } from "../../components/ingredient-row";
 import { ReviewCard } from "../../components/ReviewCard";
+import { ReviewButton } from "../../components/review-button";
 import {
   ScrollEdgeFade,
   ScrollUnderBar,
@@ -164,9 +166,8 @@ export default function DishDetail() {
         initialInset={60}
         bar={
           <View style={{ paddingHorizontal: 24, paddingTop: 10 }}>
-            <Button
+            <AddFoodButton
               title="Add to today’s food"
-              icon="add"
               onPress={() => {
                 router.push({
                   pathname: "/log",
@@ -294,11 +295,7 @@ export default function DishDetail() {
               <View style={s.inset}>
                 <View style={{ alignItems: "flex-end", marginTop: 8 }}>
                   {session ? (
-                    <Tap onPress={openReview}>
-                      <T style={s.link}>
-                        {recentReview ? "Edit review" : "Write a review"}
-                      </T>
-                    </Tap>
+                    <ReviewButton onPress={openReview} title={recentReview ? "Edit review" : "Write a review"} />
                   ) : (
                     <T style={s.caption}>Log this dish to write a review.</T>
                   )}

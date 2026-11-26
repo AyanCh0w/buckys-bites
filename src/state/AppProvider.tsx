@@ -32,8 +32,18 @@ import { accountSession } from "../lib/account-auth";
 import { previewAccountEnabled } from "../lib/config";
 import { avatarId, isAvatarId } from "../lib/avatars";
 import { DEFAULT_STARRED_KITCHENS } from "../lib/menu";
-import { withBurgerBreadOptions } from "../lib/menu-options";
+import {
+  validMenuSelection,
+  withBurgerBreadOptions,
+} from "../lib/menu-options";
+import { validateFoodLog } from "../lib/food-log";
 import { goalsForProfile } from "../lib/nutrition-goals";
+import {
+  defaultHomeLayout,
+  normalizeHomeLayout,
+  type HomeLayout,
+} from "../lib/home-layout";
+import { normalizePreferences } from "../lib/preferences";
 import {
   applyReviewVote,
   campusDate,
@@ -72,10 +82,12 @@ const initial: AppData = {
 const LOCAL_KEY = "buckys-bites:profile-preview:v1";
 const INTRO_KEY = "buckys-bites:intro:v1";
 const DIETARY_KEY = "buckys-bites:dietary:v1";
+const HOME_KEY = "buckys-bites:home-layout:v1";
 const LEGACY_STARS_KEY = "buckys-bites:starred-kitchens:v1";
 const CATALOG_KEY = "buckys-bites:catalog:v3";
 type Toast = {
   message: string;
+  tone?: "info" | "success" | "error";
   action?: string;
   actionHaptic?: HapticCue;
   onAction?: () => void | Promise<void>;
@@ -99,6 +111,8 @@ type AppContext = {
   introComplete: boolean | null;
   finishIntro: () => Promise<void>;
   profileStatus: ProfileStatus;
+  homeLayoutStatus: ProfileStatus;
+  saveHomeLayout: (layout: HomeLayout) => Promise<void>;
   refreshProfile: () => Promise<void>;
   catalog: Catalog;
   data: AppData;
@@ -120,6 +134,7 @@ type AppContext = {
     meal: string,
     eatenAt?: string,
     selection?: MenuSelection,
+    servings?: number,
   ) => string;
   updateLog: (id: string, servings: number, meal: string) => void;
   deleteLog: (id: string, reviewId?: string, undo?: boolean) => void;
@@ -132,8 +147,8 @@ type AppContext = {
   ) => void;
   deleteReview: (id: string) => void;
   vote: (review: Review, direction: 1 | -1) => void;
-  saveMealPreferences: (dietary: string[]) => void;
-  saveProfile: (changes: PublicProfile | Preferences) => void;
+  saveMealPreferences: (dietary: string[]) => Promise<void>;
+  saveProfile: (changes: PublicProfile | Preferences) => Promise<void>;
   toggleKitchenStar: (key: string) => void;
   report: (id: string, reason: string) => void;
   requestAccountDeletion: () => void;
@@ -195,6 +210,8 @@ export function AppProvider({ children }: React.PropsWithChildren) {
   const [session, setSession] = useState<Session | null>(null);
   const [local, setLocal] = useState(false);
   const [ready, setReady] = useState(false);
+  const [homeLayoutReady, setHomeLayoutReady] = useState(false);
+  const guestHomeLayout = useRef(defaultHomeLayout());
   const [introComplete, setIntroComplete] = useState<boolean | null>(null);
   useEffect(() => {
     let alive = true;
@@ -253,8 +270,7 @@ export function AppProvider({ children }: React.PropsWithChildren) {
     const timeout = setTimeout(() => controller.abort(), 15000);
     try {
       let preferences: Partial<Profile> | null;
-      let publicProfile: Pick<Profile, "display_name" | "avatar_id"> | null =
-        null;
+      let publicProfile: PublicProfile | null = null;
       if (userId === "local") {
         const saved = await AsyncStorage.getItem(LOCAL_KEY);
         preferences = saved ? JSON.parse(saved) : null;
@@ -333,10 +349,13 @@ export function AppProvider({ children }: React.PropsWithChildren) {
         ...d,
         profile: {
           ...initial.profile,
-          ...(userId === "local" ? { dietary: d.profile.dietary } : {}),
-          ...preferences,
-          goals: goalsForProfile(preferences),
-          goals_initialized: true,
+          ...normalizePreferences(preferences),
+          ...(userId === "local" && !Array.isArray(preferences?.dietary)
+            ? { dietary: d.profile.dietary }
+            : {}),
+          ...(userId === "local" && preferences?.home_layout == null
+            ? { home_layout: guestHomeLayout.current }
+            : {}),
           display_name:
             publicProfile?.display_name ??
             preferences?.display_name ??
@@ -473,13 +492,34 @@ export function AppProvider({ children }: React.PropsWithChildren) {
       supabase.auth.getSession(),
       AsyncStorage.getItem(CATALOG_KEY),
       AsyncStorage.getItem(DIETARY_KEY),
+      AsyncStorage.getItem(HOME_KEY).catch(() => null),
     ])
-      .then(([auth, cache, dietary]) => {
+      .then(([auth, cache, dietary, home]) => {
         if (!alive) return;
+        if (home) {
+          try {
+            guestHomeLayout.current = normalizeHomeLayout(JSON.parse(home));
+          } catch {}
+        }
+        if (!identity.current || identity.current === "local")
+          setData((d) =>
+            applyProfile(d, null, { home_layout: guestHomeLayout.current }),
+          );
+        setHomeLayoutReady(true);
         if (cache) {
           try {
             const parsed = JSON.parse(cache);
-            if (Array.isArray(parsed.foods) && Array.isArray(parsed.services))
+            if (
+              [
+                "foods",
+                "services",
+                "offerings",
+                "cafes",
+                "stations",
+                "components",
+                "links",
+              ].every((key) => Array.isArray(parsed?.[key]))
+            )
               setCatalog((current) =>
                 current === snapshot
                   ? { ...parsed, images: snapshot.images }
@@ -511,6 +551,7 @@ export function AppProvider({ children }: React.PropsWithChildren) {
       })
       .catch(() => {
         if (alive) {
+          setHomeLayoutReady(true);
           if (!receivedAuthEvent && previewAccountEnabled) setLocal(true);
           setReady(true);
         }
@@ -534,7 +575,13 @@ export function AppProvider({ children }: React.PropsWithChildren) {
           identity.current = nextSession?.user.id ?? null;
           setLoadedProfile(null);
           setReviewDraft(null);
-          account.reset(initial);
+          account.reset({
+            ...initial,
+            profile: {
+              ...initial.profile,
+              home_layout: guestHomeLayout.current,
+            },
+          });
         }
       },
     );
@@ -572,18 +619,16 @@ export function AppProvider({ children }: React.PropsWithChildren) {
       throw new Error(
         "Your account is changing. Please try again in a moment.",
       );
-    account.enqueue(
+    return account.enqueue(
       {
         ...write,
         failed: (error) => {
           playHaptic("error");
           const detail = error instanceof Error ? error.message : "";
-          notify(
-            detail ? `${failure} ${detail}` : failure,
-            recoverDraft
-              ? { action: "Edit", onAction: recoverDraft }
-              : undefined,
-          );
+          notify(detail ? `${failure} ${detail}` : failure, {
+            tone: "error",
+            ...(recoverDraft ? { action: "Edit", onAction: recoverDraft } : {}),
+          });
         },
       },
       () => {
@@ -624,15 +669,10 @@ export function AppProvider({ children }: React.PropsWithChildren) {
     meal,
     eatenAt = new Date().toISOString(),
     selection,
+    servings = 1,
   ) => {
     if (!session) throw new Error("Sign in to save your food online.");
-    const time = Date.parse(eatenAt);
-    if (
-      !Number.isFinite(time) ||
-      time > Date.now() ||
-      time < Date.now() - 30 * 86400000
-    )
-      throw new Error("Choose an eating time in the past 30 days.");
+    validateFoodLog(servings, meal, eatenAt);
     const id = temporaryId();
     const offering =
       selection &&
@@ -641,6 +681,11 @@ export function AppProvider({ children }: React.PropsWithChildren) {
       );
     if (selection && !offering)
       throw new Error("This dish option is unavailable.");
+    if (
+      selection &&
+      !validMenuSelection(offering, selection.size, selection.choices)
+    )
+      throw new Error("Choose a valid size and the required dish options.");
     const log: FoodLog = {
       id,
       user_id: session.user.id,
@@ -648,7 +693,7 @@ export function AppProvider({ children }: React.PropsWithChildren) {
       eaten_at: eatenAt,
       local_date: campusDate(eatenAt),
       meal_label: meal,
-      servings: 1,
+      servings,
       food: selection
         ? menuNutrition(
             food,
@@ -668,7 +713,7 @@ export function AppProvider({ children }: React.PropsWithChildren) {
         ),
       },
     };
-    const details = { p_servings: 1, p_meal: meal, p_eaten_at: eatenAt };
+    const details = { p_servings: servings, p_meal: meal, p_eaten_at: eatenAt };
     enqueue(
       {
         temporaryId: id,
@@ -695,8 +740,7 @@ export function AppProvider({ children }: React.PropsWithChildren) {
   };
   const updateLog: AppContext["updateLog"] = (id, servings, meal) => {
     if (!session) throw new Error("Sign in to update your food log.");
-    if (!(servings > 0 && servings <= 100))
-      throw new Error("Enter a valid portion.");
+    validateFoodLog(servings, meal);
     enqueue(
       {
         apply: (d) => ({
@@ -892,7 +936,7 @@ export function AppProvider({ children }: React.PropsWithChildren) {
       throw new Error("Load your saved preferences before editing.");
     const apply = (d: AppData) => applyProfile(d, userId, patch(d.profile));
     profileRequest.current++;
-    enqueue(
+    return enqueue(
       {
         apply,
         persist: async (confirmed) => {
@@ -930,7 +974,22 @@ export function AppProvider({ children }: React.PropsWithChildren) {
         throw new Error("Choose one of the eight Bucky avatars.");
       changes = { ...changes, display_name: changes.display_name.trim() };
     }
-    changeProfile(() => changes);
+    return changeProfile(() => changes);
+  };
+  const saveHomeLayout: AppContext["saveHomeLayout"] = (layout) => {
+    const home_layout = normalizeHomeLayout(layout);
+    if (userId) return saveProfile({ home_layout });
+    if (!homeLayoutReady) throw new Error("Your homepage is still loading.");
+    return enqueue(
+      {
+        apply: (d) => applyProfile(d, null, { home_layout }),
+        persist: async () => {
+          await AsyncStorage.setItem(HOME_KEY, JSON.stringify(home_layout));
+          guestHomeLayout.current = home_layout;
+        },
+      },
+      "Couldn’t save your homepage.",
+    );
   };
   const toggleKitchenStar = (key: string) => {
     if (profileStatus !== "saved") return;
@@ -950,7 +1009,7 @@ export function AppProvider({ children }: React.PropsWithChildren) {
   const saveMealPreferences = (dietary: string[]) => {
     const selected = dietary.filter((x) => ["Vegetarian", "Vegan"].includes(x));
     if (userId) return saveProfile({ dietary: selected });
-    enqueue(
+    return enqueue(
       {
         apply: (d) => applyProfile(d, null, { dietary: selected }),
         persist: () =>
@@ -1024,6 +1083,14 @@ export function AppProvider({ children }: React.PropsWithChildren) {
         finishIntro,
         refreshProfile,
         profileStatus: signingOut ? "loading" : profileStatus,
+        homeLayoutStatus: signingOut
+          ? "loading"
+          : userId
+            ? profileStatus
+            : homeLayoutReady
+              ? "saved"
+              : "loading",
+        saveHomeLayout,
         saveMealPreferences,
         report,
         requestAccountDeletion,

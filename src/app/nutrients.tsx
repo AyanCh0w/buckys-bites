@@ -8,6 +8,7 @@ import { isDailyLimit } from "../lib/nutrition-goals";
 import { useApp } from "../state/AppProvider";
 import {
   campusDate,
+  isDateKey,
   dateLabel,
   formatAmount,
   NUTRIENTS,
@@ -16,7 +17,8 @@ import {
 
 export default function Nutrients() {
   const { colors, s } = useTheme();
-  const { date = campusDate() } = useLocalSearchParams<{ date?: string }>();
+  const { date: requestedDate } = useLocalSearchParams<{ date?: string }>();
+  const date = isDateKey(requestedDate) ? requestedDate : campusDate();
   const { data } = useApp();
   const logs = data.logs.filter((l) => l.local_date === date);
   const totals = nutritionTotals(logs);
@@ -37,7 +39,9 @@ export default function Nutrients() {
               <T style={{ fontSize: 17, flex: 1, marginLeft: 12 }}>{n.label}</T>
               <NutrientAmount
                 value={formatAmount(
-                  totals[n.key].value,
+                  logs.length > 0 && totals[n.key].missing === logs.length
+                    ? null
+                    : totals[n.key].value,
                   1,
                   totalIncludesEstimate(logs, n),
                 )}

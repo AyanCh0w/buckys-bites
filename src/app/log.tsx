@@ -6,10 +6,16 @@ import { Platform, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Redirect, useLocalSearchParams } from "expo-router";
 import { useApp } from "../state/AppProvider";
-import { Art, BackHeader, Button, Chip, T } from "../components/ui";
+import { Art, BackHeader, Button, Chip, Input, T } from "../components/ui";
+import { AddFoodButton } from "../components/add-food-button";
+import { MEALS, parseServings } from "../lib/food-log";
 import { MenuOptions } from "../components/MenuOptions";
 import { menuNutrition, menuNutritionNote } from "../lib/menu-nutrition";
-import { initialChoices, initialSize, validChoices } from "../lib/menu-options";
+import {
+  initialChoices,
+  initialSize,
+  validMenuSelection,
+} from "../lib/menu-options";
 import { FoodImage } from "../components/Food";
 import {
   currentMeal,
@@ -81,9 +87,11 @@ function FoodLogForm() {
   const size = sizeOverride ?? initialSize(offering, requestedSize);
   const choices = choiceOverride ?? initialChoices(offering, requestedChoices);
   const valid =
-    (!offering?.serving_options?.length || Boolean(size)) &&
-    validChoices(offering, choices);
-  const servings = previous?.servings ?? 1;
+    (!offeringId || Boolean(offering)) &&
+    validMenuSelection(offering, size, choices);
+  const [portion, setPortion] = useState<string>();
+  const portionText = portion ?? String(previous?.servings ?? 1);
+  const servings = parseServings(portionText);
   const [defaultPeriod] = useState(() =>
     ["Breakfast", "Lunch", "Dinner", "Dessert", "Snack"].includes(meal ?? "")
       ? meal!
@@ -124,8 +132,12 @@ function FoodLogForm() {
     submitted.current = true;
     setError("");
     try {
+      if (servings == null)
+        throw new Error(
+          "Enter a portion greater than 0 and no more than 100 servings.",
+        );
       if (previous) {
-        updateLog(previous.id, previous.servings, period);
+        updateLog(previous.id, servings, period);
         playHaptic("success");
         backOrReplace("/nutrition");
         notify("Food log updated");
@@ -137,6 +149,7 @@ function FoodLogForm() {
           offering && hasOptions
             ? { offering_id: offering.id, size, choices }
             : undefined,
+          servings,
         );
         playHaptic("addFood");
         backOrReplace("/nutrition");
@@ -158,6 +171,8 @@ function FoodLogForm() {
       contentInsetAdjustmentBehavior="automatic"
       style={{ flex: 1, backgroundColor: colors.paper }}
       keyboardShouldPersistTaps="handled"
+      automaticallyAdjustKeyboardInsets
+      keyboardDismissMode="on-drag"
       contentContainerStyle={{ paddingBottom: 24 }}
     >
       {Platform.OS !== "ios" && (
@@ -180,7 +195,7 @@ function FoodLogForm() {
               {displayName(food.name)}
             </T>
             <T style={[s.caption, { marginTop: 6 }]}>
-              1 serving
+              {servings ?? "—"} {servings === 1 ? "serving" : "servings"}
               {previous?.menu_selection?.size ||
               size ||
               food.serving_description
@@ -203,18 +218,59 @@ function FoodLogForm() {
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={{ gap: 8 }}
           >
-            {["Breakfast", "Lunch", "Dinner", "Dessert", "Snack"].map(
-              (value) => (
-                <Chip
-                  key={value}
-                  title={value}
-                  selected={period === value}
-                  onPress={() => setPeriod(value)}
-                />
-              ),
-            )}
+            {MEALS.map((value) => (
+              <Chip
+                key={value}
+                title={value}
+                selected={period === value}
+                onPress={() => setPeriod(value)}
+              />
+            ))}
           </ScrollView>
         </View>
+        <View style={{ gap: 12 }}>
+          <View style={[s.between, { gap: 12 }]}>
+            <View style={{ flex: 1 }}>
+              <T style={{ fontWeight: "600" }}>Your Portion</T>
+              <T style={s.caption}>Number of servings you ate</T>
+            </View>
+            <Input
+              value={portionText}
+              onChangeText={(value) => {
+                setPortion(value);
+                setError("");
+              }}
+              keyboardType="decimal-pad"
+              selectTextOnFocus
+              accessibilityLabel="Number of servings"
+              maxLength={8}
+              style={{ width: 90, textAlign: "center" }}
+            />
+          </View>
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+            {[0.5, 1, 1.5, 2].map((amount) => (
+              <Chip
+                key={amount}
+                title={`${amount}×`}
+                selected={servings === amount}
+                onPress={() => {
+                  setPortion(String(amount));
+                  setError("");
+                }}
+              />
+            ))}
+          </View>
+          {servings == null && (
+            <T accessibilityRole="alert" style={{ color: colors.red }}>
+              Enter a number greater than 0 and no more than 100.
+            </T>
+          )}
+        </View>
+        {!previous && offeringId && !offering && (
+          <T accessibilityRole="alert" style={{ color: colors.red }}>
+            These dish options have changed. Reopen the dish from the menu.
+          </T>
+        )}
         {!previous && offering && hasOptions && (
           <MenuOptions
             offering={offering}
@@ -234,7 +290,9 @@ function FoodLogForm() {
         <View style={{ gap: 12 }}>
           <T style={{ fontSize: 14 }}>
             Added to your nutrition
-            {servings !== 1 ? ` · ${servings} servings logged` : ""}
+            {servings != null && servings !== 1
+              ? ` · ${servings} servings logged`
+              : ""}
           </T>
           <View style={{ flexDirection: "row", alignItems: "flex-start" }}>
             {NUTRIENTS.slice(0, 4).map((nutrient) => (
@@ -245,8 +303,8 @@ function FoodLogForm() {
                 <Art name={`icons/${nutrient.icon}`} size={32} />
                 <NutrientAmount
                   value={formatAmount(
-                    nutrition[nutrient.key],
-                    servings,
+                    servings == null ? null : nutrition[nutrient.key],
+                    servings ?? 1,
                     isEstimatedNutrient(nutrition, nutrient.factKey),
                   )}
                   unit={nutrient.unit}
@@ -345,14 +403,22 @@ function FoodLogForm() {
               {error}
             </T>
           )}
-          {!deleting && (
-            <Button
-              title={edit ? "Save changes" : "I ate this · Add to my food"}
-              disabled={!previous && !valid}
-              onPress={submit}
-              haptic={false}
-            />
-          )}
+          {!deleting &&
+            (edit ? (
+              <Button
+                title="Save changes"
+                disabled={servings == null}
+                onPress={submit}
+                haptic={false}
+              />
+            ) : (
+              <AddFoodButton
+                title="I ate this · Add to my food"
+                disabled={!valid || servings == null}
+                onPress={submit}
+                haptic={false}
+              />
+            ))}
         </View>
       )}
     </View>

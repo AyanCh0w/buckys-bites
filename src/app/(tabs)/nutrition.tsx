@@ -1,9 +1,9 @@
 import { totalIncludesEstimate } from "../../lib/nutrition-display";
 import { useTheme } from "../../state/ThemeProvider";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ScrollView, View } from "react-native";
 import Svg, { Circle } from "react-native-svg";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { isDailyLimit } from "../../lib/nutrition-goals";
 import type { Nutrient } from "../../lib/types";
 import { useApp } from "../../state/AppProvider";
@@ -18,10 +18,12 @@ import {
   tabContentBottomPadding,
 } from "../../components/ui";
 import { FoodImage, openLoggedDish } from "../../components/Food";
+import { AddFoodButton } from "../../components/add-food-button";
 import { NutritionHistory } from "../../components/nutrition-history";
 import { ScrollEdgeFade } from "../../components/scroll-under-bar";
 import {
   campusDate,
+  isDateKey,
   displayName,
   formatAmount,
   NUTRIENTS,
@@ -101,6 +103,15 @@ export default function Nutrition() {
   const { data } = useApp();
   const [date, setDate] = useState(campusDate());
   const [period, setPeriod] = useState("Day");
+  const { date: requestedDate } = useLocalSearchParams<{ date?: string }>();
+  useEffect(() => {
+    if (!requestedDate) return;
+    if (isDateKey(requestedDate)) {
+      setDate(requestedDate);
+      setPeriod("Day");
+    }
+    router.setParams({ date: "" });
+  }, [requestedDate]);
   const logs = data.logs
     .filter((log) => log.local_date === date)
     .sort((a, b) => Date.parse(b.eaten_at) - Date.parse(a.eaten_at));
@@ -303,8 +314,8 @@ export default function Nutrition() {
                 >
                   Your Food
                 </T>
-                <IconButton
-                  name="add"
+                <AddFoodButton
+                  compact
                   label="Find food to add"
                   onPress={() => router.push("/(tabs)/menu")}
                 />

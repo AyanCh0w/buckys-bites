@@ -1,6 +1,12 @@
 import { useTheme } from "../../state/ThemeProvider";
 import React, { useMemo, useEffect, useState } from "react";
-import { Platform, RefreshControl, ScrollView, View } from "react-native";
+import {
+  Platform,
+  RefreshControl,
+  ScrollView,
+  View,
+  useWindowDimensions,
+} from "react-native";
 import { router } from "expo-router";
 import { useApp } from "../../state/AppProvider";
 import {
@@ -34,6 +40,20 @@ import {
 import { LocationTabs } from "../../components/location-tabs";
 import { CampusMenu } from "../../components/campus-menu";
 
+// Keep kitchen links illustrated when a closure leaves no featured dish.
+const kitchenArtwork: Record<string, string> = {
+  acai: "dishes/build-your-own-acai-bowl",
+  "la-parrilla": "dishes/la-parrilla-builder",
+  sushi: "dishes/build-your-own-poke-bowl",
+  "simply-oasis": "icons/salads",
+  "stacks-deli": "dishes/build-your-own-deli-sandwich",
+  garden: "dishes/build-your-own-salad",
+  "global-grill": "icons/bowls",
+  slice: "icons/pizza",
+  "spice-market": "icons/bowls",
+  trattoria: "dishes/build-your-own-pasta-full",
+};
+
 export default function Menu() {
   const [location, setLocation] = useState<DiningLocation>(diningLocations[0]);
   return (
@@ -50,6 +70,8 @@ export default function Menu() {
 
 function BensonMenu() {
   const playHaptic = useHaptic();
+  const { width, fontScale } = useWindowDimensions();
+  const artSize = width < 360 || fontScale > 1.3 ? 72 : 96;
   const { colors, s } = useTheme();
   const {
     catalog: fullCatalog,
@@ -178,13 +200,19 @@ function BensonMenu() {
                 >
                   <View style={{ opacity: kitchen.open ? 1 : 0.35 }}>
                     {kitchen.key === BAKERY_KEY ? (
-                      <BakeryMenuArt date={kitchen.date} />
+                      <BakeryMenuArt date={kitchen.date} size={artSize} />
                     ) : kitchen.key === "fire" ? (
-                      <Art name="dishes/signature-smash-burger" size={96} />
+                      <Art
+                        name="dishes/signature-smash-burger"
+                        size={artSize}
+                      />
                     ) : kitchen.featured ? (
-                      <FoodImage food={kitchen.featured} size={96} />
+                      <FoodImage food={kitchen.featured} size={artSize} />
                     ) : (
-                      <Art size={96} />
+                      <Art
+                        name={kitchenArtwork[kitchen.key] ?? "icons/bucky-chef"}
+                        size={artSize}
+                      />
                     )}
                   </View>
                   <View style={{ flex: 1, gap: 4 }}>

@@ -1,18 +1,19 @@
 import { useTheme } from "../../state/ThemeProvider";
 import React, { useState } from "react";
-import { FlatList, ScrollView, View } from "react-native";
+import { FlatList, RefreshControl, ScrollView, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import {
   FixedScreen,
   Chip,
   EmptyState,
+  Button,
   Icon,
-  IconButton,
   T,
   Tap,
   tabContentBottomPadding,
 } from "../../components/ui";
 import { ReviewCard } from "../../components/ReviewCard";
+import { ReviewButton } from "../../components/review-button";
 import { ReviewSort } from "../../components/ReviewSort";
 import { ScrollEdgeFade } from "../../components/scroll-under-bar";
 import { useApp } from "../../state/AppProvider";
@@ -31,9 +32,37 @@ export default function Ratings() {
     dish?: string;
     reviewId?: string;
   }>();
-  const { data, catalog, userId, backendAvailable, resolveId } = useApp();
+  const {
+    data,
+    catalog,
+    userId,
+    backendAvailable,
+    resolveId,
+    refreshAccount,
+    notify,
+  } = useApp();
   const [mode, setMode] = useState<FeedMode>("For You");
   const [period, setPeriod] = useState<TopPeriod>("Day");
+  const [refreshing, setRefreshing] = useState(false);
+  const retry = async () => {
+    setRefreshing(true);
+    try {
+      await refreshAccount();
+    } catch {
+      notify("Couldn’t refresh your reviews. Try again.", { tone: "error" });
+    } finally {
+      setRefreshing(false);
+    }
+  };
+  const refreshControl = (
+    <RefreshControl
+      refreshing={refreshing}
+      onRefresh={() => {
+        void retry();
+      }}
+      tintColor={colors.accent}
+    />
+  );
   if (reviewId) {
     const selected = data.reviews.find(
       (review) => review.id === resolveId(reviewId) && hasReviewText(review),
@@ -44,6 +73,7 @@ export default function Ratings() {
         <ScrollView
           key={reviewId}
           style={{ flex: 1 }}
+          refreshControl={refreshControl}
           contentInsetAdjustmentBehavior="automatic"
           contentContainerStyle={[
             s.inset,
@@ -66,13 +96,25 @@ export default function Ratings() {
           {selected ? (
             <ReviewCard review={selected} />
           ) : (
-            <T style={s.body}>
-              {backendAvailable === null
-                ? "Loading review…"
-                : backendAvailable
-                  ? "This review is no longer available."
-                  : "Couldn’t load this review."}
-            </T>
+            <View style={{ gap: 16 }}>
+              <T style={s.body}>
+                {backendAvailable === null
+                  ? "Loading review…"
+                  : backendAvailable
+                    ? "This review is no longer available."
+                    : "Couldn’t load this review."}
+              </T>
+              {backendAvailable === false && (
+                <Button
+                  secondary
+                  title="Try again"
+                  loading={refreshing}
+                  onPress={() => {
+                    void retry();
+                  }}
+                />
+              )}
+            </View>
           )}
         </ScrollView>
       </FixedScreen>
@@ -98,11 +140,8 @@ export default function Ratings() {
       title="Ratings"
       headerStyle={ratingsHeaderStyle}
       right={
-        <IconButton
-          name="create-outline"
-          sf="square.and.pencil"
+        <ReviewButton
           label="Choose a dish to review"
-          glass
           onPress={() => router.push("/menu")}
         />
       }
@@ -127,6 +166,7 @@ export default function Ratings() {
       <ScrollEdgeFade inline edge="top" id="ratingsEdge" />
       <FlatList
         style={{ flex: 1 }}
+        refreshControl={refreshControl}
         contentInsetAdjustmentBehavior="automatic"
         data={reviews}
         keyExtractor={(r) => r.id}
@@ -139,14 +179,37 @@ export default function Ratings() {
         ListEmptyComponent={
           <EmptyState
             art="leave-a-review"
-            title="No Comments Yet"
-            text={
-              mode === "Top" && period !== "All time"
-                ? "Try a longer timeframe."
-                : "Written reviews will appear here."
+            loading={refreshing}
+            title={
+              backendAvailable === null
+                ? "Loading Reviews"
+                : backendAvailable === false
+                  ? "Reviews Unavailable"
+                  : "No Comments Yet"
             }
-            action="Find a dish"
-            onPress={() => router.push("/menu")}
+            text={
+              backendAvailable === null
+                ? "Finding the latest from other Broncos…"
+                : backendAvailable === false
+                  ? "Couldn’t load reviews. Check your connection and try again."
+                  : mode === "Top" && period !== "All time"
+                    ? "Try a longer timeframe."
+                    : "Written reviews will appear here."
+            }
+            action={
+              backendAvailable === null
+                ? undefined
+                : backendAvailable === false
+                  ? refreshing
+                    ? "Trying again…"
+                    : "Try again"
+                  : "Find a dish"
+            }
+            onPress={() => {
+              if (backendAvailable === false) {
+                if (!refreshing) void retry();
+              } else router.push("/menu");
+            }}
           />
         }
       />

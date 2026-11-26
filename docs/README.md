@@ -5,6 +5,7 @@
 - [Apple sign-in](apple-sign-in.md): account provider setup and native verification.
 - [Database design](database-design.md): schema, access rules, and import contracts.
 - [App wireframe plan](app-wireframe-plan.md): screen and interaction design.
+- [UI action audit](ui-action-audit.md): custom actions, homepage customization, fixes and validation.
 - [Bucky avatar prompts](bucky-avatar-prompts.md) and [review vote icons](review-vote-icons.md): artwork specifications and provenance.
 - [Menu image workflow](workflows/menu-images.md) and [nutrition workflow](workflows/nutrition-and-ingredients.md): data and image maintenance.
 - [Benson nutrition audit](reports/benson-nutrition-audit.xlsx): retained spreadsheet report.

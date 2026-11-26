@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { Platform } from "react-native";
 import * as SecureStore from "expo-secure-store";
+import { timedFetch } from "./timed-fetch";
 // Only the project's public key belongs in a client. RLS protects every private row.
 export const SUPABASE_URL =
   process.env.EXPO_PUBLIC_SUPABASE_URL ||
@@ -27,6 +28,7 @@ const storage = {
   },
 };
 export const supabase = createClient(SUPABASE_URL, key, {
+  global: { fetch: timedFetch },
   auth: {
     storage,
     autoRefreshToken: true,

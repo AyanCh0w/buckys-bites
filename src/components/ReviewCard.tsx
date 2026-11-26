@@ -1,7 +1,7 @@
 import { useTheme } from "../state/ThemeProvider";
 import { View } from "react-native";
 import { useApp } from "../state/AppProvider";
-import { AssetImage, T, Tap } from "./ui";
+import { Art, T, Tap } from "./ui";
 import { FoodImage, openDish } from "./Food";
 import { hasReviewText } from "../lib/discovery";
 import type { Review } from "../lib/types";
@@ -37,7 +37,7 @@ function ReviewFoodHeader({
             <FoodImage food={food} />
           </Tap>
         ) : (
-          <AssetImage style={{ width: "100%", aspectRatio: 1 }} />
+          <Art name="icons/no-search-results" size={72} />
         )
       }
     >
@@ -50,6 +50,7 @@ function ReviewFoodHeader({
           <T style={{ fontWeight: "600" }}>{displayName(food.name)}</T>
         </Tap>
       )}
+      {!food && <T style={s.caption}>Dish details unavailable</T>}
       <View
         style={{
           flexDirection: "row",

@@ -52,7 +52,7 @@ export function money(price: number) {
 }
 
 export function groupLimit(group: ModifierGroup) {
-  if (group.max === 1) return "Choose one";
+  if (group.max === 1) return group.min ? "Choose one" : "Choose up to one";
   if (group.min != null && group.min > 0 && group.max != null)
     return `Choose ${group.min}–${group.max}`;
   if (group.max != null) return `Choose up to ${group.max}`;
@@ -99,6 +99,8 @@ export function toggleChoice(
   group: ModifierGroup,
   option: MenuOption,
 ) {
+  if (!group.options.some((choice) => choice.key === option.key))
+    return choices;
   if (choices.includes(option.key)) {
     if (group.max === 1) return choices;
     return choices.filter((key) => key !== option.key);
@@ -144,6 +146,16 @@ export function validChoices(
   offering: Offering | undefined,
   choices: string[],
 ) {
+  const allowed = new Set(
+    offering?.modifier_groups?.flatMap((group) =>
+      group.options.map((option) => option.key),
+    ) ?? [],
+  );
+  if (
+    new Set(choices).size !== choices.length ||
+    choices.some((key) => !allowed.has(key))
+  )
+    return false;
   return (offering?.modifier_groups ?? []).every((group) => {
     const count = group.options.filter((option) =>
       choices.includes(option.key),
@@ -153,4 +165,17 @@ export function validChoices(
       (group.max == null || count <= group.max)
     );
   });
+}
+
+export function validMenuSelection(
+  offering: Offering | undefined,
+  size: string | undefined,
+  choices: string[],
+) {
+  const sizes = offering?.serving_options ?? [];
+  return (
+    (sizes.length
+      ? sizes.some((entry) => entry.label === size)
+      : size == null) && validChoices(offering, choices)
+  );
 }

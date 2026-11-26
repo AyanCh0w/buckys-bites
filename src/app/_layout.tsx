@@ -120,7 +120,14 @@ function AppShell() {
             headerShown: false,
             contentStyle: { backgroundColor: colors.paper },
             ...(Platform.OS === "web" && {
-              cardStyle: { backgroundColor: colors.paper },
+              // The web stack otherwise lets a full-width card grow beyond
+              // the viewport, stranding fixed footers below clipped content.
+              cardStyle: {
+                backgroundColor: colors.paper,
+                flex: 1,
+                minHeight: 0,
+                overflow: "hidden",
+              },
             }),
             animation: reduced ? "fade" : "default",
             gestureEnabled: true,
@@ -128,6 +135,7 @@ function AppShell() {
         >
           <Stack.Protected guard={introComplete}>
             <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="customize-home" />
             <Stack.Screen name="dish/[id]" options={detailOptions} />
             <Stack.Screen name="component/[id]" options={detailOptions} />
             <Stack.Screen

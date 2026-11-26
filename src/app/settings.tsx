@@ -16,14 +16,12 @@ import { useApp } from "../state/AppProvider";
 import { useHaptic } from "../lib/haptics";
 
 import { useGoalEstimateDraft } from "../state/GoalEstimateDraftProvider";
-import {
-  ACTIVE_STUDENT_GOALS,
-  isDailyLimit,
-} from "../lib/nutrition-goals";
+import { ACTIVE_STUDENT_GOALS, isDailyLimit } from "../lib/nutrition-goals";
 import { NUTRIENTS } from "../lib/domain";
 import type { Goals } from "../lib/types";
 import { AVATARS, avatarId, type AvatarId } from "../lib/avatars";
 import { Avatar } from "../components/Avatar";
+import { HomeLayoutArt } from "../components/home-layout-art";
 
 const nutritionSections = {
   dietary: "Dietary Preferences",
@@ -145,6 +143,7 @@ function SettingsForm({
   const [deleting, setDeleting] = useState(false);
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
   const title =
     (
       {
@@ -155,11 +154,13 @@ function SettingsForm({
         about: "About Bucky’s Bites",
       } as Record<string, string>
     )[section] ?? "Settings";
-  const save = () => {
+  const save = async () => {
+    if (saving) return;
     setError("");
+    setSaving(true);
     try {
       if (section === "dietary") {
-        saveMealPreferences(dietary);
+        await saveMealPreferences(dietary);
         playHaptic("success");
         notify("Dietary preferences saved");
         backOrReplace("/nutrition");
@@ -175,11 +176,11 @@ function SettingsForm({
             throw new Error("Goals must be positive numbers, or left blank.");
           parsed[n.key] = value;
         }
-        saveProfile({ goals: parsed });
+        await saveProfile({ goals: parsed });
       } else if (section === "general") {
-        saveProfile({ haptics });
+        await saveProfile({ haptics });
       } else {
-        saveProfile({
+        await saveProfile({
           display_name: name,
           avatar_id: avatar,
         });
@@ -190,6 +191,8 @@ function SettingsForm({
     } catch (e) {
       playHaptic("error");
       setError((e as Error).message);
+    } finally {
+      setSaving(false);
     }
   };
   const exportData = async () => {
@@ -271,6 +274,7 @@ function SettingsForm({
                   accessibilityRole="radio"
                   accessibilityLabel={`${option.label} Bucky`}
                   accessibilityState={{ checked: avatar === option.id }}
+                  disabled={saving}
                   haptic={avatar === option.id ? false : "select"}
                   onPress={() => setAvatar(option.id)}
                 >
@@ -312,6 +316,7 @@ function SettingsForm({
             <Input
               value={name}
               onChangeText={setName}
+              editable={!saving}
               maxLength={40}
               accessibilityLabel="Public display name"
               placeholder="Display name"
@@ -320,6 +325,20 @@ function SettingsForm({
         )}
         {section === "general" && (
           <>
+            <Tap
+              padding="row"
+              accessibilityLabel="Customize homepage widgets"
+              onPress={() => router.push("/customize-home")}
+            >
+              <View style={[s.row, s.inline, { gap: 14 }]}>
+                <HomeLayoutArt />
+                <View style={{ flex: 1 }}>
+                  <T>Your homepage</T>
+                  <T style={s.caption}>Choose and arrange your widgets</T>
+                </View>
+                <Icon name="chevron-forward" size={17} color={colors.muted} />
+              </View>
+            </Tap>
             <View style={[s.row, s.between]}>
               <View style={{ flex: 1 }}>
                 <T>Gentle haptics</T>
@@ -483,7 +502,12 @@ function SettingsForm({
               </T>
             )}
             {userId || section === "dietary" ? (
-              <Button title="Save preferences" haptic={false} onPress={save} />
+              <Button
+                title={saving ? "Saving…" : "Save preferences"}
+                disabled={saving}
+                haptic={false}
+                onPress={save}
+              />
             ) : (
               <Button
                 title="Sign in"

@@ -67,7 +67,7 @@ export default function GoalEstimate() {
                   );
                 saved[nutrient.key] = value;
               }
-              saveProfile({ goals: saved });
+              await saveProfile({ goals: saved });
               draft?.onApplied();
               close();
               notify("Your estimated goals are saved");

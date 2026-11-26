@@ -7,6 +7,7 @@ import { useApp } from "../../state/AppProvider";
 import { Art, Button, IconButton, T, Tap } from "../../components/ui";
 import { Avatar } from "../../components/Avatar";
 import { ReviewCard } from "../../components/ReviewCard";
+import { ReviewButton } from "../../components/review-button";
 
 export default function Me() {
   const { colors, s } = useTheme();
@@ -122,9 +123,10 @@ export default function Me() {
           <View style={{ alignItems: "center", paddingVertical: 40, gap: 16 }}>
             <Art name="icons/leave-a-review" size={112} />
             <T style={s.caption}>Your reviews will appear here.</T>
-            <Tap onPress={() => router.push("/menu")}>
-              <T style={s.link}>Review a dish</T>
-            </Tap>
+            <ReviewButton
+              title="Review a dish"
+              onPress={() => router.push("/menu")}
+            />
           </View>
         }
         ListFooterComponent={

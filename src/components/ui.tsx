@@ -2,6 +2,7 @@ import { useTheme } from "../state/ThemeProvider";
 import React, { useEffect, useState } from "react";
 import {
   AccessibilityInfo,
+  ActivityIndicator,
   Platform,
   ScrollView,
   StyleSheet,
@@ -25,6 +26,7 @@ import { SafeAreaView as NativeSafeAreaView } from "react-native-screens/experim
 import { router, Stack } from "expo-router";
 import NativeSegments from "./Segments";
 import { Tap } from "./Tap";
+import { ActionGlyph, hasActionGlyph } from "./action-glyph";
 export { Tap } from "./Tap";
 export { Input } from "./input";
 
@@ -73,6 +75,8 @@ export function Icon({
   color?: string;
 }) {
   const { colors } = useTheme();
+  if (hasActionGlyph(name))
+    return <ActionGlyph name={name} size={size} color={color ?? colors.ink} />;
   const symbol =
     sf ??
     (
@@ -257,6 +261,7 @@ export function Button({
   onPress,
   secondary,
   disabled,
+  loading = false,
   haptic,
   icon,
 }: {
@@ -264,6 +269,7 @@ export function Button({
   onPress: () => void;
   secondary?: boolean;
   disabled?: boolean;
+  loading?: boolean;
   haptic?: HapticCue | false;
   icon?: React.ComponentProps<typeof Icon>["name"];
 }) {
@@ -275,20 +281,32 @@ export function Button({
       padding="none"
       highlightRadius={28}
       onPress={onPress}
-      disabled={disabled}
+      disabled={disabled || loading}
+      accessibilityState={{ busy: loading }}
       accessibilityLabel={title}
     >
       <View
         style={[s.button, secondary && { backgroundColor: colors.accentLight }]}
       >
-        {icon && (
+        {loading && (
+          <ActivityIndicator
+            color={secondary ? colors.accent : colors.onAccent}
+          />
+        )}
+        {icon && !loading && (
           <Icon
             name={icon}
             color={secondary ? colors.accent : colors.onAccent}
             size={19}
           />
         )}
-        <T style={[s.buttonText, secondary && { color: colors.accent }]}>
+        <T
+          style={[
+            s.buttonText,
+            { flexShrink: 1, textAlign: "center" },
+            secondary && { color: colors.accent },
+          ]}
+        >
           {title}
         </T>
       </View>
@@ -303,6 +321,7 @@ export function IconButton({
   color,
   glass = false,
   haptic,
+  disabled = false,
 }: {
   name: React.ComponentProps<typeof Icon>["name"];
   sf?: string;
@@ -311,6 +330,7 @@ export function IconButton({
   color?: string;
   glass?: boolean;
   haptic?: HapticCue | false;
+  disabled?: boolean;
 }) {
   const { s } = useTheme();
   const content = (
@@ -326,6 +346,7 @@ export function IconButton({
       haptic={haptic}
       onPress={onPress}
       accessibilityLabel={label}
+      disabled={disabled}
     >
       {glass ? (
         <Glass style={{ borderRadius: 24 }} interactive>
@@ -509,12 +530,14 @@ export function EmptyState({
   text,
   action,
   onPress,
+  loading = false,
 }: {
   art?: string;
   title: string;
   text: string;
   action?: string;
   onPress?: () => void;
+  loading?: boolean;
 }) {
   const { s } = useTheme();
   return (
@@ -523,7 +546,7 @@ export function EmptyState({
       <T style={s.emptyTitle}>{title}</T>
       <T style={s.emptyBody}>{text}</T>
       {action && onPress && (
-        <Button secondary title={action} onPress={onPress} />
+        <Button secondary title={action} onPress={onPress} loading={loading} />
       )}
     </View>
   );
@@ -594,7 +617,17 @@ export function ToastHost() {
     >
       <Glass style={s.toast}>
         <View style={s.inline}>
-          <Icon name="checkmark-circle" color={colors.accent} size={22} />
+          <Icon
+            name={
+              toast.tone === "error"
+                ? "alert-circle-outline"
+                : toast.tone === "success"
+                  ? "checkmark-circle"
+                  : "information-circle-outline"
+            }
+            color={toast.tone === "error" ? colors.red : colors.accent}
+            size={22}
+          />
           <T
             accessibilityRole="alert"
             style={{ flex: 1, fontSize: 14, fontWeight: "500" }}

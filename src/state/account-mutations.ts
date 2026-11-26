@@ -8,11 +8,12 @@ export type AccountWrite = {
   voteKey?: string;
   failed: (error: unknown) => void;
 };
+type PendingWrite = AccountWrite & { settle: (error?: unknown) => void };
 
 // Replay outstanding changes over the last confirmed state. A failed write can
 // then be removed without restoring a snapshot over newer taps.
 export class AccountMutations {
-  private writes: AccountWrite[] = [];
+  private writes: PendingWrite[] = [];
   private ids = new Map<string, string>();
   private confirmed: AppData;
   current: AppData;
@@ -46,29 +47,42 @@ export class AccountMutations {
 
   reset(data: AppData) {
     this.revision++;
+    for (const write of this.writes)
+      write.settle(new Error("Your account changed. Please try again."));
     this.writes = [];
     this.ids.clear();
     this.update(() => data);
   }
 
   enqueue(write: AccountWrite, onIdle: () => void) {
+    let settle!: PendingWrite["settle"];
+    const completion = new Promise<void>((resolve, reject) => {
+      settle = (error) => (error === undefined ? resolve() : reject(error));
+    });
+    // Existing optimistic callers use the failure notification. Editors can
+    // also await this same promise without unhandled rejections elsewhere.
+    void completion.catch(() => {});
     const running = this.pending;
     const last = this.writes.at(-1);
     if (
       write.voteKey &&
       this.writes.length > 1 &&
       last?.voteKey === write.voteKey
-    )
+    ) {
+      last.settle();
       this.writes.pop();
-    this.writes.push(write);
+    }
+    this.writes.push({ ...write, settle });
     this.revision++;
     this.publish();
     if (!running) void this.flush(onIdle);
+    return completion;
   }
 
   private async flush(onIdle: () => void) {
     while (this.writes.length) {
       const write = this.writes[0];
+      let failure: unknown;
       try {
         const id = await write.persist(this.confirmed);
         if (this.writes[0] !== write) return; // Account changed during the request.
@@ -76,6 +90,7 @@ export class AccountMutations {
         this.confirmed = write.apply(this.confirmed);
       } catch (error) {
         if (this.writes[0] !== write) return;
+        failure = error ?? new Error("The change couldn’t be saved.");
         if (
           !write.voteKey ||
           !this.writes.slice(1).some((next) => next.voteKey === write.voteKey)
@@ -85,6 +100,7 @@ export class AccountMutations {
       this.writes.shift();
       this.revision++;
       this.publish();
+      write.settle(failure);
     }
     onIdle();
   }

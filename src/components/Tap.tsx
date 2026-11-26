@@ -41,6 +41,7 @@ export function Tap({
   contentStyle,
   ...props
 }: PressableProps & {
+  "aria-pressed"?: React.AriaAttributes["aria-pressed"];
   feedback?: "highlight" | "scale";
   /** Use false when the action handler supplies feedback at the state change. */
   haptic?: HapticCue | false;
@@ -54,19 +55,51 @@ export function Tap({
   const [pressed, setPressed] = useState(false);
   const [hovered, setHovered] = useState(false);
   const reduced = useReducedMotion();
+  const disabled = Boolean(
+    props.disabled || props.accessibilityState?.disabled,
+  );
+  const role =
+    props.accessibilityRole ??
+    (onPress || props.onLongPress ? "button" : undefined);
+  // React Native Web consumes ARIA state directly. Mirror native state so
+  // selected tabs, radio choices and busy buttons are announced on the web.
+  const webState =
+    Platform.OS === "web"
+      ? {
+          "aria-disabled": props["aria-disabled"] ?? disabled,
+          "aria-busy": props["aria-busy"] ?? props.accessibilityState?.busy,
+          "aria-checked":
+            props["aria-checked"] ?? props.accessibilityState?.checked,
+          "aria-expanded":
+            props["aria-expanded"] ?? props.accessibilityState?.expanded,
+          "aria-selected":
+            props["aria-selected"] ??
+            (role === "button"
+              ? undefined
+              : props.accessibilityState?.selected),
+          "aria-pressed":
+            props["aria-pressed"] ??
+            (role === "button"
+              ? props.accessibilityState?.selected
+              : undefined),
+        }
+      : {};
   return (
     <Pressable
       {...props}
+      {...webState}
+      disabled={disabled}
       onPress={
         onPress &&
         ((event) => {
-          if (props.disabled) return;
+          if (disabled) return;
           if (haptic) playHaptic(haptic);
           onPress(event);
         })
       }
       accessibilityLabel={accessibilityLabel}
-      accessibilityRole={props.accessibilityRole ?? "button"}
+      accessibilityState={{ ...props.accessibilityState, disabled }}
+      accessibilityRole={role}
       onPressIn={(e) => {
         setPressed(true);
         props.onPressIn?.(e);
@@ -99,7 +132,7 @@ export function Tap({
           contentPadding[padding],
           contentStyle,
           {
-            opacity: props.disabled
+            opacity: disabled
               ? 0.45
               : pressed && feedback === "scale"
                 ? 0.78
@@ -125,7 +158,7 @@ export function Tap({
             borderRadius: highlightRadius,
             borderCurve: "continuous",
             backgroundColor: colors.ink,
-            opacity: props.disabled
+            opacity: disabled
               ? 0
               : pressed && feedback === "highlight"
                 ? 0.065

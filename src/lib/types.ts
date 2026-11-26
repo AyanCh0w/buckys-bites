@@ -1,4 +1,5 @@
 import type { AvatarId } from "./avatars";
+import type { HomeLayout } from "./home-layout";
 export type Nutrient =
   | "calories_kcal"
   | "protein_g"
@@ -188,6 +189,7 @@ export type Profile = {
   goals_initialized?: boolean;
   dietary: string[];
   starred_kitchens?: string[];
+  home_layout?: HomeLayout;
   haptics: boolean;
 };
 export type ReviewSubmission = {

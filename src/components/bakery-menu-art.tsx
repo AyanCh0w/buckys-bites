@@ -7,7 +7,13 @@ import { useApp } from "../state/AppProvider";
 import { foodArtwork } from "./Food";
 import { BakeryThumbnail, useBakeryThumbnails } from "./bakery-thumbnail";
 
-export function BakeryMenuArt({ date }: { date: string }) {
+export function BakeryMenuArt({
+  date,
+  size = 96,
+}: {
+  date: string;
+  size?: number;
+}) {
   const { catalog } = useApp();
   const { picks } = useBakeryThumbnails();
 
@@ -57,7 +63,7 @@ export function BakeryMenuArt({ date }: { date: string }) {
   const [drink, pastry] = pools.map((pool) => picks.menu(pool)[0]);
   if (drink == null && pastry == null)
     return (
-      <BakeryThumbnail source={assets["cafes/mission-bakery"]} size={96} />
+      <BakeryThumbnail source={assets["cafes/mission-bakery"]} size={size} />
     );
 
   return (
@@ -66,29 +72,33 @@ export function BakeryMenuArt({ date }: { date: string }) {
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
       style={{
-        width: 96,
-        height: 96,
+        width: size,
+        height: size,
         alignItems: "center",
         justifyContent: "center",
       }}
     >
       <BakeryThumbnail
         source={drink}
-        size={pastry == null ? 76 : 61}
+        size={((pastry == null ? 76 : 61) * size) / 96}
         style={
           pastry == null
             ? undefined
-            : { position: "absolute", left: 0, top: 13.5 }
+            : { position: "absolute", left: 0, top: (13.5 * size) / 96 }
         }
         fallback={null}
       />
       <BakeryThumbnail
         source={pastry}
-        size={drink == null ? 76 : 54}
+        size={((drink == null ? 76 : 54) * size) / 96}
         style={
           drink == null
             ? undefined
-            : { position: "absolute", right: 4.5, bottom: 8 }
+            : {
+                position: "absolute",
+                right: (4.5 * size) / 96,
+                bottom: (8 * size) / 96,
+              }
         }
         fallback={null}
       />

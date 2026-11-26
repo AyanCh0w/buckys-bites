@@ -2,6 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { PGlite } from "@electric-sql/pglite";
+import {
+  defaultHomeLayout,
+  moveHomeWidget,
+  toggleHomeWidget,
+} from "../src/lib/home-layout";
 const a = "00000000-0000-4000-8000-000000000001",
   b = "00000000-0000-4000-8000-000000000002";
 const food = "10000000-0000-4000-8000-000000000001",
@@ -77,6 +82,61 @@ test("database authorization, atomic logs, eligibility, history, votes, and dele
       );
     }
     await setClaims(linked);
+    const homeLayout = moveHomeWidget(
+      toggleHomeWidget(defaultHomeLayout(), "nutrition"),
+      "nutrition",
+      -1,
+    );
+    const preferences = {
+      home_layout: homeLayout,
+      dietary: ["Vegan"],
+      goals: { protein_g: 100 },
+    };
+    await asUser(
+      a,
+      `insert into bites_preferences(user_id,preferences) values($1,$2::jsonb)
+      on conflict(user_id) do update set preferences = excluded.preferences`,
+      [a, JSON.stringify(preferences)],
+    );
+    assert.deepEqual(
+      (await asUser(a, "select preferences from bites_preferences")).rows,
+      [{ preferences }],
+    );
+    assert.deepEqual(
+      (await asUser(b, "select preferences from bites_preferences")).rows,
+      [],
+    );
+    assert.deepEqual(
+      (
+        await asUser(
+          b,
+          "update bites_preferences set preferences = '{}' where user_id = $1 returning user_id",
+          [a],
+        )
+      ).rows,
+      [],
+    );
+    await assert.rejects(
+      asUser(
+        b,
+        "insert into bites_preferences(user_id,preferences) values($1,'{}')",
+        [a],
+      ),
+      /row-level security/,
+    );
+    const hiddenHome = {
+      ...preferences,
+      home_layout: homeLayout.map((widget) => ({ ...widget, enabled: false })),
+    };
+    await asUser(
+      a,
+      "update bites_preferences set preferences = $1::jsonb where user_id = $2",
+      [JSON.stringify(hiddenHome), a],
+    );
+    assert.deepEqual(
+      (await asUser(a, "select preferences from bites_preferences")).rows,
+      [{ preferences: hiddenHome }],
+    );
     await assert.rejects(
       asUser(a, "select bites_save_review($1,4)", [food]),
       /72 hours/,
