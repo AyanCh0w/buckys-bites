@@ -76,7 +76,7 @@ The app supports iPhone and iPad. App Store Connect has five en-US screenshots f
 | Bundle ID | com.buckysbites.app |
 | App Store draft / project release version | The App Store draft displays 1.0. The TestFlight train is 1.0.0. |
 | SKU / Apple ID | Keep the existing record’s SKU and Apple-assigned numeric ID. Both are visible under App Information. |
-| Build | Build 11 is valid and in internal TestFlight testing. The rejected App Store draft still selects build 7. Select build 11 when signed in with an Account Holder, Admin or App Manager account. |
+| Build | The iOS 1.0 draft selects build 11. App Store Connect shows Prepare for Submission, and the build is available in internal TestFlight testing. |
 | Price and availability | Suggested launch settings are Free and United States. Confirm price, territories, and tax category in the account. |
 | Release | Manual release suggested so launch timing stays with the owner. |
 | License agreement | Apple’s standard EULA unless the owner has a custom agreement. |
@@ -112,13 +112,13 @@ If you intend to launch in China mainland, open General → App Compliance befor
 | First name / Last name | Ayan / Chowdhary |
 | Email | A contact email is saved in the private App Review Information section. |
 | Phone number | A contact phone number is saved in the private App Review Information section. |
-| Notes | App Store Connect retains the earlier walkthrough. The current API key cannot edit the private review notes or select a build for this version. The replacement text adds the sample-day instructions and current rights status. Add the verified physical recording before resubmission. |
+| Notes | The saved App Review notes match the build 11 copy in this packet. After physical-device testing, add the device model, OS version and recording reference. |
 
 [Apple’s App Review access guidance](https://developer.apple.com/app-store/review/) · [Guideline 2.1](https://developer.apple.com/app-store/review/guidelines/#app-completeness)
 
 ### Notes for Review
 
-The private App Store Connect draft covers the intended audience, demo login, community safeguards, account deletion, services and regions. The local replacement text also identifies build 11, explains how to browse the sample day and states which rights documents are pending. [Reviewer notes for build 11](listing-text/notes-for-review.txt)
+The saved notes explain the app’s purpose, who it serves, how to access the demo account and sample menu, how to report a review or block its author, and how to delete an account. They list the external services, regional behavior and outstanding rights documentation. [Reviewer notes for build 11](listing-text/notes-for-review.txt)
 
 ### Release-build checks
 
