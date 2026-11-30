@@ -1,8 +1,9 @@
 import { useTheme } from "../../state/ThemeProvider";
-import React, { useMemo, useEffect, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Platform, RefreshControl, View } from "react-native";
 import { router } from "expo-router";
 import { useApp } from "../../state/AppProvider";
+import { useCampusNow } from "../../lib/use-campus-now";
 import { EmptyState, Page, T, Tap } from "../../components/ui";
 import { DailySpecials } from "../../components/DailySpecials";
 import { FoodHero, FoodRow } from "../../components/Food";
@@ -27,6 +28,7 @@ export default function Home() {
   const { colors, s } = useTheme();
   const {
     catalog: fullCatalog,
+    sampleMenu,
     data,
     userId,
     backendAvailable,
@@ -42,7 +44,7 @@ export default function Home() {
     () => browsingCatalog(fullCatalog, data.profile.dietary, "home"),
     [fullCatalog, data.profile.dietary],
   );
-  const [now, setNow] = useState(new Date());
+  const now = useCampusNow();
   const [refreshingReviews, setRefreshingReviews] = useState(false);
   async function refreshHome() {
     if (Platform.OS === "android") playHaptic("release");
@@ -59,10 +61,6 @@ export default function Home() {
       setRefreshingReviews(false);
     }
   }
-  useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 30000);
-    return () => clearInterval(timer);
-  }, []);
   const { date, pick, featured, unrated } = homeSelection(
     catalog,
     data,
@@ -144,7 +142,7 @@ export default function Home() {
       ) : null,
     nutrition: (
       <View style={s.inset}>
-        <HomeNutrition date={today} />
+        <HomeNutrition date={campusDate()} />
       </View>
     ),
     add: (
@@ -164,11 +162,14 @@ export default function Home() {
   return (
     <Page
       title="Bucky’s Bites"
-      subtitle={dateLabel(today, {
-        weekday: "long",
-        month: "long",
-        day: "numeric",
-      })}
+      subtitle={
+        (sampleMenu ? "Sample menu · " : "") +
+        dateLabel(today, {
+          weekday: "long",
+          month: "long",
+          day: "numeric",
+        })
+      }
       right={
         <Tap
           padding="none"

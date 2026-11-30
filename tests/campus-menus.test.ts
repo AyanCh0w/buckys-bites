@@ -1,7 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import base from "../src/data/catalog.json";
-import { withCampusMenus } from "../src/lib/campus-catalog";
+import {
+  sampleMenuTime,
+  withCampusMenus,
+  withSampleDay,
+} from "../src/lib/campus-catalog";
 import {
   campusMenuEntries,
   cafeMenuCategory,
@@ -10,12 +14,52 @@ import {
 } from "../src/lib/dining-locations";
 import { browsingCatalog } from "../src/lib/menu";
 import { campusPicks, homeSelection } from "../src/lib/home";
-import { dishContext } from "../src/lib/domain";
+import { campusDate, dishContext } from "../src/lib/domain";
 import type { AppData, Catalog } from "../src/lib/types";
 
 const catalog = withCampusMenus(base as Catalog);
 const day = "2026-11-19";
 const now = new Date(day + "T20:00:00Z");
+test("the sample restores all six menus after a refresh drops the archived day", () => {
+  const date = campusDate(sampleMenuTime);
+  const historical = new Set(
+    catalog.services.filter((s) => s.service_date === date).map((s) => s.id),
+  );
+  const current = {
+    ...catalog,
+    services: catalog.services.filter((s) => !historical.has(s.id)),
+    offerings: catalog.offerings.filter(
+      (o) => !historical.has(o.menu_service_id),
+    ),
+  };
+  const sample = withSampleDay(current);
+  const served = sample.offerings.filter(
+    (o) => historical.has(o.menu_service_id) && o.is_listed,
+  );
+  const counts = Object.fromEntries(
+    sample.cafes.map((c) => [
+      c.source_key,
+      served.filter((o) => o.cafe_id === c.id).length,
+    ]),
+  );
+  assert.deepEqual(counts, {
+    "marketplace-2": 134,
+    "mission-bakery": 68,
+    "the-sunstream-cafe": 50,
+    "side-bar-cafe": 51,
+    "cadence-cyber-cafe": 44,
+    "fresh-bytes": 2,
+  });
+  assert.ok(
+    served.every((o) => sample.foods.some((f) => f.id === o.food_version_id)),
+  );
+  assert.equal(
+    current.offerings.length + served.length,
+    sample.offerings.filter(
+      (o) => !historical.has(o.menu_service_id) || o.is_listed,
+    ).length,
+  );
+});
 test("location tabs isolate each dated menu and preserve both Benson cafés", () => {
   assert.deepEqual(
     diningLocations.map((l) => l.key),

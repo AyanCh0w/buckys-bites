@@ -3,6 +3,46 @@ import base from "../data/catalog.json";
 import type { Catalog } from "./types";
 import { withCafeClosures } from "./cafe-closures";
 
+// Lunch during a full service day in the bundled November 2026 publication.
+export const sampleMenuTime = new Date("2026-11-18T12:15:00-08:00");
+const sampleDate = "2026-11-18";
+
+function includeMissing<T extends { id: string }>(live: T[], archived: T[]) {
+  const existing = new Set(live.map((row) => row.id));
+  return [...live, ...archived.filter((row) => !existing.has(row.id))];
+}
+
+/** Restore the published sample day even when a server retains only recent menus. */
+export function withSampleDay(live: Catalog): Catalog {
+  const archived = withCampusMenus(base as Catalog);
+  const services = archived.services.filter(
+    (s) => s.service_date === sampleDate,
+  );
+  const ids = new Set(services.map((s) => s.id));
+  const liveDay = new Set(
+    live.services.filter((s) => s.service_date === sampleDate).map((s) => s.id),
+  );
+  const linkedFoods = new Set(live.links.map((link) => link.food_version_id));
+  return {
+    ...live,
+    services: [...live.services.filter((s) => !liveDay.has(s.id)), ...services],
+    offerings: [
+      ...live.offerings.filter((o) => !liveDay.has(o.menu_service_id)),
+      ...archived.offerings.filter((o) => ids.has(o.menu_service_id)),
+    ],
+    cafes: includeMissing(live.cafes, archived.cafes),
+    stations: includeMissing(live.stations, archived.stations),
+    foods: includeMissing(live.foods, archived.foods),
+    components: includeMissing(live.components, archived.components),
+    links: [
+      ...live.links,
+      ...archived.links.filter(
+        (link) => !linkedFoods.has(link.food_version_id),
+      ),
+    ],
+  };
+}
+
 // Older offline caches and servers can contain just the two Benson cafés.
 // Once a café is present in the server catalog, its publication is authoritative.
 export function withCampusMenus(catalog: Catalog): Catalog {

@@ -26,6 +26,7 @@ import { KarmaRankCustomizer } from "../components/karma-rank-customizer";
 import { reviewerKarma } from "../lib/karma-ranks";
 import { accountSession } from "../lib/account-auth";
 import fontLicense from "../../assets/fonts/BDO-OFL.json";
+import iconLicenses from "../../assets/fonts/icon-licenses.json";
 
 const nutritionSections = {
   dietary: "Dietary Preferences",
@@ -757,14 +758,14 @@ function SettingsForm({
               secondary
               title={
                 showFontLicense
-                  ? "Hide font license"
-                  : "BDO Grotesk font license"
+                  ? "Hide font and icon licenses"
+                  : "Font and icon licenses"
               }
               onPress={() => setShowFontLicense(!showFontLicense)}
             />
             {showFontLicense && (
               <T selectable style={s.caption}>
-                {fontLicense}
+                {fontLicense + "\n\n" + iconLicenses}
               </T>
             )}
           </>

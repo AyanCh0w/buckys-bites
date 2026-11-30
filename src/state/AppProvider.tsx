@@ -28,7 +28,7 @@ import {
   withCatalogNutrition,
 } from "../lib/catalog-nutrition";
 import snapshot from "../data/catalog.json";
-import { withCampusMenus } from "../lib/campus-catalog";
+import { withCampusMenus, withSampleDay } from "../lib/campus-catalog";
 import { supabase } from "../lib/supabase";
 import { accountSession } from "../lib/account-auth";
 import { onAppleCredentialRevoked } from "../lib/apple-auth";
@@ -125,6 +125,9 @@ type AppContext = {
   saveHomeLayout: (layout: HomeLayout) => Promise<void>;
   refreshProfile: () => Promise<void>;
   catalog: Catalog;
+  liveCatalog: Catalog;
+  sampleMenu: boolean;
+  setSampleMenu: (enabled: boolean) => void;
   data: AppData;
   session: Session | null;
   local: boolean;
@@ -196,12 +199,23 @@ async function selectAll(table: string, columns = "*", orderBy = "id") {
 
 export function AppProvider({ children }: React.PropsWithChildren) {
   const [sourceCatalog, setCatalog] = useState<Catalog>(snapshot as Catalog);
+  const [sampleMenu, setSampleMenu] = useState(false);
+  const campusCatalog = useMemo(
+    () => withCampusMenus(sourceCatalog),
+    [sourceCatalog],
+  );
+  const liveCatalog = useMemo(
+    () => withCatalogNutrition(withBurgerBreadOptions(campusCatalog)),
+    [campusCatalog],
+  );
   const catalog = useMemo(
     () =>
-      withCatalogNutrition(
-        withBurgerBreadOptions(withCampusMenus(sourceCatalog)),
-      ),
-    [sourceCatalog],
+      sampleMenu
+        ? withCatalogNutrition(
+            withBurgerBreadOptions(withSampleDay(campusCatalog)),
+          )
+        : liveCatalog,
+    [campusCatalog, liveCatalog, sampleMenu],
   );
   const [storedData, renderData] = useState<AppData>(initial);
   const data = useMemo(
@@ -210,10 +224,10 @@ export function AppProvider({ children }: React.PropsWithChildren) {
       reviews: visibleReviews(storedData),
       logs: storedData.logs.map((log) => ({
         ...log,
-        food: loggedFoodNutrition(log, catalog),
+        food: loggedFoodNutrition(log, liveCatalog),
       })),
     }),
-    [storedData, catalog],
+    [storedData, liveCatalog],
   );
   const [account] = useState(() => new AccountMutations(initial, renderData));
   const setData = account.update;
@@ -1140,6 +1154,9 @@ export function AppProvider({ children }: React.PropsWithChildren) {
     <Context.Provider
       value={{
         catalog,
+        liveCatalog,
+        sampleMenu,
+        setSampleMenu,
         data: signingOut ? initial : data,
         signingOut,
         reviewDraft: signingOut ? null : reviewDraft,

@@ -1,5 +1,5 @@
 import { useTheme } from "../../state/ThemeProvider";
-import React, { useMemo, useEffect, useState } from "react";
+import React, { useMemo, useState } from "react";
 import {
   Platform,
   RefreshControl,
@@ -9,6 +9,8 @@ import {
 } from "react-native";
 import { router } from "expo-router";
 import { useApp } from "../../state/AppProvider";
+import ChoiceMenu from "../../components/ChoiceMenu";
+import { useCampusNow } from "../../lib/use-campus-now";
 import {
   Art,
   EmptyState,
@@ -55,9 +57,27 @@ const kitchenArtwork: Record<string, string> = {
 };
 
 export default function Menu() {
+  const { sampleMenu, setSampleMenu } = useApp();
   const [location, setLocation] = useState<DiningLocation>(diningLocations[0]);
   return (
-    <FixedScreen title="Menu" tab>
+    <FixedScreen
+      title="Menu"
+      tab
+      right={
+        <ChoiceMenu
+          label={sampleMenu ? "Sample · Nov 18" : "Today"}
+          accessibilityLabel={
+            sampleMenu ? "Menu day, sample November 18" : "Menu day, today"
+          }
+          options={[
+            { value: "today", label: "Today" },
+            { value: "sample", label: "Sample day · Nov 18, 2026" },
+          ]}
+          selected={sampleMenu ? "sample" : "today"}
+          onSelect={(value) => setSampleMenu(value === "sample")}
+        />
+      }
+    >
       <LocationTabs selected={location} onSelect={setLocation} />
       {location.key === "benson" ? (
         <BensonMenu />
@@ -75,6 +95,7 @@ function BensonMenu() {
   const { colors, s } = useTheme();
   const {
     catalog: fullCatalog,
+    sampleMenu,
     data,
     userId,
     refreshing,
@@ -91,12 +112,8 @@ function BensonMenu() {
       ),
     [fullCatalog, data.profile.dietary],
   );
-  const [now, setNow] = useState(new Date());
+  const now = useCampusNow();
   const starred = data.profile.starred_kitchens ?? DEFAULT_STARRED_KITCHENS;
-  useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 30000);
-    return () => clearInterval(timer);
-  }, []);
   const kitchens = kitchenMenus(
     catalog,
     now,
@@ -274,10 +291,15 @@ function BensonMenu() {
           { fontSize: 11, marginTop: 22, textAlign: "center" },
         ]}
       >
-        {syncError ??
-          (sync
-            ? "Updated " + dateLabel(campusDate(sync)) + ", " + timeLabel(sync)
-            : "Menu saved on this device")}
+        {sampleMenu
+          ? "Saved menu · November 18, 2026 · 12:15 PM Pacific"
+          : (syncError ??
+            (sync
+              ? "Updated " +
+                dateLabel(campusDate(sync)) +
+                ", " +
+                timeLabel(sync)
+              : "Menu saved on this device"))}
       </T>
     </ScrollView>
   );

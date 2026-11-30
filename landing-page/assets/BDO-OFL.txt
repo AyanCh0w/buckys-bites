@@ -1,3 +1,4 @@
+Copyright © 2017 by Lokal Container. All rights reserved.
 Copyright 2020 The BDO Grotesk Project Authors (https://github.com/LCTipografi/BDO-Grotesk)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

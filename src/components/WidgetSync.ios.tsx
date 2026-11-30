@@ -27,7 +27,14 @@ function loadWidgets(): WidgetModules | null {
 }
 
 export default function WidgetSync() {
-  const { catalog, data, userId, ready, refresh, refreshAccount } = useApp();
+  const {
+    liveCatalog: catalog,
+    data,
+    userId,
+    ready,
+    refresh,
+    refreshAccount,
+  } = useApp();
   const current = useRef({
     catalog,
     data,

@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect } from "react";
+import React, { useMemo, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { FixedScreen, EmptyState } from "./ui";
@@ -8,6 +8,7 @@ import { KitchenDishes } from "./KitchenDishes";
 import { ServiceTimeline } from "./ServiceTimeline";
 import { ScrollEdgeFade, ScrollUnderBar } from "./scroll-under-bar";
 import { useApp } from "../state/AppProvider";
+import { useCampusNow } from "../lib/use-campus-now";
 import { campusDate, currentMeal } from "../lib/domain";
 import { matchesDietary, rankMenuFoods } from "../lib/discovery";
 import { kitchenKey, kitchenName } from "../lib/theme";
@@ -34,11 +35,7 @@ export function KitchenMenu({
     () => browsingCatalog(fullCatalog, data.profile.dietary),
     [fullCatalog, data.profile.dietary],
   );
-  const [now, setNow] = useState(new Date());
-  useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 30000);
-    return () => clearInterval(timer);
-  }, []);
+  const now = useCampusNow();
   const stations = catalog.stations.filter(
     (s) => kitchenKey(s.name) === kitchen && (!cafe || s.cafe_id === cafe),
   );
