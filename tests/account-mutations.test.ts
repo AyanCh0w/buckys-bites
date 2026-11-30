@@ -6,6 +6,8 @@ import {
   insertLog,
   putReview,
   removeLog,
+  visibleReviews,
+  withAuthorBlock,
 } from "../src/state/account-mutations";
 import { applyReviewVote, nutritionTotals } from "../src/lib/domain";
 import type { AppData, FoodLog, Review } from "../src/lib/types";
@@ -25,6 +27,35 @@ const initial: AppData = {
     dietary: [],
   },
 };
+
+test("blocking hides every review by one author and unblocking restores the cached feed", () => {
+  const source = {
+    ...initial,
+    reviews: [
+      review,
+      { ...review, id: "second" },
+      { ...review, id: "other", user_id: "b" },
+    ],
+  };
+  const author = {
+    blocked_user_id: review.user_id,
+    display_name: review.display_name,
+  };
+  const blocked = withAuthorBlock(
+    withAuthorBlock(source, author, true),
+    author,
+    true,
+  );
+  assert.equal(blocked.blockedAuthors?.length, 1);
+  assert.deepEqual(
+    visibleReviews(blocked).map((r) => r.id),
+    ["other"],
+  );
+  assert.deepEqual(
+    visibleReviews(withAuthorBlock(blocked, author, false)),
+    source.reviews,
+  );
+});
 const meal = {
   id: "pending-meal",
   user_id: "a",

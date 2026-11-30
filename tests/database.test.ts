@@ -214,6 +214,90 @@ test("database authorization, atomic logs, eligibility, history, votes, and dele
     publicReview = (await db.query("select * from bites_public_reviews"))
       .rows[0] as any;
     assert.equal(publicReview.show_rank_ring, false);
+    await db.exec(
+      await fs.readFile(
+        "supabase/migrations/20261129090000_review_safety_and_deletion.sql",
+        "utf8",
+      ),
+    );
+    await asUser(
+      b,
+      "insert into bites_reports(user_id,review_id,reason) values($1,$2,'QA reason')",
+      [b, r.id],
+    );
+    assert.equal(
+      (await asUser(a, "select * from bites_reports")).rows.length,
+      0,
+    );
+    await assert.rejects(
+      asUser(b, "insert into bites_blocked_authors values($1,$1,'Me')", [b]),
+      /check constraint/,
+    );
+    await assert.rejects(
+      asUser(b, "insert into bites_blocked_authors values($1,$2,'Other')", [
+        a,
+        b,
+      ]),
+      /row-level security/,
+    );
+    await asUser(
+      b,
+      "insert into bites_blocked_authors values($1,$2,'Bronco')",
+      [b, a],
+    );
+    assert.equal(
+      (
+        await asUser(b, "select * from bites_public_reviews where id=$1", [
+          r.id,
+        ])
+      ).rows.length,
+      0,
+    );
+    assert.equal(
+      (
+        await asUser(a, "select * from bites_public_reviews where id=$1", [
+          r.id,
+        ])
+      ).rows.length,
+      1,
+    );
+    assert.equal(
+      (await asUser(a, "select * from bites_blocked_authors")).rows.length,
+      0,
+    );
+    await asUser(
+      b,
+      "delete from bites_blocked_authors where blocked_user_id=$1",
+      [a],
+    );
+    assert.equal(
+      (
+        await asUser(b, "select * from bites_public_reviews where id=$1", [
+          r.id,
+        ])
+      ).rows.length,
+      1,
+    );
+    await assert.rejects(
+      asUser(
+        a,
+        "select bites_save_review($1,5,'Visit https://spam.example', $2)",
+        [food, r.id],
+      ),
+      /remove links/,
+    );
+    await assert.rejects(
+      asUser(a, "update bites_profiles set display_name='go die' where id=$1", [
+        a,
+      ]),
+      /abusive language/,
+    );
+    await assert.rejects(
+      asUser(b, "insert into bites_community_suspensions(user_id) values($1)", [
+        a,
+      ]),
+      /permission denied/,
+    );
     await asUser(
       a,
       "update bites_profiles set show_rank_ring=true where id=$1",
@@ -442,6 +526,67 @@ test("database authorization, atomic logs, eligibility, history, votes, and dele
       (await asUser(b, "select * from bites_deletion_requests")).rows.length,
       0,
     );
+    await db.exec("set role anon");
+    await assert.rejects(
+      db.query("select bites_delete_my_account()"),
+      /permission denied/,
+    );
+    await db.exec("reset role");
+    await asUser(b, "select bites_log_food($1,1,'Lunch')", [version]);
+    const toHide = await asUser(
+      b,
+      "select bites_save_review($1,4,'Nice') as id",
+      [food],
+    );
+    await db.query(
+      "insert into bites_community_suspensions(user_id) values($1)",
+      [b],
+    );
+    assert.equal(
+      (
+        await asUser(a, "select * from bites_public_reviews where id=$1", [
+          (toHide.rows[0] as { id: string }).id,
+        ])
+      ).rows.length,
+      0,
+    );
+    await assert.rejects(
+      asUser(
+        b,
+        "update bites_profiles set display_name='Another name' where id=$1",
+        [b],
+      ),
+      /suspended/,
+    );
+    await asUser(
+      a,
+      "insert into bites_blocked_authors values($1,$2,'Bronco')",
+      [a, b],
+    );
+    await asUser(a, "select bites_delete_my_account()");
+    assert.equal(
+      (await db.query("select id from auth.users where id=$1", [a])).rows
+        .length,
+      0,
+    );
+    assert.equal(
+      (await db.query("select id from auth.users where id=$1", [b])).rows
+        .length,
+      1,
+    );
+    for (const table of [
+      "bites_eating_history",
+      "bites_preferences",
+      "bites_blocked_authors",
+      "bites_deletion_requests",
+      "bites_review_submissions",
+    ]) {
+      assert.equal(
+        (await db.query(`select 1 from ${table} where user_id=$1`, [a])).rows
+          .length,
+        0,
+      );
+    }
   } finally {
     await db.close();
   }

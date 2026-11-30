@@ -18,6 +18,8 @@ import {
   putReview,
   removeLog,
   removeReview,
+  visibleReviews,
+  withAuthorBlock,
   type AccountWrite,
 } from "./account-mutations";
 import { menuNutrition } from "../lib/menu-nutrition";
@@ -29,6 +31,7 @@ import snapshot from "../data/catalog.json";
 import { withCampusMenus } from "../lib/campus-catalog";
 import { supabase } from "../lib/supabase";
 import { accountSession } from "../lib/account-auth";
+import { onAppleCredentialRevoked } from "../lib/apple-auth";
 import { previewAccountEnabled } from "../lib/config";
 import { avatarId, isAvatarId } from "../lib/avatars";
 import { DEFAULT_STARRED_KITCHENS } from "../lib/menu";
@@ -52,6 +55,7 @@ import {
 } from "../lib/domain";
 import type {
   AppData,
+  BlockedAuthor,
   Catalog,
   Food,
   FoodLog,
@@ -86,6 +90,7 @@ const DIETARY_KEY = "buckys-bites:dietary:v1";
 const HOME_KEY = "buckys-bites:home-layout:v1";
 const LEGACY_STARS_KEY = "buckys-bites:starred-kitchens:v1";
 const CATALOG_KEY = "buckys-bites:catalog:v3";
+const GUEST_BLOCKS_KEY = "buckys-bites:guest-blocked-authors:v1";
 type Toast = {
   message: string;
   tone?: "info" | "success" | "error";
@@ -155,8 +160,9 @@ type AppContext = {
   saveMealPreferences: (dietary: string[]) => Promise<void>;
   saveProfile: (changes: PublicProfile | Preferences) => Promise<void>;
   toggleKitchenStar: (key: string) => void;
-  report: (id: string, reason: string) => void;
-  requestAccountDeletion: () => void;
+  report: (id: string, reason: string) => Promise<void>;
+  setAuthorBlocked: (author: BlockedAuthor, blocked: boolean) => Promise<void>;
+  deleteMyAccount: () => Promise<void>;
   userId: string | null;
 };
 const Context = createContext<AppContext | null>(null);
@@ -201,6 +207,7 @@ export function AppProvider({ children }: React.PropsWithChildren) {
   const data = useMemo(
     () => ({
       ...storedData,
+      reviews: visibleReviews(storedData),
       logs: storedData.logs.map((log) => ({
         ...log,
         food: loggedFoodNutrition(log, catalog),
@@ -408,7 +415,7 @@ export function AppProvider({ children }: React.PropsWithChildren) {
     const revision = account.revision;
     const request = ++accountRequest.current;
     const signedIn = Boolean(userId && userId !== "local");
-    const [reviews, selections, privateRows] = await Promise.all([
+    const [reviews, selections, privateRows, blocks] = await Promise.all([
       selectAll("bites_public_reviews").catch(() => null),
       signedIn
         ? selectAll("bites_votes", "review_id,vote", "review_id").catch(
@@ -423,6 +430,16 @@ export function AppProvider({ children }: React.PropsWithChildren) {
             selectAll("bites_review_submissions"),
           ]).catch(() => null)
         : null,
+      (signedIn
+        ? selectAll(
+            "bites_blocked_authors",
+            "blocked_user_id,display_name",
+            "blocked_user_id",
+          ).then((rows) => rows.data as BlockedAuthor[])
+        : AsyncStorage.getItem(GUEST_BLOCKS_KEY).then((raw): BlockedAuthor[] =>
+            raw ? JSON.parse(raw) : [],
+          )
+      ).catch(() => null),
     ]);
     // A response from before a tap (even one already confirmed) is stale.
     if (
@@ -434,7 +451,9 @@ export function AppProvider({ children }: React.PropsWithChildren) {
     setBackendAvailable(!!reviews);
     setData((d) => ({
       ...d,
+      ...(blocks && { blockedAuthors: blocks }),
       ...(reviews &&
+        (signedIn || blocks) &&
         (selections || !d.reviews.length) && { reviews: reviews.data }),
       ...(reviews &&
         selections && {
@@ -450,9 +469,18 @@ export function AppProvider({ children }: React.PropsWithChildren) {
       }),
     }));
     if (!selections) throw new Error("Couldn’t refresh your review votes.");
+    if (!blocks) throw new Error("Couldn’t refresh your blocked authors.");
     if (signedIn && !privateRows)
       throw new Error("Couldn’t refresh your account.");
   }, [account, setData, userId]);
+
+  useEffect(() => {
+    if (!accountSession(session, "apple")) return;
+    return onAppleCredentialRevoked(() => {
+      if (identity.current === session?.user.id)
+        void supabase.auth.signOut({ scope: "local" });
+    });
+  }, [session?.user.id, session?.user.app_metadata]);
 
   const catalogRefreshRunning = useRef(false);
   const refresh = useCallback(async () => {
@@ -1036,7 +1064,7 @@ export function AppProvider({ children }: React.PropsWithChildren) {
   };
   const report = (id: string, reason: string) => {
     if (!session) throw new Error("Sign in to report a review.");
-    enqueue(
+    return enqueue(
       {
         apply: (d) => d,
         persist: async () => {
@@ -1053,19 +1081,60 @@ export function AppProvider({ children }: React.PropsWithChildren) {
       "Couldn’t submit your report.",
     );
   };
-  const requestAccountDeletion = () => {
-    if (!session) throw new Error("Sign in to request account deletion.");
-    enqueue(
+  const setAuthorBlocked: AppContext["setAuthorBlocked"] = async (
+    author,
+    blocked,
+  ) => {
+    if (author.blocked_user_id === userId)
+      throw new Error("Choose another reviewer.");
+    const apply = (d: AppData) => withAuthorBlock(d, author, blocked);
+    return enqueue(
+      {
+        apply,
+        persist: async (confirmed) => {
+          if (!session) {
+            await AsyncStorage.setItem(
+              GUEST_BLOCKS_KEY,
+              JSON.stringify(apply(confirmed).blockedAuthors),
+            );
+          } else if (blocked) {
+            checked(
+              await supabase
+                .from("bites_blocked_authors")
+                .upsert(
+                  { user_id: session.user.id, ...author },
+                  { ignoreDuplicates: true },
+                ),
+            );
+          } else {
+            checked(
+              await supabase
+                .from("bites_blocked_authors")
+                .delete()
+                .eq("user_id", session.user.id)
+                .eq("blocked_user_id", author.blocked_user_id),
+            );
+          }
+        },
+      },
+      "Couldn’t update your blocked authors.",
+    );
+  };
+  const deleteMyAccount = async () => {
+    if (!session) throw new Error("Sign in to delete your account.");
+    const owner = session.user.id;
+    // Settle writes under the original identity before clearing the session.
+    await enqueue(
       {
         apply: (d) => d,
         persist: async () => {
-          checked(await supabase.rpc("bites_request_account_deletion"));
-          if (identity.current === userId)
-            notify("Your deletion request has been submitted");
+          checked(await supabase.rpc("bites_delete_my_account"));
         },
       },
-      "Couldn’t submit your deletion request.",
+      "Couldn’t delete your account.",
     );
+    if (identity.current === owner)
+      await supabase.auth.signOut({ scope: "local" });
   };
   return (
     <Context.Provider
@@ -1109,7 +1178,8 @@ export function AppProvider({ children }: React.PropsWithChildren) {
         saveHomeLayout,
         saveMealPreferences,
         report,
-        requestAccountDeletion,
+        setAuthorBlocked,
+        deleteMyAccount,
         userId: signingOut ? null : userId,
       }}
     >

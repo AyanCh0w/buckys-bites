@@ -1,6 +1,7 @@
 import { useTheme } from "../state/ThemeProvider";
 import { Host } from "@expo/ui";
 import { useHaptic } from "../lib/haptics";
+import { secondaryFont } from "../lib/fonts";
 import { Picker, Text } from "@expo/ui/swift-ui";
 import { disabled, font, pickerStyle, tag } from "@expo/ui/swift-ui/modifiers";
 
@@ -40,7 +41,7 @@ export default function Segments({
               tag(x),
               disabled(disabledValues.includes(x)),
               font({
-                family: "HelveticaNeue-MediumCond",
+                family: secondaryFont,
                 size: 14,
                 textStyle: "body",
               }),

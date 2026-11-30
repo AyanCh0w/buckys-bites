@@ -2,6 +2,7 @@ import { useTheme } from "../../state/ThemeProvider";
 import { NativeTabs } from "expo-router/native-tabs";
 import { navigationIcons } from "../../lib/navigation-icons";
 import { useHaptic } from "../../lib/haptics";
+import { secondaryFont } from "../../lib/fonts";
 
 export default function TabsLayout() {
   const { colors } = useTheme();
@@ -14,7 +15,7 @@ export default function TabsLayout() {
         },
       }}
       tintColor={colors.accent}
-      labelStyle={{ fontSize: 14, fontFamily: "HelveticaNeue-MediumCond" }}
+      labelStyle={{ fontSize: 14, fontFamily: secondaryFont }}
     >
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Icon

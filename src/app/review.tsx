@@ -235,6 +235,10 @@ function ReviewForm({
         </View>
         <View style={s.note}>
           <T style={s.caption}>
+            Keep reviews about the dish. Harassment, spam, and sharing personal
+            information can lead to removal or suspension.
+          </T>
+          <T style={s.caption}>
             Your name, avatar, karma, day eaten, meal, and review are public.
             Your meal logs are visible to you and the app developer, not other
             students.

@@ -1,4 +1,10 @@
-import type { AppData, FoodLog, Profile, Review } from "../lib/types";
+import type {
+  AppData,
+  BlockedAuthor,
+  FoodLog,
+  Profile,
+  Review,
+} from "../lib/types";
 
 type Change = (data: AppData) => AppData;
 export type AccountWrite = {
@@ -126,6 +132,23 @@ export function insertLog(
       ...data.history,
     ],
   };
+}
+
+export function withAuthorBlock(
+  data: AppData,
+  author: BlockedAuthor,
+  blocked: boolean,
+): AppData {
+  const others = (data.blockedAuthors ?? []).filter(
+    (row) => row.blocked_user_id !== author.blocked_user_id,
+  );
+  return { ...data, blockedAuthors: blocked ? [...others, author] : others };
+}
+
+export function visibleReviews(data: AppData) {
+  if (!data.blockedAuthors?.length) return data.reviews;
+  const ids = new Set(data.blockedAuthors.map((row) => row.blocked_user_id));
+  return data.reviews.filter((review) => !ids.has(review.user_id));
 }
 
 export function removeReview(data: AppData, id: string): AppData {

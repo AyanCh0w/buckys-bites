@@ -24,6 +24,8 @@ import { Avatar } from "../components/Avatar";
 import { HomeLayoutArt } from "../components/home-layout-art";
 import { KarmaRankCustomizer } from "../components/karma-rank-customizer";
 import { reviewerKarma } from "../lib/karma-ranks";
+import { accountSession } from "../lib/account-auth";
+import fontLicense from "../../assets/fonts/BDO-OFL.json";
 
 const nutritionSections = {
   dietary: "Dietary Preferences",
@@ -124,9 +126,13 @@ function SettingsForm({
     refreshAccount,
     saveProfile,
     saveMealPreferences,
-    requestAccountDeletion,
+    deleteMyAccount,
+    session,
+    setAuthorBlocked,
     notify,
   } = useApp();
+  const { removed } = useLocalSearchParams<{ removed?: string }>();
+  const appleAccount = Boolean(accountSession(session, "apple"));
   const [editedName, setName] = useState(initialDraft?.name);
   const [editedAvatar, setAvatar] = useState(initialDraft?.avatar);
   const [editedRankRing, setRankRing] = useState(initialDraft?.showRankRing);
@@ -149,6 +155,7 @@ function SettingsForm({
   const [editedHaptics, setHaptics] = useState(initialDraft?.haptics);
   const haptics = editedHaptics ?? data.profile.haptics;
   const [deleting, setDeleting] = useState(false);
+  const [showFontLicense, setShowFontLicense] = useState(false);
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
@@ -560,6 +567,29 @@ function SettingsForm({
         {section === "general" && <SignOutButton />}
         {section === "privacy" && (
           <>
+            {removed && !session && (
+              <View style={[s.note, { gap: 8 }]}>
+                <T accessibilityRole="header">Your account has been deleted.</T>
+                {removed === "apple" && (
+                  <>
+                    <T>
+                      To remove the Apple authorization, open Settings, tap your
+                      name, then Sign in with Apple. Choose Bucky’s Bites and
+                      tap Delete.
+                    </T>
+                    <Button
+                      secondary
+                      title="Apple’s instructions"
+                      onPress={() =>
+                        void Linking.openURL(
+                          "https://support.apple.com/en-us/102571",
+                        )
+                      }
+                    />
+                  </>
+                )}
+              </View>
+            )}
             <T style={s.sectionTitle}>How Your Data Is Stored</T>
             <T style={s.body}>
               Your meals are stored online in Supabase with your account, dish,
@@ -582,9 +612,31 @@ function SettingsForm({
             <T style={s.sectionTitle}>Eating History</T>
             <T style={s.body}>
               When you delete a log, a minimal record of the dish and eating
-              time preserves review and voting eligibility. You can request
-              removal of your account and its associated data below.
+              time preserves review and voting eligibility. Deleting your
+              account removes that history too.
             </T>
+            <Button
+              secondary
+              title="Read the privacy policy"
+              onPress={() => void Linking.openURL("https://bucky.eat/privacy/")}
+            />
+            {!!data.blockedAuthors?.length && (
+              <View style={{ gap: 8 }}>
+                <T style={s.sectionTitle}>Blocked authors</T>
+                {data.blockedAuthors.map((author) => (
+                  <Button
+                    key={author.blocked_user_id}
+                    secondary
+                    title={`Unblock ${author.display_name}`}
+                    onPress={() => {
+                      void setAuthorBlocked(author, false)
+                        .then(() => notify("Author unblocked"))
+                        .catch(() => {});
+                    }}
+                  />
+                ))}
+              </View>
+            )}
             {userId && !local && (
               <>
                 <Button
@@ -594,20 +646,22 @@ function SettingsForm({
                 />
                 <Button
                   secondary
-                  title="Request account deletion"
-                  onPress={() => setDeleting(true)}
+                  title="Delete account"
+                  onPress={() => {
+                    setError("");
+                    setDeleting(true);
+                  }}
                 />
               </>
             )}
             {deleting && (
               <View style={[s.note, { gap: 12 }]}>
                 <T style={{ fontWeight: "600" }}>
-                  Request removal of your account and data.
+                  Permanently delete your account?
                 </T>
                 <T style={s.caption}>
-                  The developer will receive your request to remove your
-                  account, meals, reviews, and preferences. Type DELETE to
-                  submit the request.
+                  This removes your account, meals, reviews, votes, and
+                  preferences. Type DELETE to confirm. This action is permanent.
                 </T>
                 <Input
                   value={confirm}
@@ -616,20 +670,40 @@ function SettingsForm({
                   autoCapitalize="characters"
                 />
                 <Button
-                  title="Submit deletion request"
+                  title="Permanently delete account"
+                  testID="confirm-delete-account"
+                  loading={saving}
                   haptic={false}
-                  disabled={confirm !== "DELETE"}
-                  onPress={() => {
+                  disabled={saving || confirm !== "DELETE"}
+                  onPress={async () => {
+                    if (saving) return;
+                    setSaving(true);
+                    setError("");
                     try {
-                      requestAccountDeletion();
+                      await deleteMyAccount();
                       playHaptic("success");
-                      setDeleting(false);
-                      setConfirm("");
-                      notify("Submitting your deletion request…");
+                      router.replace({
+                        pathname: "/settings",
+                        params: {
+                          section: "privacy",
+                          removed: appleAccount ? "apple" : "account",
+                        },
+                      });
                     } catch (e) {
                       playHaptic("error");
                       setError((e as Error).message);
+                      setSaving(false);
                     }
+                  }}
+                />
+                <Button
+                  secondary
+                  title="Cancel"
+                  disabled={saving}
+                  onPress={() => {
+                    setDeleting(false);
+                    setConfirm("");
+                    setError("");
                   }}
                 />
                 {Boolean(error) && <T style={{ color: colors.red }}>{error}</T>}
@@ -663,9 +737,14 @@ function SettingsForm({
             <T style={s.body}>
               Review only food you’ve eaten. Be useful, honest, and respectful.
               Don’t post harassment, spam, personal information, or claims of
-              allergy safety. Use the review’s options to report content. Public
-              reviews may be hidden by a moderator.
+              allergy safety. Open Review options to report a review or block
+              its author. Moderators can hide reviews and suspend accounts.
             </T>
+            <Button
+              secondary
+              title="App support"
+              onPress={() => void Linking.openURL("https://bucky.eat/support/")}
+            />
             <T style={s.body}>
               One new review per dish every rolling seven days, with an eating
               record within 72 hours. Star edits also require a recent meal.
@@ -674,6 +753,20 @@ function SettingsForm({
               reviews no longer count.
             </T>
             <T style={s.caption}>Version 1.0 · Initial campus release</T>
+            <Button
+              secondary
+              title={
+                showFontLicense
+                  ? "Hide font license"
+                  : "BDO Grotesk font license"
+              }
+              onPress={() => setShowFontLicense(!showFontLicense)}
+            />
+            {showFontLicense && (
+              <T selectable style={s.caption}>
+                {fontLicense}
+              </T>
+            )}
           </>
         )}
       </View>

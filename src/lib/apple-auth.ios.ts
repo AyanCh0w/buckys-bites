@@ -3,6 +3,11 @@ import * as Crypto from "expo-crypto";
 import { supabase } from "./supabase";
 import { performAppleSignIn } from "./apple-auth-flow";
 
+export function onAppleCredentialRevoked(onRevoke: () => void) {
+  const subscription = AppleAuthentication.addRevokeListener(onRevoke);
+  return () => subscription.remove();
+}
+
 export async function signInWithApple() {
   return performAppleSignIn({
     createChallenge: async () => {

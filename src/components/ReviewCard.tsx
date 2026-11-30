@@ -11,6 +11,7 @@ import { Avatar } from "./Avatar";
 import { RatingScore } from "./rating-score";
 import { ReviewAuthor, ReviewLayout } from "./review-layout";
 import { ReviewVotes } from "./review-votes";
+import { ReviewSafety } from "./review-safety";
 
 function ReviewFoodHeader({
   review,
@@ -151,6 +152,7 @@ export function ReviewCard({
             ) : undefined
           }
         />
+        <ReviewSafety key={review.id} review={review} />
       </View>
     </View>
   );

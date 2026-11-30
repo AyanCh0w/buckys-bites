@@ -201,6 +201,7 @@ export type ReviewSubmission = {
   submitted_at: string;
 };
 export type AppData = {
+  blockedAuthors?: BlockedAuthor[];
   submissions: ReviewSubmission[];
   logs: FoodLog[];
   history: Eating[];
@@ -209,3 +210,5 @@ export type AppData = {
   votes: Record<string, number>;
   profile: Profile;
 };
+
+export type BlockedAuthor = { blocked_user_id: string; display_name: string };
