@@ -204,6 +204,62 @@ test("database authorization, atomic logs, eligibility, history, votes, and dele
     await asUser(b, "select bites_vote($1,1)", [r.id]);
     let publicReview = (await db.query("select * from bites_public_reviews"))
       .rows[0] as any;
+    // Run the additive migration against existing accounts and reviews.
+    await db.exec(
+      await fs.readFile(
+        "supabase/migrations/20261126100000_karma_rank_rings.sql",
+        "utf8",
+      ),
+    );
+    publicReview = (await db.query("select * from bites_public_reviews"))
+      .rows[0] as any;
+    assert.equal(publicReview.show_rank_ring, false);
+    await asUser(
+      a,
+      "update bites_profiles set show_rank_ring=true where id=$1",
+      [a],
+    );
+    await db.exec("set role anon");
+    try {
+      const visible = (
+        await db.query<any>("select * from bites_public_reviews where id=$1", [
+          r.id,
+        ])
+      ).rows[0];
+      assert.equal(visible.show_rank_ring, true);
+      assert.equal(visible.karma, 1);
+      assert.equal("preferences" in visible, false);
+    } finally {
+      await db.exec("reset role");
+    }
+    await asUser(
+      b,
+      "update bites_profiles set show_rank_ring=false where id=$1",
+      [a],
+    );
+    assert.equal(
+      (
+        await db.query<any>(
+          "select show_rank_ring from bites_profiles where id=$1",
+          [a],
+        )
+      ).rows[0].show_rank_ring,
+      true,
+    );
+    await asUser(
+      a,
+      "update bites_profiles set show_rank_ring=false where id=$1",
+      [a],
+    );
+    assert.equal(
+      (
+        await db.query<any>(
+          "select show_rank_ring from bites_public_reviews where id=$1",
+          [r.id],
+        )
+      ).rows[0].show_rank_ring,
+      false,
+    );
     assert.equal(publicReview.karma, 1);
     assert.equal(publicReview.upvotes, 1);
     assert.equal(publicReview.avatar_id, "classic");

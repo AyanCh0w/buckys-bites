@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { View, type ViewStyle } from "react-native";
+import { Platform, View, type ViewStyle } from "react-native";
 import { assets } from "../data/assets";
 import sheet from "../data/bakery-thumbnails.json";
 import { BAKERY_KEY } from "../lib/menu";
@@ -99,7 +99,8 @@ export function BakeryThumbnail({
     <View style={[frame, { overflow: "hidden" }]} accessible={false}>
       <Image
         source={image}
-        accessible={false}
+        accessible={Platform.OS === "web" ? undefined : false}
+        aria-hidden
         accessibilityIgnoresInvertColors
         loading="eager"
         contentFit="fill"

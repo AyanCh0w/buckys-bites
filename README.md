@@ -17,6 +17,8 @@ Public Supabase defaults already exist in `src/lib/supabase.ts`. To override the
 
 Guests can browse the menu and reviews. Sign in with Apple or an existing username and password to log food and write reviews. Browser development provides a visual preview profile. [Sign-in and App Review setup](docs/apple-sign-in.md)
 
+iPhone home screen widgets show today’s menu, a selected kitchen’s featured dishes or favorites, and recent or top reviews in small, medium, and large sizes. They require a native iOS build. [Widget setup and refresh behavior](docs/home-screen-widgets.md)
+
 ## Project layout
 
 | Path | Purpose |

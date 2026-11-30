@@ -1,0 +1,455 @@
+{
+  "date": "2026-11-13",
+  "source": "https://scudining.cafebonappetit.com/cafe/fresh-bytes/2026-11-13/",
+  "sections": [
+    {
+      "name": "Desserts",
+      "items": [
+        {
+          "name": "biscoff pumpkin cheesecake with salted caramel drizzle",
+          "price": 6,
+          "description": "pumpkin cheesecake with biscoff cookie crust and salted caramel drizzle",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "biscoff-pumpkin-cheesecake-with-salted-caramel-drizzle",
+          "artwork": "dishes/biscoff-pumpkin-cheesecake-with-salted-caramel-drizzle"
+        },
+        {
+          "name": "chocolate chess pie",
+          "price": 6,
+          "description": "Southern style chocolate custard filling in a buttery pie crust",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "chocolate-chess-pie",
+          "artwork": "dishes/chocolate-chess-pie"
+        }
+      ]
+    },
+    {
+      "name": "Smoothies",
+      "items": [
+        {
+          "name": "Strawnana",
+          "price": 7.9,
+          "description": "strawberry, banana, and apple juice",
+          "dietary_tags": [
+            "Vegan"
+          ],
+          "id": "strawnana",
+          "artwork": "fresh-bytes/strawnana"
+        },
+        {
+          "name": "Sun-Kissed Mango",
+          "price": 7.9,
+          "description": "mango, peach, lemonade",
+          "dietary_tags": [
+            "Vegan"
+          ],
+          "id": "sun-kissed-mango",
+          "artwork": "fresh-bytes/sun-kissed-mango"
+        },
+        {
+          "name": "Mixed Berry Blast",
+          "price": 7.9,
+          "description": "orange juice, strawberries, blueberries, vanilla yogurt",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "mixed-berry-blast",
+          "artwork": "fresh-bytes/mixed-berry-blast"
+        },
+        {
+          "name": "Peach Paradise",
+          "price": 7.9,
+          "description": "peach juice, peaches, banana, vanilla yogurt",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "peach-paradise",
+          "artwork": "fresh-bytes/peach-paradise"
+        }
+      ]
+    },
+    {
+      "name": "Pastries",
+      "items": [
+        {
+          "name": "San Francisco Fine Bakery Raised Glazed Donut",
+          "price": 3.2,
+          "description": "",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "san-francisco-fine-bakery-raised-glazed-donut",
+          "artwork": "fresh-bytes/glazed-donut"
+        },
+        {
+          "name": "San Francisco Fine Bakery Raised Chocolate Donut",
+          "price": 3.2,
+          "description": "",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "san-francisco-fine-bakery-raised-chocolate-donut",
+          "artwork": "fresh-bytes/chocolate-donut"
+        },
+        {
+          "name": "San Francisco Fine Bakery Old Fashion Glazed Donut",
+          "price": 3.2,
+          "description": "",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "san-francisco-fine-bakery-old-fashion-glazed-donut",
+          "artwork": "fresh-bytes/old-fashioned-donut"
+        },
+        {
+          "name": "San Francisco Fine Bakery Apple Fritter",
+          "price": 3.6,
+          "description": "",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "san-francisco-fine-bakery-apple-fritter",
+          "artwork": "fresh-bytes/apple-fritter"
+        },
+        {
+          "name": "San Francisco Fine Bakery Plain Bagel",
+          "price": 3.1,
+          "description": "",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "san-francisco-fine-bakery-plain-bagel",
+          "artwork": "fresh-bytes/plain-bagel"
+        },
+        {
+          "name": "San Francisco Fine Bakery Everything Bagel",
+          "price": 3.1,
+          "description": "",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "san-francisco-fine-bakery-everything-bagel",
+          "artwork": "fresh-bytes/plain-bagel"
+        },
+        {
+          "name": "San Francisco Fine Bakery Wheat Bagel",
+          "price": 3.1,
+          "description": "",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "san-francisco-fine-bakery-wheat-bagel",
+          "artwork": "fresh-bytes/plain-bagel"
+        },
+        {
+          "name": "San Francisco Fine Bakery Blueberry Bagel",
+          "price": 3.1,
+          "description": "",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "san-francisco-fine-bakery-blueberry-bagel",
+          "artwork": "fresh-bytes/plain-bagel"
+        },
+        {
+          "name": "San Francisco Fine Bakery Jalapeno Bagel",
+          "price": 3.1,
+          "description": "",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "san-francisco-fine-bakery-jalapeno-bagel",
+          "artwork": "fresh-bytes/plain-bagel"
+        },
+        {
+          "name": "City Baking Co. Vegan Morning Glory Muffin",
+          "price": 4.05,
+          "description": "",
+          "dietary_tags": [
+            "Vegan"
+          ],
+          "id": "city-baking-co-vegan-morning-glory-muffin",
+          "artwork": "dishes/blueberry-muffin"
+        },
+        {
+          "name": "City Baking Co. Morning Bun",
+          "price": 4.7,
+          "description": "",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "city-baking-co-morning-bun",
+          "artwork": "fresh-bytes/morning-bun"
+        },
+        {
+          "name": "City Baking Co. Spinach and Feta Croissant",
+          "price": 5.25,
+          "description": "",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "city-baking-co-spinach-and-feta-croissant",
+          "artwork": "dishes/croissant"
+        },
+        {
+          "name": "City Baking Co. Cinnamon Twist",
+          "price": 4.8,
+          "description": "",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "city-baking-co-cinnamon-twist",
+          "artwork": "fresh-bytes/cinnamon-twist"
+        },
+        {
+          "name": "City Baking Co. Sweet Cheese Pastry",
+          "price": 4.9,
+          "description": "",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "city-baking-co-sweet-cheese-pastry",
+          "artwork": "fresh-bytes/sweet-cheese-pastry"
+        },
+        {
+          "name": "City Baking Co. Tomato Basil Pizetta",
+          "price": 6.46,
+          "description": "",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "city-baking-co-tomato-basil-pizetta",
+          "artwork": "dishes/margherita-pizza"
+        },
+        {
+          "name": "City Baking Co. Blueberry Scone",
+          "price": 4.25,
+          "description": "",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "city-baking-co-blueberry-scone",
+          "artwork": "fresh-bytes/blueberry-scone"
+        },
+        {
+          "name": "City Baking Co. Iced Lemon Curd Scone",
+          "price": 4.25,
+          "description": "",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "city-baking-co-iced-lemon-curd-scone",
+          "artwork": "fresh-bytes/lemon-curd-scone"
+        },
+        {
+          "name": "City Baking Co. Marble Loaf Bread",
+          "price": 4.85,
+          "description": "",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "city-baking-co-marble-loaf-bread",
+          "artwork": "fresh-bytes/marble-loaf"
+        },
+        {
+          "name": "City Baking Co. Citrus Loaf Bread",
+          "price": 4.85,
+          "description": "",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "city-baking-co-citrus-loaf-bread",
+          "artwork": "fresh-bytes/citrus-loaf"
+        },
+        {
+          "name": "City Baking Co. Chocolate Chunk Cookie with Sea Salt",
+          "price": 3.2,
+          "description": "",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "city-baking-co-chocolate-chunk-cookie-with-sea-salt",
+          "artwork": "dishes/chocolate-chip-cookie"
+        }
+      ]
+    },
+    {
+      "name": "Tapas",
+      "items": [
+        {
+          "name": "lemon pepper tater tots",
+          "price": 7.95,
+          "description": "fried crispy tots with fresh herbs garlic and seasonings",
+          "dietary_tags": [],
+          "id": "lemon-pepper-tater-tots",
+          "artwork": "dishes/lemon-pepper-tater-tots"
+        },
+        {
+          "name": "garlic chili egg noodles",
+          "price": 10.58,
+          "description": "egg noodle pasta with garlic butter, parmesan cheese, fresh greens and chili's",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "garlic-chili-egg-noodles",
+          "artwork": "dishes/garlic-chili-egg-noodles"
+        },
+        {
+          "name": "creamy tomato bisque and grilled cheese",
+          "price": 11.25,
+          "description": "butter toasted bread with melted American cheese. creamy tomato soup with garlic and basil.",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "creamy-tomato-bisque-and-grilled-cheese",
+          "artwork": "dishes/creamy-tomato-bisque-and-grilled-cheese"
+        },
+        {
+          "name": "vegan tomato bisque and succotash",
+          "price": 9.5,
+          "description": "vegan tomato soup with garlic and fresh herbs. sautéed soybeans, corn, peas and seasonal vegetables with garlic and seasonings.",
+          "dietary_tags": [
+            "Vegan"
+          ],
+          "id": "vegan-tomato-bisque-and-succotash",
+          "artwork": "dishes/vegan-tomato-bisque-and-succotash"
+        },
+        {
+          "name": "blueberry bacon sliders",
+          "price": 12.75,
+          "description": "grilled beef patties, toasted Hawaiian rolls, crispy bacon, cheese and blueberry sauce with honey, garlic and chili.",
+          "dietary_tags": [
+            "Farm to Fork"
+          ],
+          "id": "blueberry-bacon-sliders",
+          "artwork": "dishes/blueberry-bacon-sliders"
+        },
+        {
+          "name": "spiced shrimp",
+          "price": 12.79,
+          "description": "pan seared shrimp with Cajun seasoning, garlic and oil.",
+          "dietary_tags": [],
+          "id": "spiced-shrimp",
+          "artwork": "dishes/spiced-shrimp-v2"
+        },
+        {
+          "name": "chorizo mac & cheese",
+          "price": 11.25,
+          "description": "Loaded mac and cheese with wheat noodles, cheese, pork, garlic, seasonings and spices.",
+          "dietary_tags": [],
+          "id": "chorizo-mac-and-cheese",
+          "artwork": "dishes/chorizo-mac-and-cheese"
+        },
+        {
+          "name": "sweet & sour popcorn chicken",
+          "price": 12.5,
+          "description": "crispy fried chicken bytes coated with corn starch and rice flour. Tossed in tamari sauce with ginger, sugar, ketchup and vinegar.",
+          "dietary_tags": [
+            "Farm to Fork"
+          ],
+          "id": "sweet-and-sour-popcorn-chicken",
+          "artwork": "dishes/sweet-and-sour-popcorn-chicken"
+        }
+      ]
+    },
+    {
+      "name": "Milk Tea Bar",
+      "items": [
+        {
+          "name": "Matcha Latte (Whole Milk) with Strawberries",
+          "price": 7.9,
+          "description": "Japanese ceremonial matcha, whole milk, house-made strawberry puree",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "matcha-latte-whole-milk-with-strawberries",
+          "artwork": "fresh-bytes/strawberry-matcha"
+        },
+        {
+          "name": "Matcha Latte (Oat Milk) with Strawberries",
+          "price": 8.4,
+          "description": "Japanese ceremonial matcha, oat milk, house-made strawberry puree",
+          "dietary_tags": [
+            "Vegan"
+          ],
+          "id": "matcha-latte-oat-milk-with-strawberries",
+          "artwork": "fresh-bytes/strawberry-matcha"
+        },
+        {
+          "name": "Brown Sugar Boba (Whole Milk)",
+          "price": 7.9,
+          "description": "whole milk, brown sugar syrup, brown sugar boba",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "brown-sugar-boba-whole-milk",
+          "artwork": "fresh-bytes/brown-sugar-boba"
+        },
+        {
+          "name": "Brown Sugar Boba (Oat Milk)",
+          "price": 8.4,
+          "description": "oat milk, brown sugar syrup, brown sugar boba",
+          "dietary_tags": [
+            "Vegan"
+          ],
+          "id": "brown-sugar-boba-oat-milk",
+          "artwork": "fresh-bytes/brown-sugar-boba"
+        },
+        {
+          "name": "Taro Honeydew Cream",
+          "price": 7.9,
+          "description": "taro, non-dairy creamer, honeydew syrup",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "taro-honeydew-cream",
+          "artwork": "fresh-bytes/taro-honeydew-cream"
+        },
+        {
+          "name": "Thai Milk Tea",
+          "price": 7.9,
+          "description": "Thai-style brewed black tea with non-dairy creamer, condensed milk, and brown sugar syrup",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "thai-milk-tea",
+          "artwork": "fresh-bytes/thai-milk-tea"
+        },
+        {
+          "name": "Watermelon Black Tea",
+          "price": 7.9,
+          "description": "black tea with watermelon syrup",
+          "dietary_tags": [
+            "Vegan"
+          ],
+          "id": "watermelon-black-tea",
+          "artwork": "dishes/iced-tea"
+        },
+        {
+          "name": "Mango Lychee Green Tea",
+          "price": 7.9,
+          "description": "green tea with mango and lychee syrups",
+          "dietary_tags": [
+            "Vegan"
+          ],
+          "id": "mango-lychee-green-tea",
+          "artwork": "dishes/shaken-lemonade-tea"
+        },
+        {
+          "name": "Add Toppings",
+          "price": 0.9,
+          "description": "",
+          "dietary_tags": [
+            "Vegetarian"
+          ],
+          "id": "add-toppings",
+          "artwork": "fresh-bytes/brown-sugar-boba"
+        }
+      ]
+    }
+  ]
+}

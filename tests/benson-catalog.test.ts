@@ -337,6 +337,129 @@ test("dated Benson ingestion preserves recurring items, rotation, holiday hours 
       [drink.rows[0].id],
     );
     assert.ok(drinkLog.rows[0].id);
+
+    // Fresh Bytes previously retained lunch during Thanksgiving. Applying the
+    // migration must repair it immediately, and stale re-ingestion stays closed.
+    await db.exec("reset role");
+    await ingest("fresh-bytes", "2026-11-26");
+    assert.equal(
+      (
+        await db.query(
+          "select * from test_menu where station='Fresh Bytes' and service_date='2026-11-26'",
+        )
+      ).rows.length,
+      8,
+    );
+    await db.exec(await readMigration("20261126090000_cafe_closures"));
+    await ingest("fresh-bytes", "2026-11-26");
+    assert.equal(
+      (
+        await db.query(
+          "select * from test_menu where station='Fresh Bytes' and service_date between '2026-11-23' and '2026-11-27'",
+        )
+      ).rows.length,
+      0,
+    );
+    assert.equal(
+      (
+        await db.query(
+          "select * from menu_services where cafe_id=(select id from cafes where source_key='fresh-bytes') and status='closed'",
+        )
+      ).rows.length,
+      5,
+    );
+    assert.deepEqual((await campusRows()).rows, before);
+
+    const closureHtml = await readFile(
+      "tests/fixtures/fresh-bytes-closed.html",
+      "utf8",
+    );
+    const closure = async (html: string, date: string) =>
+      (
+        await db.query<{ message: string | null }>(
+          "select benson_private.published_cafe_closure($1,$2) message",
+          [html, date],
+        )
+      ).rows[0].message;
+    assert.equal(
+      await closure(closureHtml, "2026-11-26"),
+      "Closed for Thanksgiving Break",
+    );
+    assert.equal(await closure(closureHtml, "2026-11-22"), null);
+    assert.equal(await closure(closureHtml, "2026-11-28"), null);
+    assert.equal(await closure("<p>Currently Closed</p>", "2026-11-26"), null);
+    assert.equal(
+      await closure(
+        closureHtml.replace("November 23-27", "November 26"),
+        "2026-11-26",
+      ),
+      "Closed for Thanksgiving Break",
+    );
+
+    // A later closure is read from the source, not the bundled holiday list.
+    await db.exec(`create table test_http(status int,content text);
+      create or replace function benson_private.http_get(text) returns benson_private.http_response
+      language sql as $$ select status,content from public.test_http limit 1 $$;`);
+    const futureHtml = closureHtml
+      .replaceAll("2026-11-26", "2026-12-04")
+      .replace("November 23-27", "December 4")
+      .replace("Thanksgiving Break", "Maintenance");
+    await db.query("insert into test_http values(200,$1)", [futureHtml]);
+    const sync = async (date: string) =>
+      (
+        await db.query<{ result: string }>(
+          "select benson_private.sync_cafe('fresh-bytes',$1) result",
+          [date],
+        )
+      ).rows[0].result;
+    assert.equal(await sync("2026-12-04"), "Closed for Maintenance");
+    assert.equal(
+      (
+        await db.query<{ closure_message: string }>(
+          "select closure_message from menu_services where service_date='2026-12-04' and status='closed'",
+        )
+      ).rows[0].closure_message,
+      "Closed for Maintenance",
+    );
+
+    // Missing/unverified data and HTTP failures retain the last good menu.
+    await db.query("update test_http set content=$1", [
+      "site-panel__cafenav-days-trigger",
+    ]);
+    assert.match(await sync("2026-11-19"), /^failed: Unverified menu date/);
+    assert.deepEqual((await campusRows()).rows, before);
+    await db.exec("update test_http set status=503");
+    assert.match(await sync("2026-11-19"), /^failed: Unverified menu response/);
+    assert.deepEqual((await campusRows()).rows, before);
+
+    // Recovery publishes fresh menu data and withdraws the earlier closure.
+    const recovery = await readSnapshot("fresh-bytes", "2026-11-19");
+    const openHtml =
+      'site-panel__cafenav-days-trigger data-end-date="2026-12-04"\n' +
+      "Bamco.menu_items = " +
+      JSON.stringify(recovery.items) +
+      ";\n" +
+      recovery.parts
+        .map((part, i) => `Bamco.dayparts['${i}'] = ${JSON.stringify(part)};\n`)
+        .join("");
+    await db.query("update test_http set status=200,content=$1", [openHtml]);
+    assert.equal(await sync("2026-12-04"), "published 2 placements");
+    assert.equal(
+      (
+        await db.query(
+          "select * from menu_services where service_date='2026-12-04' and status='closed'",
+        )
+      ).rows.length,
+      0,
+    );
+    assert.equal(
+      (
+        await db.query(
+          "select * from test_menu where station='Fresh Bytes' and service_date='2026-12-04'",
+        )
+      ).rows.length,
+      2,
+    );
   } finally {
     await db.close();
   }

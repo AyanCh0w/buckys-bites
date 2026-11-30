@@ -1,10 +1,15 @@
 import campus from "../data/campus-catalog.json";
 import base from "../data/catalog.json";
 import type { Catalog } from "./types";
+import { withCafeClosures } from "./cafe-closures";
 
 // Older offline caches and servers can contain just the two Benson cafés.
 // Once a café is present in the server catalog, its publication is authoritative.
 export function withCampusMenus(catalog: Catalog): Catalog {
+  return withCafeClosures(mergeCampusMenus(catalog));
+}
+
+function mergeCampusMenus(catalog: Catalog): Catalog {
   const present = new Set(catalog.cafes.map((cafe) => cafe.source_key));
   const missing = campus.cafes.filter((cafe) => !present.has(cafe.source_key));
   const illustrated = new Set(

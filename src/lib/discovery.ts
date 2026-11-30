@@ -2,7 +2,7 @@ import type { AppData, Catalog, Food, Review } from "./types";
 import { ratingFor } from "./domain";
 import { foodIsOpen } from "./availability";
 
-export function publishedDiet(food: Food) {
+export function publishedDiet(food: Pick<Food, "name" | "dietary_tags">) {
   const tags = food.dietary_tags.map((t) => t.toLowerCase());
   if (tags.includes("vegan")) return "vegan";
   if (tags.includes("vegetarian")) return "vegetarian";
@@ -16,7 +16,10 @@ export function publishedDiet(food: Food) {
   return "regular";
 }
 
-export function matchesDietary(food: Food, selected: string[] = []) {
+export function matchesDietary(
+  food: Pick<Food, "name" | "dietary_tags">,
+  selected: string[] = [],
+) {
   if (!selected.length) return true;
   const diet = publishedDiet(food);
   return selected.some((label) => {

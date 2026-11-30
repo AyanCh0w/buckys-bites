@@ -258,6 +258,7 @@ export function Glass({
 }
 export function Button({
   title,
+  testID,
   onPress,
   secondary,
   disabled,
@@ -266,6 +267,7 @@ export function Button({
   icon,
 }: {
   title: string;
+  testID?: string;
   onPress: () => void;
   secondary?: boolean;
   disabled?: boolean;
@@ -276,6 +278,7 @@ export function Button({
   const { colors, s } = useTheme();
   return (
     <Tap
+      testID={testID}
       feedback="scale"
       haptic={haptic}
       padding="none"

@@ -122,6 +122,12 @@ export function ReviewCard({
                   : review.avatar_id
               }
               size={28}
+              karma={review.karma}
+              showRankRing={
+                review.user_id === userId
+                  ? data.profile.show_rank_ring
+                  : review.show_rank_ring
+              }
             />
           }
           name={`${review.display_name}${review.user_id === userId ? " · You" : ""}`}

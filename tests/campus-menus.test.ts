@@ -61,11 +61,7 @@ test("location tabs isolate each dated menu and preserve both Benson cafés", ()
     0,
   );
   const tapas = campusMenuEntries(catalog, "fresh-bytes", "2026-11-23", []);
-  assert.ok(
-    tapas.some(
-      (e) => e.offering.menu_section === "Tapas" && e.service.name === "Lunch",
-    ),
-  );
+  assert.deepEqual(tapas, []); // Published lunch rows cannot override Thanksgiving break.
 });
 
 test("home picks use campus offerings and share food identities across café menus", () => {
@@ -139,7 +135,7 @@ test("café categories use the dated offering and have artwork for every seeded 
     "Specialty Drinks": 8,
   });
   assert.deepEqual(counts("fresh-bytes"), { Desserts: 2 });
-  assert.deepEqual(counts("fresh-bytes", "2026-11-23"), { Tapas: 8 });
+  assert.deepEqual(counts("fresh-bytes", "2026-11-23"), {});
   const illustrated = new Set(
     catalog.images.filter((i) => i.path).map((i) => i.foodId),
   );

@@ -70,7 +70,7 @@ erDiagram
   display values such as `< 1`, while unrepresentable numeric values stay NULL.
 - `catalog_image_assets` records the exact generation prompt and settings
   for each item or component. Empty storage fields indicate a pending upload.
-  The November 18 PNGs are linked to the private `scu-menu-photos` bucket
+  Optimized WebPs are linked to the private `scu-menu-photos` bucket
   under `dishes/` and `components/`. The backend can issue signed URLs for
   display. The image manifest records the same stable bucket and object paths.
 - Favorites point to stable foods; logs point to immutable versions. Future

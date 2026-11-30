@@ -142,7 +142,7 @@ export default function DishDetail() {
     logged && !selection
       ? logged.food
       : menuNutrition(food, offering, catalog.components, size, choices);
-  const nutritionNote = hasOptions ? menuNutritionNote(nutrition) : undefined;
+  const nutritionNote = menuNutritionNote(nutrition);
   const facts = foodNutritionFacts(nutrition);
   const ingredients = catalog.links
     .filter((l) => l.food_version_id === food.id)
@@ -295,7 +295,10 @@ export default function DishDetail() {
               <View style={s.inset}>
                 <View style={{ alignItems: "flex-end", marginTop: 8 }}>
                   {session ? (
-                    <ReviewButton onPress={openReview} title={recentReview ? "Edit review" : "Write a review"} />
+                    <ReviewButton
+                      onPress={openReview}
+                      title={recentReview ? "Edit review" : "Write a review"}
+                    />
                   ) : (
                     <T style={s.caption}>Log this dish to write a review.</T>
                   )}
@@ -356,6 +359,14 @@ export default function DishDetail() {
                   {nutritionNote && (
                     <T style={[s.caption, { marginTop: 8 }]}>{nutritionNote}</T>
                   )}
+                  {nutrition.nutrition_source === "published" &&
+                    food.source_url.startsWith(
+                      "https://scudining.cafebonappetit.com/",
+                    ) && (
+                      <T style={[s.caption, { marginTop: 8 }]}>
+                        Nutrition published by Bon Appétit.
+                      </T>
+                    )}
                   {Boolean(food.description) && (
                     <T style={[s.body, { marginTop: 8 }]}>{food.description}</T>
                   )}

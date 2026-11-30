@@ -7,6 +7,7 @@ import { useApp } from "../../state/AppProvider";
 import { Art, Button, IconButton, T, Tap } from "../../components/ui";
 import { Avatar } from "../../components/Avatar";
 import { ReviewCard } from "../../components/ReviewCard";
+import { reviewerKarma } from "../../lib/karma-ranks";
 import { ReviewButton } from "../../components/review-button";
 
 export default function Me() {
@@ -16,7 +17,7 @@ export default function Me() {
   const mine = data.reviews
     .filter((r) => r.user_id === userId)
     .sort((a, b) => b.created_at.localeCompare(a.created_at));
-  const karma = mine.reduce((n, r) => n + r.score, 0);
+  const karma = reviewerKarma(mine, userId);
   const settings = (section: string) =>
     router.push({ pathname: "/settings", params: { section } });
   return (
@@ -66,7 +67,12 @@ export default function Me() {
                     paddingVertical: 4,
                   }}
                 >
-                  <Avatar value={data.profile.avatar_id} size={84} />
+                  <Avatar
+                    value={data.profile.avatar_id}
+                    size={84}
+                    karma={karma}
+                    showRankRing={data.profile.show_rank_ring}
+                  />
                   <View style={{ flex: 1, gap: 7 }}>
                     <T
                       accessibilityRole="header"
@@ -100,10 +106,7 @@ export default function Me() {
             </View>
             {!session && (
               <View style={{ marginBottom: 16 }}>
-                <Button
-                  title="Sign in"
-                  onPress={() => router.push("/auth")}
-                />
+                <Button title="Sign in" onPress={() => router.push("/auth")} />
               </View>
             )}
             <T

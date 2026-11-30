@@ -155,6 +155,33 @@ test("removing a review or its text adjusts karma and preserves the submission c
   assert.equal(removed.submissions[0].submitted_at, review.created_at);
 });
 
+test("failed ring saves reject and restore profile and public visibility", async () => {
+  const account = new AccountMutations(
+    { ...initial, reviews: [review] },
+    () => {},
+  );
+  const save = Promise.withResolvers<void>();
+  const done = account.enqueue(
+    {
+      apply: (d) =>
+        applyProfile(d, "a", {
+          display_name: "Bronco",
+          avatar_id: "classic",
+          show_rank_ring: true,
+        }),
+      persist: () => save.promise,
+      failed: () => {},
+    },
+    () => {},
+  );
+  assert.equal(account.current.profile.show_rank_ring, true);
+  assert.equal(account.current.reviews[0].show_rank_ring, true);
+  save.reject(new Error("Offline"));
+  await assert.rejects(done, /Offline/);
+  assert.equal(account.current.profile.show_rank_ring, undefined);
+  assert.equal(account.current.reviews[0].show_rank_ring, undefined);
+});
+
 test("rapid votes coalesce while the latest selection and totals stay visible", async () => {
   const account = new AccountMutations(
     { ...initial, reviews: [review] },

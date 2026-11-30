@@ -1,6 +1,7 @@
 import holidayHours from "../../scripts/benson-holiday-hours.json";
 import { CAMPUS_TZ, campusDate, shiftDate } from "./domain";
 import { kitchenKey } from "./theme";
+import { cafeClosure } from "./cafe-closures";
 import type { Catalog, Service, Station } from "./types";
 
 type Window = readonly [string, string];
@@ -137,15 +138,7 @@ export function stationAllowsService(
   service: Service,
   now: Date,
 ) {
-  if (
-    catalog.services.some(
-      (s) =>
-        s.cafe_id === service.cafe_id &&
-        s.service_date === service.service_date &&
-        s.status === "closed",
-    )
-  )
-    return false;
+  if (cafeClosure(catalog, service.cafe_id, service.service_date)) return false;
   if (!station || !regularWeekday(catalog, station, service.service_date))
     return true;
   const key = kitchenKey(station.name);

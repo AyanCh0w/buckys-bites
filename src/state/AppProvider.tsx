@@ -73,6 +73,7 @@ const initial: AppData = {
   profile: {
     display_name: "Bronco",
     avatar_id: "classic",
+    show_rank_ring: false,
     goals: goalsForProfile(),
     goals_initialized: true,
     dietary: [],
@@ -94,10 +95,14 @@ type Toast = {
   nutrientRain?: { logId: string; icons: string[] };
 };
 type ProfileStatus = "loading" | "saved" | "error";
-type PublicProfile = Pick<Profile, "display_name" | "avatar_id">;
+type PublicProfile = Pick<
+  Profile,
+  "display_name" | "avatar_id" | "show_rank_ring"
+>;
 type Preferences = Omit<Partial<Profile>, keyof PublicProfile> & {
   display_name?: never;
   avatar_id?: never;
+  show_rank_ring?: never;
 };
 type ReviewDraft = {
   foodItemId: string;
@@ -304,7 +309,7 @@ export function AppProvider({ children }: React.PropsWithChildren) {
             .maybeSingle(),
           supabase
             .from("bites_profiles")
-            .select("display_name,avatar_id")
+            .select("*")
             .eq("id", userId)
             .abortSignal(controller.signal)
             .maybeSingle(),
@@ -363,6 +368,10 @@ export function AppProvider({ children }: React.PropsWithChildren) {
           avatar_id: avatarId(
             publicProfile?.avatar_id ?? preferences?.avatar_id,
           ),
+          show_rank_ring:
+            (userId === "local"
+              ? preferences?.show_rank_ring
+              : publicProfile?.show_rank_ring) === true,
         },
       }));
       setLoadedProfile({
@@ -849,6 +858,7 @@ export function AppProvider({ children }: React.PropsWithChildren) {
             meal_label: eating.meal_label,
             display_name: d.profile.display_name,
             avatar_id: d.profile.avatar_id,
+            show_rank_ring: d.profile.show_rank_ring === true,
             stars,
             comment: comment.trim() || null,
           });
@@ -950,6 +960,7 @@ export function AppProvider({ children }: React.PropsWithChildren) {
                 id: userId,
                 display_name: profile.display_name,
                 avatar_id: profile.avatar_id,
+                show_rank_ring: profile.show_rank_ring === true,
               }),
             );
           } else {
@@ -972,6 +983,11 @@ export function AppProvider({ children }: React.PropsWithChildren) {
         throw new Error("Use a display name of 1–40 characters.");
       if (!isAvatarId(changes.avatar_id))
         throw new Error("Choose one of the eight Bucky avatars.");
+      if (
+        changes.show_rank_ring !== undefined &&
+        typeof changes.show_rank_ring !== "boolean"
+      )
+        throw new Error("Choose whether to show your rank ring.");
       changes = { ...changes, display_name: changes.display_name.trim() };
     }
     return changeProfile(() => changes);

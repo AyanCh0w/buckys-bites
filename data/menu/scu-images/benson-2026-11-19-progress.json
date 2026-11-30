@@ -30,7 +30,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/acai-sorbet.png",
+        "object_path": "components/acai-sorbet.webp",
         "status": "verified"
       }
     },
@@ -47,7 +47,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/banana-slices.png",
+        "object_path": "components/banana-slices.webp",
         "status": "verified"
       }
     },
@@ -64,7 +64,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/blackberries.png",
+        "object_path": "components/blackberries.webp",
         "status": "verified"
       }
     },
@@ -81,7 +81,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-f4f8ee19-eb16-45fa-8f34-4bd678cb393c.png",
+        "object_path": "components/benson-alias-f4f8ee19-eb16-45fa-8f34-4bd678cb393c.webp",
         "status": "verified"
       }
     },
@@ -98,7 +98,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/chocolate-chips.png",
+        "object_path": "components/chocolate-chips.webp",
         "status": "verified"
       }
     },
@@ -115,7 +115,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/dried-cranberries.png",
+        "object_path": "components/dried-cranberries.webp",
         "status": "verified"
       }
     },
@@ -132,7 +132,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/honey-oat-granola.png",
+        "object_path": "components/honey-oat-granola.webp",
         "status": "verified"
       }
     },
@@ -149,7 +149,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/diced-mango.png",
+        "object_path": "components/diced-mango.webp",
         "status": "verified"
       }
     },
@@ -166,7 +166,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/chocolate-sandwich-cookie-crumbs.png",
+        "object_path": "components/chocolate-sandwich-cookie-crumbs.webp",
         "status": "verified"
       }
     },
@@ -183,7 +183,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-94743467-b8b5-47c5-a857-dc535c58e994.png",
+        "object_path": "components/benson-alias-94743467-b8b5-47c5-a857-dc535c58e994.webp",
         "status": "verified"
       }
     },
@@ -200,7 +200,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/raspberries.png",
+        "object_path": "components/raspberries.webp",
         "status": "verified"
       }
     },
@@ -217,7 +217,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/shredded-coconut.png",
+        "object_path": "components/shredded-coconut.webp",
         "status": "verified"
       }
     },
@@ -234,7 +234,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-812071de-2f6b-4de3-9a9b-fa21cfe8ad94.png",
+        "object_path": "components/benson-alias-812071de-2f6b-4de3-9a9b-fa21cfe8ad94.webp",
         "status": "verified"
       }
     },
@@ -251,7 +251,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/chicken-apple-sausage.png",
+        "object_path": "components/chicken-apple-sausage.webp",
         "status": "verified"
       }
     },
@@ -268,7 +268,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-e5ad183e-69c7-40ae-91fe-0ea93ef03f4f.png",
+        "object_path": "components/benson-alias-e5ad183e-69c7-40ae-91fe-0ea93ef03f4f.webp",
         "status": "verified"
       }
     },
@@ -285,7 +285,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-92a7b3c8-a568-469f-9bc9-71f9340e99f6.png",
+        "object_path": "components/benson-alias-92a7b3c8-a568-469f-9bc9-71f9340e99f6.webp",
         "status": "verified"
       }
     },
@@ -302,7 +302,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-93dc45ef-c4d0-47ef-b30b-16ee47bd8d7c.png",
+        "object_path": "components/benson-alias-93dc45ef-c4d0-47ef-b30b-16ee47bd8d7c.webp",
         "status": "verified"
       }
     },
@@ -319,7 +319,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/chorizo-sausage.png",
+        "object_path": "components/chorizo-sausage.webp",
         "status": "verified"
       }
     },
@@ -336,7 +336,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/cooked-egg-white.png",
+        "object_path": "components/cooked-egg-white.webp",
         "status": "verified"
       }
     },
@@ -353,7 +353,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-66eec528-2eec-43dd-ac1e-d2ba67742733.png",
+        "object_path": "components/benson-alias-66eec528-2eec-43dd-ac1e-d2ba67742733.webp",
         "status": "verified"
       }
     },
@@ -370,7 +370,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-288e27e0-d18c-4a13-b3d9-67383aed1d05.png",
+        "object_path": "components/benson-alias-288e27e0-d18c-4a13-b3d9-67383aed1d05.webp",
         "status": "verified"
       }
     },
@@ -387,7 +387,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-5a0445d6-d52e-44f9-a9f8-9a287f11c59b.png",
+        "object_path": "components/benson-alias-5a0445d6-d52e-44f9-a9f8-9a287f11c59b.webp",
         "status": "verified"
       }
     },
@@ -404,7 +404,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/pancake-syrup.png",
+        "object_path": "components/pancake-syrup.webp",
         "status": "verified"
       }
     },
@@ -421,7 +421,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-d4307aff-99d7-4025-bfbf-4a4eca550d37.png",
+        "object_path": "components/benson-alias-d4307aff-99d7-4025-bfbf-4a4eca550d37.webp",
         "status": "verified"
       }
     },
@@ -438,7 +438,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-2a65547b-57bb-4cf4-9217-346769a50407.png",
+        "object_path": "components/benson-alias-2a65547b-57bb-4cf4-9217-346769a50407.webp",
         "status": "verified"
       }
     },
@@ -455,7 +455,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-3099c6fb-c84f-445f-9806-f321c09e2776.png",
+        "object_path": "components/benson-alias-3099c6fb-c84f-445f-9806-f321c09e2776.webp",
         "status": "verified"
       }
     },
@@ -472,7 +472,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/vegan-cheese.png",
+        "object_path": "components/vegan-cheese.webp",
         "status": "verified"
       }
     },
@@ -489,7 +489,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/vegan-eggs.png",
+        "object_path": "components/vegan-eggs.webp",
         "status": "verified"
       }
     },
@@ -506,7 +506,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/plant-based-ham.png",
+        "object_path": "components/plant-based-ham.webp",
         "status": "verified"
       }
     },
@@ -523,7 +523,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/whole-cracked-egg.png",
+        "object_path": "components/whole-cracked-egg.webp",
         "status": "verified"
       }
     },
@@ -540,7 +540,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/black-beans.png",
+        "object_path": "components/black-beans.webp",
         "status": "verified"
       }
     },
@@ -557,7 +557,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/beef-birria.png",
+        "object_path": "components/beef-birria.webp",
         "status": "verified"
       }
     },
@@ -574,7 +574,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/beef-carnitas.png",
+        "object_path": "components/beef-carnitas.webp",
         "status": "verified"
       }
     },
@@ -591,7 +591,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/chicken-pollo-asado.png",
+        "object_path": "components/chicken-pollo-asado.webp",
         "status": "verified"
       }
     },
@@ -608,7 +608,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-d92fd11a-5914-4357-a8c3-2a6ffc0a6193.png",
+        "object_path": "components/benson-alias-d92fd11a-5914-4357-a8c3-2a6ffc0a6193.webp",
         "status": "verified"
       }
     },
@@ -625,7 +625,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-95c8c5a7-2464-440f-b38d-9e305fc76fa1.png",
+        "object_path": "components/benson-alias-95c8c5a7-2464-440f-b38d-9e305fc76fa1.webp",
         "status": "verified"
       }
     },
@@ -642,7 +642,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/grilled-bell-pepper.png",
+        "object_path": "components/grilled-bell-pepper.webp",
         "status": "verified"
       }
     },
@@ -659,7 +659,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/grilled-onion.png",
+        "object_path": "components/grilled-onion.webp",
         "status": "verified"
       }
     },
@@ -676,7 +676,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/guacamole.png",
+        "object_path": "components/guacamole.webp",
         "status": "verified"
       }
     },
@@ -693,7 +693,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-17bb03bc-d5b2-4011-bcbf-2a9cb0673e52.png",
+        "object_path": "components/benson-alias-17bb03bc-d5b2-4011-bcbf-2a9cb0673e52.webp",
         "status": "verified"
       }
     },
@@ -710,7 +710,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-4f6c964d-5f41-4929-8dca-6daf07a50469.png",
+        "object_path": "components/benson-alias-4f6c964d-5f41-4929-8dca-6daf07a50469.webp",
         "status": "verified"
       }
     },
@@ -727,7 +727,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-a11f4943-2c37-4497-ab7c-e3bbc7f38126.png",
+        "object_path": "components/benson-alias-a11f4943-2c37-4497-ab7c-e3bbc7f38126.webp",
         "status": "verified"
       }
     },
@@ -744,7 +744,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-94d5d097-fa88-4117-aa42-5e95c74dbc37.png",
+        "object_path": "components/benson-alias-94d5d097-fa88-4117-aa42-5e95c74dbc37.webp",
         "status": "verified"
       }
     },
@@ -761,7 +761,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/pork-carnitas.png",
+        "object_path": "components/pork-carnitas.webp",
         "status": "verified"
       }
     },
@@ -778,7 +778,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-2ed88621-8693-46f8-90bd-bae079f6f47c.png",
+        "object_path": "components/benson-alias-2ed88621-8693-46f8-90bd-bae079f6f47c.webp",
         "status": "verified"
       }
     },
@@ -795,7 +795,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/shredded-lettuce.png",
+        "object_path": "components/shredded-lettuce.webp",
         "status": "verified"
       }
     },
@@ -812,7 +812,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-ba0a6a31-f606-4e78-907c-cdf0babafec5.png",
+        "object_path": "components/benson-alias-ba0a6a31-f606-4e78-907c-cdf0babafec5.webp",
         "status": "verified"
       }
     },
@@ -829,7 +829,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-5102499c-1461-4a41-8f8d-ed7a1d150f66.png",
+        "object_path": "components/benson-alias-5102499c-1461-4a41-8f8d-ed7a1d150f66.webp",
         "status": "verified"
       }
     },
@@ -846,7 +846,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/spanish-style-rice.png",
+        "object_path": "components/spanish-style-rice.webp",
         "status": "verified"
       }
     },
@@ -863,7 +863,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/tofu-verde.png",
+        "object_path": "components/tofu-verde.webp",
         "status": "verified"
       }
     },
@@ -880,7 +880,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/wheat-tortilla.png",
+        "object_path": "components/wheat-tortilla.webp",
         "status": "verified"
       }
     },
@@ -897,7 +897,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-2e66ba33-ce28-4937-ae2c-b2b4f5e35990.png",
+        "object_path": "components/benson-alias-2e66ba33-ce28-4937-ae2c-b2b4f5e35990.webp",
         "status": "verified"
       }
     },
@@ -914,7 +914,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-b2903d55-a32b-4d8a-a5e0-e99e6929eb06.png",
+        "object_path": "components/benson-alias-b2903d55-a32b-4d8a-a5e0-e99e6929eb06.webp",
         "status": "verified"
       }
     },
@@ -931,7 +931,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-112a146d-fbc4-4cad-b65e-019ffddc6060.png",
+        "object_path": "components/benson-alias-112a146d-fbc4-4cad-b65e-019ffddc6060.webp",
         "status": "verified"
       }
     },
@@ -948,7 +948,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/cilantro.png",
+        "object_path": "components/cilantro.webp",
         "status": "verified"
       }
     },
@@ -965,7 +965,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-5e60cf1f-63f7-4e2c-8dbc-56a654229cf2.png",
+        "object_path": "components/benson-alias-5e60cf1f-63f7-4e2c-8dbc-56a654229cf2.webp",
         "status": "verified"
       }
     },
@@ -982,7 +982,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-f17da457-36e2-4e10-b325-0089ea9f7795.png",
+        "object_path": "components/benson-alias-f17da457-36e2-4e10-b325-0089ea9f7795.webp",
         "status": "verified"
       }
     },
@@ -999,7 +999,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/lime-wedges.png",
+        "object_path": "components/lime-wedges.webp",
         "status": "verified"
       }
     },
@@ -1016,7 +1016,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-7a485935-04ae-4330-b8ff-9e038f4635ba.png",
+        "object_path": "components/benson-alias-7a485935-04ae-4330-b8ff-9e038f4635ba.webp",
         "status": "verified"
       }
     },
@@ -1033,7 +1033,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-91a9e504-e43e-439f-8821-e6b9a336362a.png",
+        "object_path": "components/benson-alias-91a9e504-e43e-439f-8821-e6b9a336362a.webp",
         "status": "verified"
       }
     },
@@ -1050,7 +1050,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-6c993eda-53c7-459c-a11f-ec785422f60d.png",
+        "object_path": "components/benson-alias-6c993eda-53c7-459c-a11f-ec785422f60d.webp",
         "status": "verified"
       }
     },
@@ -1067,7 +1067,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/fresh-tomato-salsa.png",
+        "object_path": "components/fresh-tomato-salsa.webp",
         "status": "verified"
       }
     },
@@ -1084,7 +1084,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/salsa-verde.png",
+        "object_path": "components/salsa-verde.webp",
         "status": "verified"
       }
     },
@@ -1101,7 +1101,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/scrambled-eggs.png",
+        "object_path": "components/scrambled-eggs.webp",
         "status": "verified"
       }
     },
@@ -1118,7 +1118,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-d6eed46a-cdb0-4f70-868c-1490815e39a2.png",
+        "object_path": "components/benson-alias-d6eed46a-cdb0-4f70-868c-1490815e39a2.webp",
         "status": "verified"
       }
     },
@@ -1135,7 +1135,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-349ad974-bbc8-471e-8e00-35d37f308a09.png",
+        "object_path": "components/benson-alias-349ad974-bbc8-471e-8e00-35d37f308a09.webp",
         "status": "verified"
       }
     },
@@ -1152,7 +1152,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/vanilla-cold-foam.png",
+        "object_path": "components/vanilla-cold-foam.webp",
         "status": "verified"
       }
     },
@@ -1169,7 +1169,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-8b8c491e-33d0-41a2-9bc7-73fcf2998df5.png",
+        "object_path": "components/benson-alias-8b8c491e-33d0-41a2-9bc7-73fcf2998df5.webp",
         "status": "verified"
       }
     },
@@ -1186,7 +1186,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-a3726e33-6a87-4ab7-bea5-3bb57d34247f.png",
+        "object_path": "components/benson-alias-a3726e33-6a87-4ab7-bea5-3bb57d34247f.webp",
         "status": "verified"
       }
     },
@@ -1203,7 +1203,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/plant-milk.png",
+        "object_path": "components/plant-milk.webp",
         "status": "verified"
       }
     },
@@ -1220,7 +1220,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-9b8f44e3-12f8-442c-8114-e8077c2f5e4b.png",
+        "object_path": "components/benson-alias-9b8f44e3-12f8-442c-8114-e8077c2f5e4b.webp",
         "status": "verified"
       }
     },
@@ -1237,7 +1237,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-0a5c4efc-b67a-4838-8681-c5951a8ceb67.png",
+        "object_path": "components/benson-alias-0a5c4efc-b67a-4838-8681-c5951a8ceb67.webp",
         "status": "verified"
       }
     },
@@ -1254,7 +1254,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/crispy-wontons.png",
+        "object_path": "components/crispy-wontons.webp",
         "status": "verified"
       }
     },
@@ -1271,7 +1271,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/diced-cucumber.png",
+        "object_path": "components/diced-cucumber.webp",
         "status": "verified"
       }
     },
@@ -1288,7 +1288,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/diced-jalapeno.png",
+        "object_path": "components/diced-jalapeno.webp",
         "status": "verified"
       }
     },
@@ -1305,7 +1305,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-cbd32c08-bdf7-4364-ae60-70dfbf078200.png",
+        "object_path": "components/benson-alias-cbd32c08-bdf7-4364-ae60-70dfbf078200.webp",
         "status": "verified"
       }
     },
@@ -1322,7 +1322,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-aaf72934-ada1-489c-a2c9-96a4bdac1678.png",
+        "object_path": "components/benson-alias-aaf72934-ada1-489c-a2c9-96a4bdac1678.webp",
         "status": "verified"
       }
     },
@@ -1339,7 +1339,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/sushi-rice.png",
+        "object_path": "components/sushi-rice.webp",
         "status": "verified"
       }
     },
@@ -1356,7 +1356,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/half-avocado.png",
+        "object_path": "components/half-avocado.webp",
         "status": "verified"
       }
     },
@@ -1373,7 +1373,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/imitation-crab.png",
+        "object_path": "components/imitation-crab.webp",
         "status": "verified"
       }
     },
@@ -1390,7 +1390,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/raw-poke-salmon.png",
+        "object_path": "components/raw-poke-salmon.webp",
         "status": "verified"
       }
     },
@@ -1407,7 +1407,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/sesame-furikake.png",
+        "object_path": "components/sesame-furikake.webp",
         "status": "verified"
       }
     },
@@ -1424,7 +1424,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/sesame-wakame-salad.png",
+        "object_path": "components/sesame-wakame-salad.webp",
         "status": "verified"
       }
     },
@@ -1441,7 +1441,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-8da6c446-8662-41e2-a471-2a595e29d74e.png",
+        "object_path": "components/benson-alias-8da6c446-8662-41e2-a471-2a595e29d74e.webp",
         "status": "verified"
       }
     },
@@ -1458,7 +1458,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-ae17074e-8239-4af5-9600-808d31d18d11.png",
+        "object_path": "components/benson-alias-ae17074e-8239-4af5-9600-808d31d18d11.webp",
         "status": "verified"
       }
     },
@@ -1475,7 +1475,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/spring-mix.png",
+        "object_path": "components/spring-mix.webp",
         "status": "verified"
       }
     },
@@ -1492,7 +1492,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-102224d0-f745-4990-b1c0-619eab264f6a.png",
+        "object_path": "components/benson-alias-102224d0-f745-4990-b1c0-619eab264f6a.webp",
         "status": "verified"
       }
     },
@@ -1509,7 +1509,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/sweet-spicy-tamari-ponzu.png",
+        "object_path": "components/sweet-spicy-tamari-ponzu.webp",
         "status": "verified"
       }
     },
@@ -1526,7 +1526,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/tamari-soy-sauce.png",
+        "object_path": "components/tamari-soy-sauce.webp",
         "status": "verified"
       }
     },
@@ -1543,7 +1543,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-70207aa4-2e34-4f84-8cb9-1550ea5c7ef3.png",
+        "object_path": "components/benson-alias-70207aa4-2e34-4f84-8cb9-1550ea5c7ef3.webp",
         "status": "verified"
       }
     },
@@ -1560,7 +1560,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/raw-poke-tuna.png",
+        "object_path": "components/raw-poke-tuna.webp",
         "status": "verified"
       }
     },
@@ -1577,7 +1577,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/wasabi-mayonnaise.png",
+        "object_path": "components/wasabi-mayonnaise.webp",
         "status": "verified"
       }
     },
@@ -1594,7 +1594,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-2906859b-bc1a-4713-af67-b38013ed978a.png",
+        "object_path": "components/benson-alias-2906859b-bc1a-4713-af67-b38013ed978a.webp",
         "status": "verified"
       }
     },
@@ -1611,7 +1611,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-23eff2ea-5c11-4d9c-8ade-8a2cffdf78b9.png",
+        "object_path": "components/benson-alias-23eff2ea-5c11-4d9c-8ade-8a2cffdf78b9.webp",
         "status": "verified"
       }
     },
@@ -1628,7 +1628,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/avocado-spread.png",
+        "object_path": "components/avocado-spread.webp",
         "status": "verified"
       }
     },
@@ -1645,7 +1645,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-1e0c56ec-d9fd-4aa1-8711-a2a93a12b65b.png",
+        "object_path": "components/benson-alias-1e0c56ec-d9fd-4aa1-8711-a2a93a12b65b.webp",
         "status": "verified"
       }
     },
@@ -1662,7 +1662,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-d0e7c72e-2772-4c5f-8633-085936c5bd88.png",
+        "object_path": "components/benson-alias-d0e7c72e-2772-4c5f-8633-085936c5bd88.webp",
         "status": "verified"
       }
     },
@@ -1679,7 +1679,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-f0a901dd-ff53-47b6-b269-c1532c01e21a.png",
+        "object_path": "components/benson-alias-f0a901dd-ff53-47b6-b269-c1532c01e21a.webp",
         "status": "verified"
       }
     },
@@ -1696,7 +1696,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-5708a95a-eca5-458e-8ddc-283295e8093b.png",
+        "object_path": "components/benson-alias-5708a95a-eca5-458e-8ddc-283295e8093b.webp",
         "status": "verified"
       }
     },
@@ -1713,7 +1713,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-bfe2c67c-848e-4a77-b4ff-c477a8082c11.png",
+        "object_path": "components/benson-alias-bfe2c67c-848e-4a77-b4ff-c477a8082c11.webp",
         "status": "verified"
       }
     },
@@ -1730,7 +1730,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/ciabatta.png",
+        "object_path": "components/ciabatta.webp",
         "status": "verified"
       }
     },
@@ -1747,7 +1747,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-e68e34ac-7b1f-4383-ab74-6ee1d79e3ed6.png",
+        "object_path": "components/benson-alias-e68e34ac-7b1f-4383-ab74-6ee1d79e3ed6.webp",
         "status": "verified"
       }
     },
@@ -1764,7 +1764,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/dijon-mustard.png",
+        "object_path": "components/dijon-mustard.webp",
         "status": "verified"
       }
     },
@@ -1781,7 +1781,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/sliced-eggplant.png",
+        "object_path": "components/sliced-eggplant.webp",
         "status": "verified"
       }
     },
@@ -1798,7 +1798,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/italian-dressing.png",
+        "object_path": "components/italian-dressing.webp",
         "status": "verified"
       }
     },
@@ -1815,7 +1815,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-1d92b0f7-814d-46c6-8791-2f12c64328c9.png",
+        "object_path": "components/benson-alias-1d92b0f7-814d-46c6-8791-2f12c64328c9.webp",
         "status": "verified"
       }
     },
@@ -1832,7 +1832,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/herbed-cream-cheese.png",
+        "object_path": "components/herbed-cream-cheese.webp",
         "status": "verified"
       }
     },
@@ -1849,7 +1849,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-d8e06b3d-e58d-40df-9bb3-27765181db35.png",
+        "object_path": "components/benson-alias-d8e06b3d-e58d-40df-9bb3-27765181db35.webp",
         "status": "verified"
       }
     },
@@ -1866,7 +1866,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-1f541dae-c616-4c23-8037-3dfe4ef1c97d.png",
+        "object_path": "components/benson-alias-1f541dae-c616-4c23-8037-3dfe4ef1c97d.webp",
         "status": "verified"
       }
     },
@@ -1883,7 +1883,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/hummus.png",
+        "object_path": "components/hummus.webp",
         "status": "verified"
       }
     },
@@ -1900,7 +1900,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-08d0c913-e871-4467-9b64-c98556893f96.png",
+        "object_path": "components/benson-alias-08d0c913-e871-4467-9b64-c98556893f96.webp",
         "status": "verified"
       }
     },
@@ -1917,7 +1917,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/yellow-mustard.png",
+        "object_path": "components/yellow-mustard.webp",
         "status": "verified"
       }
     },
@@ -1934,7 +1934,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-9588c708-ddc8-49ae-a2d5-bc3a65cb9ff5.png",
+        "object_path": "components/benson-alias-9588c708-ddc8-49ae-a2d5-bc3a65cb9ff5.webp",
         "status": "verified"
       }
     },
@@ -1951,7 +1951,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/pepper-jack-cheese.png",
+        "object_path": "components/pepper-jack-cheese.webp",
         "status": "verified"
       }
     },
@@ -1968,7 +1968,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/pepperoncini.png",
+        "object_path": "components/pepperoncini.webp",
         "status": "verified"
       }
     },
@@ -1985,7 +1985,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/dill-pickle-slices.png",
+        "object_path": "components/dill-pickle-slices.webp",
         "status": "verified"
       }
     },
@@ -2002,7 +2002,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/pickled-jalapeno.png",
+        "object_path": "components/pickled-jalapeno.webp",
         "status": "verified"
       }
     },
@@ -2019,7 +2019,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-88eac899-6921-42d0-bf6b-aaeba414bfe4.png",
+        "object_path": "components/benson-alias-88eac899-6921-42d0-bf6b-aaeba414bfe4.webp",
         "status": "verified"
       }
     },
@@ -2036,7 +2036,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/plant-based-turkey.png",
+        "object_path": "components/plant-based-turkey.webp",
         "status": "verified"
       }
     },
@@ -2053,7 +2053,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/portobello-mushroom.png",
+        "object_path": "components/portobello-mushroom.webp",
         "status": "verified"
       }
     },
@@ -2070,7 +2070,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/provolone-cheese.png",
+        "object_path": "components/provolone-cheese.webp",
         "status": "verified"
       }
     },
@@ -2087,7 +2087,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/salami.png",
+        "object_path": "components/salami.webp",
         "status": "verified"
       }
     },
@@ -2104,7 +2104,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-1b9de646-2c09-4227-8197-c656e1dad881.png",
+        "object_path": "components/benson-alias-1b9de646-2c09-4227-8197-c656e1dad881.webp",
         "status": "verified"
       }
     },
@@ -2121,7 +2121,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/sliced-roast-beef.png",
+        "object_path": "components/sliced-roast-beef.webp",
         "status": "verified"
       }
     },
@@ -2138,7 +2138,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/smoked-turkey.png",
+        "object_path": "components/smoked-turkey.webp",
         "status": "verified"
       }
     },
@@ -2155,7 +2155,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-1d8ecccb-c315-410d-b86b-087ffa6ab517.png",
+        "object_path": "components/benson-alias-1d8ecccb-c315-410d-b86b-087ffa6ab517.webp",
         "status": "verified"
       }
     },
@@ -2172,7 +2172,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-967bb550-17c2-47d6-93d8-7a514b3a87b0.png",
+        "object_path": "components/benson-alias-967bb550-17c2-47d6-93d8-7a514b3a87b0.webp",
         "status": "verified"
       }
     },
@@ -2189,7 +2189,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/spinach-tortilla.png",
+        "object_path": "components/spinach-tortilla.webp",
         "status": "verified"
       }
     },
@@ -2206,7 +2206,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/swiss-cheese.png",
+        "object_path": "components/swiss-cheese.webp",
         "status": "verified"
       }
     },
@@ -2223,7 +2223,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-bc52bc0a-1f2f-4793-ab4e-497f95acbf1d.png",
+        "object_path": "components/benson-alias-bc52bc0a-1f2f-4793-ab4e-497f95acbf1d.webp",
         "status": "verified"
       }
     },
@@ -2240,7 +2240,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-6c3a9bd1-be42-4747-b33c-7bdf99343c37.png",
+        "object_path": "components/benson-alias-6c3a9bd1-be42-4747-b33c-7bdf99343c37.webp",
         "status": "verified"
       }
     },
@@ -2257,7 +2257,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-3ca34ec6-05ff-4b33-a3cb-d016437cb93b.png",
+        "object_path": "components/benson-alias-3ca34ec6-05ff-4b33-a3cb-d016437cb93b.webp",
         "status": "verified"
       }
     },
@@ -2274,7 +2274,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-91fafe83-0e9c-4d8d-b310-5d9b0eae5884.png",
+        "object_path": "components/benson-alias-91fafe83-0e9c-4d8d-b310-5d9b0eae5884.webp",
         "status": "verified"
       }
     },
@@ -2291,7 +2291,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/whole-wheat-bread.png",
+        "object_path": "components/whole-wheat-bread.webp",
         "status": "verified"
       }
     },
@@ -2308,7 +2308,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/zucchini-slices.png",
+        "object_path": "components/zucchini-slices.webp",
         "status": "verified"
       }
     },
@@ -2325,7 +2325,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-b9d49a1b-3cc5-4560-86b5-c86970adf7e7.png",
+        "object_path": "components/benson-alias-b9d49a1b-3cc5-4560-86b5-c86970adf7e7.webp",
         "status": "verified"
       }
     },
@@ -2342,7 +2342,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-e24566dc-74b6-43ee-8832-5a85d55dcf03.png",
+        "object_path": "components/benson-alias-e24566dc-74b6-43ee-8832-5a85d55dcf03.webp",
         "status": "verified"
       }
     },
@@ -2359,7 +2359,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-21a01c56-16e1-40d3-a7b6-e2d90b659c68.png",
+        "object_path": "components/benson-alias-21a01c56-16e1-40d3-a7b6-e2d90b659c68.webp",
         "status": "verified"
       }
     },
@@ -2376,7 +2376,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-7a71da84-87a0-4a26-ac77-4553b15533e3.png",
+        "object_path": "components/benson-alias-7a71da84-87a0-4a26-ac77-4553b15533e3.webp",
         "status": "verified"
       }
     },
@@ -2393,7 +2393,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/plant-based-burger-patty.png",
+        "object_path": "components/plant-based-burger-patty.webp",
         "status": "verified"
       }
     },
@@ -2410,7 +2410,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-6e11b0cc-4092-49cb-8bd5-471d358e7aa6.png",
+        "object_path": "components/benson-alias-6e11b0cc-4092-49cb-8bd5-471d358e7aa6.webp",
         "status": "verified"
       }
     },
@@ -2427,7 +2427,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-d392854e-4577-4eee-a892-70a8de5c66ab.png",
+        "object_path": "components/benson-alias-d392854e-4577-4eee-a892-70a8de5c66ab.webp",
         "status": "verified"
       }
     },
@@ -2444,7 +2444,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-4ae44270-3c70-4a84-8eb6-1501834d4468.png",
+        "object_path": "components/benson-alias-4ae44270-3c70-4a84-8eb6-1501834d4468.webp",
         "status": "verified"
       }
     },
@@ -2461,7 +2461,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-88e4085b-7718-42c8-a91c-f0f926a8798a.png",
+        "object_path": "components/benson-alias-88e4085b-7718-42c8-a91c-f0f926a8798a.webp",
         "status": "verified"
       }
     },
@@ -2478,7 +2478,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-75e5b892-1819-4f97-bddd-49e4131030f6.png",
+        "object_path": "components/benson-alias-75e5b892-1819-4f97-bddd-49e4131030f6.webp",
         "status": "verified"
       }
     },
@@ -2495,7 +2495,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-68f0959f-d155-41ce-a467-881ce2cc22c7.png",
+        "object_path": "components/benson-alias-68f0959f-d155-41ce-a467-881ce2cc22c7.webp",
         "status": "verified"
       }
     },
@@ -2512,7 +2512,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-1960e8eb-0426-49da-8712-a1e06d672cf0.png",
+        "object_path": "components/benson-alias-1960e8eb-0426-49da-8712-a1e06d672cf0.webp",
         "status": "verified"
       }
     },
@@ -2529,7 +2529,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/double-beef-patties.png",
+        "object_path": "components/double-beef-patties.webp",
         "status": "verified"
       }
     },
@@ -2546,7 +2546,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-d68104be-6dc7-40ca-82ba-66efb11a86b7.png",
+        "object_path": "components/benson-alias-d68104be-6dc7-40ca-82ba-66efb11a86b7.webp",
         "status": "verified"
       }
     },
@@ -2563,7 +2563,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/fountain-orange-soda.png",
+        "object_path": "components/fountain-orange-soda.webp",
         "status": "verified"
       }
     },
@@ -2580,7 +2580,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/fountain-ginger-ale.png",
+        "object_path": "components/fountain-ginger-ale.webp",
         "status": "verified"
       }
     },
@@ -2597,7 +2597,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-f11501d4-96cb-4a42-ac68-e05fb6b89c64.png",
+        "object_path": "components/benson-alias-f11501d4-96cb-4a42-ac68-e05fb6b89c64.webp",
         "status": "verified"
       }
     },
@@ -2614,7 +2614,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/fountain-fruit-punch.png",
+        "object_path": "components/fountain-fruit-punch.webp",
         "status": "verified"
       }
     },
@@ -2631,7 +2631,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/iceberg-lettuce.png",
+        "object_path": "components/iceberg-lettuce.webp",
         "status": "verified"
       }
     },
@@ -2648,7 +2648,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/ketchup.png",
+        "object_path": "components/ketchup.webp",
         "status": "verified"
       }
     },
@@ -2665,7 +2665,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/lettuce-wrap.png",
+        "object_path": "components/lettuce-wrap.webp",
         "status": "verified"
       }
     },
@@ -2682,7 +2682,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-80bf6c69-2f8b-4424-b8a5-c73bcd096f6b.png",
+        "object_path": "components/benson-alias-80bf6c69-2f8b-4424-b8a5-c73bcd096f6b.webp",
         "status": "verified"
       }
     },
@@ -2699,7 +2699,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/fountain-citrus-soda.png",
+        "object_path": "components/fountain-citrus-soda.webp",
         "status": "verified"
       }
     },
@@ -2716,7 +2716,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-90f7f8e0-735a-4c48-a2b3-167d1b4e5d46.png",
+        "object_path": "components/benson-alias-90f7f8e0-735a-4c48-a2b3-167d1b4e5d46.webp",
         "status": "verified"
       }
     },
@@ -2733,7 +2733,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-129303aa-4d53-499b-b7fd-7175cf565275.png",
+        "object_path": "components/benson-alias-129303aa-4d53-499b-b7fd-7175cf565275.webp",
         "status": "verified"
       }
     },
@@ -2750,7 +2750,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-ec132284-fe1e-42d6-979d-f8dc1f4e5a08.png",
+        "object_path": "components/benson-alias-ec132284-fe1e-42d6-979d-f8dc1f4e5a08.webp",
         "status": "verified"
       }
     },
@@ -2767,7 +2767,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-ff3f881b-94a5-4276-90d5-a26212ee8cbc.png",
+        "object_path": "components/benson-alias-ff3f881b-94a5-4276-90d5-a26212ee8cbc.webp",
         "status": "verified"
       }
     },
@@ -2784,7 +2784,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-4d6efd5b-3549-4e4f-8d22-d2abf63447e0.png",
+        "object_path": "components/benson-alias-4d6efd5b-3549-4e4f-8d22-d2abf63447e0.webp",
         "status": "verified"
       }
     },
@@ -2801,7 +2801,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-7c2c5bdd-f791-44cf-810f-2e6e036a5527.png",
+        "object_path": "components/benson-alias-7c2c5bdd-f791-44cf-810f-2e6e036a5527.webp",
         "status": "verified"
       }
     },
@@ -2818,7 +2818,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-6cd1f2bc-3875-4d28-97d7-c6d6e12681de.png",
+        "object_path": "components/benson-alias-6cd1f2bc-3875-4d28-97d7-c6d6e12681de.webp",
         "status": "verified"
       }
     },
@@ -2835,7 +2835,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/red-onion-slices.png",
+        "object_path": "components/red-onion-slices.webp",
         "status": "verified"
       }
     },
@@ -2852,7 +2852,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-f3ab9758-a506-4805-9d56-bd14df063d69.png",
+        "object_path": "components/benson-alias-f3ab9758-a506-4805-9d56-bd14df063d69.webp",
         "status": "verified"
       }
     },
@@ -2869,7 +2869,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-8d9d82f6-3695-47db-b15c-f9f600b5ec52.png",
+        "object_path": "components/benson-alias-8d9d82f6-3695-47db-b15c-f9f600b5ec52.webp",
         "status": "verified"
       }
     },
@@ -2886,7 +2886,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/fountain-lemon-lime-soda.png",
+        "object_path": "components/fountain-lemon-lime-soda.webp",
         "status": "verified"
       }
     },
@@ -2903,7 +2903,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-079d2e9b-f591-40b3-9014-93337d86c8ba.png",
+        "object_path": "components/benson-alias-079d2e9b-f591-40b3-9014-93337d86c8ba.webp",
         "status": "verified"
       }
     },
@@ -2920,7 +2920,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-669e1ce3-79ca-4f3f-a6b5-44a1227c2331.png",
+        "object_path": "components/benson-alias-669e1ce3-79ca-4f3f-a6b5-44a1227c2331.webp",
         "status": "verified"
       }
     },
@@ -2937,7 +2937,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/turkey-patty.png",
+        "object_path": "components/turkey-patty.webp",
         "status": "verified"
       }
     },
@@ -2954,7 +2954,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-6e2d478f-8e9e-476b-a00e-7d108140b42f.png",
+        "object_path": "components/benson-alias-6e2d478f-8e9e-476b-a00e-7d108140b42f.webp",
         "status": "verified"
       }
     },
@@ -2971,7 +2971,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/acai-blue-pomegranate-vitamin-water.png",
+        "object_path": "components/acai-blue-pomegranate-vitamin-water.webp",
         "status": "verified"
       }
     },
@@ -2988,7 +2988,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-d20b2ed6-9167-4ee9-bfce-e1ecfb31e873.png",
+        "object_path": "components/benson-alias-d20b2ed6-9167-4ee9-bfce-e1ecfb31e873.webp",
         "status": "verified"
       }
     },
@@ -3005,7 +3005,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/balsamic-vinaigrette.png",
+        "object_path": "components/balsamic-vinaigrette.webp",
         "status": "verified"
       }
     },
@@ -3022,7 +3022,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/balsamic-vinegar.png",
+        "object_path": "components/balsamic-vinegar.webp",
         "status": "verified"
       }
     },
@@ -3039,7 +3039,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/cooked-barley.png",
+        "object_path": "components/cooked-barley.webp",
         "status": "verified"
       }
     },
@@ -3056,7 +3056,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/beet.png",
+        "object_path": "components/beet.webp",
         "status": "verified"
       }
     },
@@ -3073,7 +3073,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-8de10dcf-5a5d-4b32-9390-8549fa88bb34.png",
+        "object_path": "components/benson-alias-8de10dcf-5a5d-4b32-9390-8549fa88bb34.webp",
         "status": "verified"
       }
     },
@@ -3090,7 +3090,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-3ef26085-b354-41d0-8b50-98b1f2d7a645.png",
+        "object_path": "components/benson-alias-3ef26085-b354-41d0-8b50-98b1f2d7a645.webp",
         "status": "verified"
       }
     },
@@ -3107,7 +3107,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/blue-cheese.png",
+        "object_path": "components/blue-cheese.webp",
         "status": "verified"
       }
     },
@@ -3124,7 +3124,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/buttermilk-ranch-dressing.png",
+        "object_path": "components/buttermilk-ranch-dressing.webp",
         "status": "verified"
       }
     },
@@ -3141,7 +3141,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-73166e9f-6c33-4e3f-9475-53676812e995.png",
+        "object_path": "components/benson-alias-73166e9f-6c33-4e3f-9475-53676812e995.webp",
         "status": "verified"
       }
     },
@@ -3158,7 +3158,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-6dfa09c4-5167-43d2-aae2-ec074d9f5553.png",
+        "object_path": "components/benson-alias-6dfa09c4-5167-43d2-aae2-ec074d9f5553.webp",
         "status": "verified"
       }
     },
@@ -3175,7 +3175,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/corn-kernels.png",
+        "object_path": "components/corn-kernels.webp",
         "status": "verified"
       }
     },
@@ -3192,7 +3192,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/croutons.png",
+        "object_path": "components/croutons.webp",
         "status": "verified"
       }
     },
@@ -3209,7 +3209,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-4173fbaa-cf08-412d-8fb3-d06170a489c3.png",
+        "object_path": "components/benson-alias-4173fbaa-cf08-412d-8fb3-d06170a489c3.webp",
         "status": "verified"
       }
     },
@@ -3226,7 +3226,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-25479827-ec6d-4757-9429-0da087dfa5b1.png",
+        "object_path": "components/benson-alias-25479827-ec6d-4757-9429-0da087dfa5b1.webp",
         "status": "verified"
       }
     },
@@ -3243,7 +3243,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-bdae74b7-8140-4fe1-9f97-3141faaef77c.png",
+        "object_path": "components/benson-alias-bdae74b7-8140-4fe1-9f97-3141faaef77c.webp",
         "status": "verified"
       }
     },
@@ -3260,7 +3260,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-f69aff99-af2c-445a-8d4d-e1ef5c5d23e7.png",
+        "object_path": "components/benson-alias-f69aff99-af2c-445a-8d4d-e1ef5c5d23e7.webp",
         "status": "verified"
       }
     },
@@ -3277,7 +3277,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-70cb6de7-87e0-49dc-a4d4-6fb198a2e9a5.png",
+        "object_path": "components/benson-alias-70cb6de7-87e0-49dc-a4d4-6fb198a2e9a5.webp",
         "status": "verified"
       }
     },
@@ -3294,7 +3294,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/feta-cheese.png",
+        "object_path": "components/feta-cheese.webp",
         "status": "verified"
       }
     },
@@ -3311,7 +3311,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-4a6cee7b-df70-4973-988c-23364ead8ae3.png",
+        "object_path": "components/benson-alias-4a6cee7b-df70-4973-988c-23364ead8ae3.webp",
         "status": "verified"
       }
     },
@@ -3328,7 +3328,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/fish-shaped-crackers.png",
+        "object_path": "components/fish-shaped-crackers.webp",
         "status": "verified"
       }
     },
@@ -3345,7 +3345,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/grilled-shrimp.png",
+        "object_path": "components/grilled-shrimp.webp",
         "status": "verified"
       }
     },
@@ -3362,7 +3362,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/hard-boiled-egg.png",
+        "object_path": "components/hard-boiled-egg.webp",
         "status": "verified"
       }
     },
@@ -3379,7 +3379,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/kale.png",
+        "object_path": "components/kale.webp",
         "status": "verified"
       }
     },
@@ -3396,7 +3396,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/kidney-beans.png",
+        "object_path": "components/kidney-beans.webp",
         "status": "verified"
       }
     },
@@ -3413,7 +3413,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-b7b87835-664c-484f-a511-8f03f88d50d2.png",
+        "object_path": "components/benson-alias-b7b87835-664c-484f-a511-8f03f88d50d2.webp",
         "status": "verified"
       }
     },
@@ -3430,7 +3430,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-90457e2c-29fd-4d80-b460-80c11abdc2a1.png",
+        "object_path": "components/benson-alias-90457e2c-29fd-4d80-b460-80c11abdc2a1.webp",
         "status": "verified"
       }
     },
@@ -3447,7 +3447,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/green-peas.png",
+        "object_path": "components/green-peas.webp",
         "status": "verified"
       }
     },
@@ -3464,7 +3464,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/pumpkin-seeds.png",
+        "object_path": "components/pumpkin-seeds.webp",
         "status": "verified"
       }
     },
@@ -3481,7 +3481,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-336d676e-00f9-4508-916f-2ba8ff4cdac9.png",
+        "object_path": "components/benson-alias-336d676e-00f9-4508-916f-2ba8ff4cdac9.webp",
         "status": "verified"
       }
     },
@@ -3498,7 +3498,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/roasted-cauliflower.png",
+        "object_path": "components/roasted-cauliflower.webp",
         "status": "verified"
       }
     },
@@ -3515,7 +3515,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/roasted-potatoes.png",
+        "object_path": "components/roasted-potatoes.webp",
         "status": "verified"
       }
     },
@@ -3532,7 +3532,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/romaine-lettuce.png",
+        "object_path": "components/romaine-lettuce.webp",
         "status": "verified"
       }
     },
@@ -3549,7 +3549,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-30e96d0d-2184-4692-b01b-e9080bd21d8b.png",
+        "object_path": "components/benson-alias-30e96d0d-2184-4692-b01b-e9080bd21d8b.webp",
         "status": "verified"
       }
     },
@@ -3566,7 +3566,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-06922a7d-54ee-4622-8e86-48505363ee82.png",
+        "object_path": "components/benson-alias-06922a7d-54ee-4622-8e86-48505363ee82.webp",
         "status": "verified"
       }
     },
@@ -3583,7 +3583,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-08db8bba-1b4a-4f4f-acf5-c8015365a5fa.png",
+        "object_path": "components/benson-alias-08db8bba-1b4a-4f4f-acf5-c8015365a5fa.webp",
         "status": "verified"
       }
     },
@@ -3600,7 +3600,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-40bfc753-585b-4fcd-9958-f3d86b4a9cf7.png",
+        "object_path": "components/benson-alias-40bfc753-585b-4fcd-9958-f3d86b4a9cf7.webp",
         "status": "verified"
       }
     },
@@ -3617,7 +3617,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-cd96eed1-b35e-4adf-a516-c08283af2988.png",
+        "object_path": "components/benson-alias-cd96eed1-b35e-4adf-a516-c08283af2988.webp",
         "status": "verified"
       }
     },
@@ -3634,7 +3634,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-079cf174-7013-4f1a-b95c-d55ac3a24c13.png",
+        "object_path": "components/benson-alias-079cf174-7013-4f1a-b95c-d55ac3a24c13.webp",
         "status": "verified"
       }
     },
@@ -3651,7 +3651,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-f695c661-cd8d-4e83-84cd-1b6c669d71bd.png",
+        "object_path": "components/benson-alias-f695c661-cd8d-4e83-84cd-1b6c669d71bd.webp",
         "status": "verified"
       }
     },
@@ -3668,7 +3668,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-0cd476ec-a6fb-4f18-ad13-837fa495c8ab.png",
+        "object_path": "components/benson-alias-0cd476ec-a6fb-4f18-ad13-837fa495c8ab.webp",
         "status": "verified"
       }
     },
@@ -3685,7 +3685,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/thousand-island-dressing.png",
+        "object_path": "components/thousand-island-dressing.webp",
         "status": "verified"
       }
     },
@@ -3702,7 +3702,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/tortilla-strips.png",
+        "object_path": "components/tortilla-strips.webp",
         "status": "verified"
       }
     },
@@ -3719,7 +3719,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/artichoke-hearts.png",
+        "object_path": "components/artichoke-hearts.webp",
         "status": "verified"
       }
     },
@@ -3736,7 +3736,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-fb46cf41-06b1-4f03-9e25-9ba4347e2872.png",
+        "object_path": "components/benson-alias-fb46cf41-06b1-4f03-9e25-9ba4347e2872.webp",
         "status": "verified"
       }
     },
@@ -3753,7 +3753,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-e939e5c8-898f-4743-b521-3343eab7e51e.png",
+        "object_path": "components/benson-alias-e939e5c8-898f-4743-b521-3343eab7e51e.webp",
         "status": "verified"
       }
     },
@@ -3770,7 +3770,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/caramel-sauce.png",
+        "object_path": "components/caramel-sauce.webp",
         "status": "verified"
       }
     },
@@ -3787,7 +3787,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/chocolate-sprinkles.png",
+        "object_path": "components/chocolate-sprinkles.webp",
         "status": "verified"
       }
     },
@@ -3804,7 +3804,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/chocolate-dessert-sauce.png",
+        "object_path": "components/chocolate-dessert-sauce.webp",
         "status": "verified"
       }
     },
@@ -3821,7 +3821,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-39088e7a-846e-49e1-9cad-eca1a5ba487e.png",
+        "object_path": "components/benson-alias-39088e7a-846e-49e1-9cad-eca1a5ba487e.webp",
         "status": "verified"
       }
     },
@@ -3838,7 +3838,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/garlic-cream-sauce.png",
+        "object_path": "components/garlic-cream-sauce.webp",
         "status": "verified"
       }
     },
@@ -3855,7 +3855,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-b7b9403b-8c91-4fa9-a48e-3c63b977c538.png",
+        "object_path": "components/benson-alias-b7b9403b-8c91-4fa9-a48e-3c63b977c538.webp",
         "status": "verified"
       }
     },
@@ -3872,7 +3872,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/graham-cracker-crumbs.png",
+        "object_path": "components/graham-cracker-crumbs.webp",
         "status": "verified"
       }
     },
@@ -3889,7 +3889,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-38cb7595-e079-4b81-b585-128d0d7d8d17.png",
+        "object_path": "components/benson-alias-38cb7595-e079-4b81-b585-128d0d7d8d17.webp",
         "status": "verified"
       }
     },
@@ -3906,7 +3906,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-b31e29e7-ae4d-4ad4-9334-c9c2bb40e6ef.png",
+        "object_path": "components/benson-alias-b31e29e7-ae4d-4ad4-9334-c9c2bb40e6ef.webp",
         "status": "verified"
       }
     },
@@ -3923,7 +3923,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/waffle-cone.png",
+        "object_path": "components/waffle-cone.webp",
         "status": "verified"
       }
     },
@@ -3940,7 +3940,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-740bc732-5fa2-490b-a464-674c62318a21.png",
+        "object_path": "components/benson-alias-740bc732-5fa2-490b-a464-674c62318a21.webp",
         "status": "verified"
       }
     },
@@ -3957,7 +3957,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/plant-based-meat-crumbles.png",
+        "object_path": "components/plant-based-meat-crumbles.webp",
         "status": "verified"
       }
     },
@@ -3974,7 +3974,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-d3f8289d-41d3-4169-89fe-b2b8fbe2ca94.png",
+        "object_path": "components/benson-alias-d3f8289d-41d3-4169-89fe-b2b8fbe2ca94.webp",
         "status": "verified"
       }
     },
@@ -3991,7 +3991,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-efc5d783-dfbf-475d-a436-5d16fb962ea7.png",
+        "object_path": "components/benson-alias-efc5d783-dfbf-475d-a436-5d16fb962ea7.webp",
         "status": "verified"
       }
     },
@@ -4008,7 +4008,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/mini-candy-coated-chocolate.png",
+        "object_path": "components/mini-candy-coated-chocolate.webp",
         "status": "verified"
       }
     },
@@ -4025,7 +4025,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/mini-marshmallows.png",
+        "object_path": "components/mini-marshmallows.webp",
         "status": "verified"
       }
     },
@@ -4042,7 +4042,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-96a269e3-f9ee-4fcf-b0a6-eac91f715a79.png",
+        "object_path": "components/benson-alias-96a269e3-f9ee-4fcf-b0a6-eac91f715a79.webp",
         "status": "verified"
       }
     },
@@ -4059,7 +4059,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-0af03eab-fe4e-4836-b877-43e4b0970b69.png",
+        "object_path": "components/benson-alias-0af03eab-fe4e-4836-b877-43e4b0970b69.webp",
         "status": "verified"
       }
     },
@@ -4076,7 +4076,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-88be138e-26e5-427a-b427-d13b35df8ab8.png",
+        "object_path": "components/benson-alias-88be138e-26e5-427a-b427-d13b35df8ab8.webp",
         "status": "verified"
       }
     },
@@ -4093,7 +4093,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-da7a4b45-27e1-46e9-933a-5d6d40fb4a2c.png",
+        "object_path": "components/benson-alias-da7a4b45-27e1-46e9-933a-5d6d40fb4a2c.webp",
         "status": "verified"
       }
     },
@@ -4110,7 +4110,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-c2813c4a-3851-45f4-8a78-1d9252f4cb3f.png",
+        "object_path": "components/benson-alias-c2813c4a-3851-45f4-8a78-1d9252f4cb3f.webp",
         "status": "verified"
       }
     },
@@ -4127,7 +4127,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-c838378d-9e03-4135-b01b-2d9e65945f73.png",
+        "object_path": "components/benson-alias-c838378d-9e03-4135-b01b-2d9e65945f73.webp",
         "status": "verified"
       }
     },
@@ -4144,7 +4144,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/rainbow-sprinkles.png",
+        "object_path": "components/rainbow-sprinkles.webp",
         "status": "verified"
       }
     },
@@ -4161,7 +4161,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-dc0f1447-17ca-40bf-8dce-315d517199fb.png",
+        "object_path": "components/benson-alias-dc0f1447-17ca-40bf-8dce-315d517199fb.webp",
         "status": "verified"
       }
     },
@@ -4178,7 +4178,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-3746cae7-6fa8-4aec-a70b-fec54de68c83.png",
+        "object_path": "components/benson-alias-3746cae7-6fa8-4aec-a70b-fec54de68c83.webp",
         "status": "verified"
       }
     },
@@ -4195,7 +4195,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/strawberry-sauce.png",
+        "object_path": "components/strawberry-sauce.webp",
         "status": "verified"
       }
     },
@@ -4212,7 +4212,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/toasted-coconut.png",
+        "object_path": "components/toasted-coconut.webp",
         "status": "verified"
       }
     },
@@ -4229,7 +4229,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-dce310df-3e65-4f33-a1ae-a06851d1a13e.png",
+        "object_path": "components/benson-alias-dce310df-3e65-4f33-a1ae-a06851d1a13e.webp",
         "status": "verified"
       }
     },
@@ -4246,7 +4246,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/apricot-preserves.png",
+        "object_path": "components/apricot-preserves.webp",
         "status": "verified"
       }
     },
@@ -4263,7 +4263,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/blueberries.png",
+        "object_path": "components/blueberries.webp",
         "status": "verified"
       }
     },
@@ -4280,7 +4280,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/brown-sugar.png",
+        "object_path": "components/brown-sugar.webp",
         "status": "verified"
       }
     },
@@ -4297,7 +4297,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/salted-butter.png",
+        "object_path": "components/salted-butter.webp",
         "status": "verified"
       }
     },
@@ -4314,7 +4314,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/cake-ice-cream-cone.png",
+        "object_path": "components/cake-ice-cream-cone.webp",
         "status": "verified"
       }
     },
@@ -4331,7 +4331,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/cantaloupe.png",
+        "object_path": "components/cantaloupe.webp",
         "status": "verified"
       }
     },
@@ -4348,7 +4348,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-454b2162-7b29-4746-b0da-cd53284d627c.png",
+        "object_path": "components/benson-alias-454b2162-7b29-4746-b0da-cd53284d627c.webp",
         "status": "verified"
       }
     },
@@ -4365,7 +4365,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/cream-cheese.png",
+        "object_path": "components/cream-cheese.webp",
         "status": "verified"
       }
     },
@@ -4382,7 +4382,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-b3cea527-cc2c-49ba-91de-1aef68fbce68.png",
+        "object_path": "components/benson-alias-b3cea527-cc2c-49ba-91de-1aef68fbce68.webp",
         "status": "verified"
       }
     },
@@ -4399,7 +4399,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-8c4070b6-e08e-468c-bdfa-db6286fcef49.png",
+        "object_path": "components/benson-alias-8c4070b6-e08e-468c-bdfa-db6286fcef49.webp",
         "status": "verified"
       }
     },
@@ -4416,7 +4416,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/fruit-jelly.png",
+        "object_path": "components/fruit-jelly.webp",
         "status": "verified"
       }
     },
@@ -4433,7 +4433,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/honeydew.png",
+        "object_path": "components/honeydew.webp",
         "status": "verified"
       }
     },
@@ -4450,7 +4450,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-5143c042-926b-4f64-b7b0-28a80bb4a890.png",
+        "object_path": "components/benson-alias-5143c042-926b-4f64-b7b0-28a80bb4a890.webp",
         "status": "verified"
       }
     },
@@ -4467,7 +4467,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-217a06b4-6f72-446c-bbc5-b6f8a2483ffd.png",
+        "object_path": "components/benson-alias-217a06b4-6f72-446c-bbc5-b6f8a2483ffd.webp",
         "status": "verified"
       }
     },
@@ -4484,7 +4484,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/chocolate-sandwich-cookies.png",
+        "object_path": "components/chocolate-sandwich-cookies.webp",
         "status": "verified"
       }
     },
@@ -4501,7 +4501,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-b0869e87-2a38-46c5-9bab-0f77cdf4cd20.png",
+        "object_path": "components/benson-alias-b0869e87-2a38-46c5-9bab-0f77cdf4cd20.webp",
         "status": "verified"
       }
     },
@@ -4518,7 +4518,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/pineapple.png",
+        "object_path": "components/pineapple.webp",
         "status": "verified"
       }
     },
@@ -4535,7 +4535,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-a2b1f3db-6588-4a39-a558-fdeb7f84bf85.png",
+        "object_path": "components/benson-alias-a2b1f3db-6588-4a39-a558-fdeb7f84bf85.webp",
         "status": "verified"
       }
     },
@@ -4552,7 +4552,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-d990aee9-1eff-4d07-8f98-6c23ece33d17.png",
+        "object_path": "components/benson-alias-d990aee9-1eff-4d07-8f98-6c23ece33d17.webp",
         "status": "verified"
       }
     },
@@ -4569,7 +4569,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/strawberry.png",
+        "object_path": "components/strawberry.webp",
         "status": "verified"
       }
     },
@@ -4586,7 +4586,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/strawberry-preserves.png",
+        "object_path": "components/strawberry-preserves.webp",
         "status": "verified"
       }
     },
@@ -4603,7 +4603,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/whipped-cream.png",
+        "object_path": "components/whipped-cream.webp",
         "status": "verified"
       }
     },
@@ -4620,7 +4620,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-e8204a25-4f8d-4d41-a664-555dbc1d8852.png",
+        "object_path": "components/benson-alias-e8204a25-4f8d-4d41-a664-555dbc1d8852.webp",
         "status": "verified"
       }
     },
@@ -4637,7 +4637,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/bacon-bits.png",
+        "object_path": "components/bacon-bits.webp",
         "status": "verified"
       }
     },
@@ -4654,7 +4654,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/basil-sauce.png",
+        "object_path": "components/basil-sauce.webp",
         "status": "verified"
       }
     },
@@ -4671,7 +4671,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/bay-shrimp.png",
+        "object_path": "components/bay-shrimp.webp",
         "status": "verified"
       }
     },
@@ -4688,7 +4688,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-17f204b0-c5d1-415f-9782-d7cd4ad167b9.png",
+        "object_path": "components/benson-alias-17f204b0-c5d1-415f-9782-d7cd4ad167b9.webp",
         "status": "verified"
       }
     },
@@ -4705,7 +4705,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/cheese-ravioli.png",
+        "object_path": "components/cheese-ravioli.webp",
         "status": "verified"
       }
     },
@@ -4722,7 +4722,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/cherry-tomato.png",
+        "object_path": "components/cherry-tomato.webp",
         "status": "verified"
       }
     },
@@ -4739,7 +4739,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/diced-chicken-breast.png",
+        "object_path": "components/diced-chicken-breast.webp",
         "status": "verified"
       }
     },
@@ -4756,7 +4756,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/garlic-olive-oil.png",
+        "object_path": "components/garlic-olive-oil.webp",
         "status": "verified"
       }
     },
@@ -4773,7 +4773,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-764d2096-1e9b-492d-95b6-3aab87644ab8.png",
+        "object_path": "components/benson-alias-764d2096-1e9b-492d-95b6-3aab87644ab8.webp",
         "status": "verified"
       }
     },
@@ -4790,7 +4790,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/half-marinara-and-half-alfredo.png",
+        "object_path": "components/half-marinara-and-half-alfredo.webp",
         "status": "verified"
       }
     },
@@ -4807,7 +4807,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/italian-sausage.png",
+        "object_path": "components/italian-sausage.webp",
         "status": "verified"
       }
     },
@@ -4824,7 +4824,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-8be8a054-886d-45ad-8a23-cb6c279ccbf5.png",
+        "object_path": "components/benson-alias-8be8a054-886d-45ad-8a23-cb6c279ccbf5.webp",
         "status": "verified"
       }
     },
@@ -4841,7 +4841,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-6ac17414-2269-46dd-bcda-07922c23d308.png",
+        "object_path": "components/benson-alias-6ac17414-2269-46dd-bcda-07922c23d308.webp",
         "status": "verified"
       }
     },
@@ -4858,7 +4858,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-2056d977-fd82-49a9-bbf0-c7858a0170ac.png",
+        "object_path": "components/benson-alias-2056d977-fd82-49a9-bbf0-c7858a0170ac.webp",
         "status": "verified"
       }
     },
@@ -4875,7 +4875,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-73561dbc-a728-4396-bef9-b656ceeabc84.png",
+        "object_path": "components/benson-alias-73561dbc-a728-4396-bef9-b656ceeabc84.webp",
         "status": "verified"
       }
     },
@@ -4892,7 +4892,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-f5c0990c-ed4b-421b-910a-41450a7af485.png",
+        "object_path": "components/benson-alias-f5c0990c-ed4b-421b-910a-41450a7af485.webp",
         "status": "verified"
       }
     },
@@ -4909,7 +4909,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/regular-penne.png",
+        "object_path": "components/regular-penne.webp",
         "status": "verified"
       }
     },
@@ -4926,7 +4926,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/spaghetti.png",
+        "object_path": "components/spaghetti.webp",
         "status": "verified"
       }
     },
@@ -4943,7 +4943,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-ae5b7248-9688-4b08-bdf3-4c7f09948e85.png",
+        "object_path": "components/benson-alias-ae5b7248-9688-4b08-bdf3-4c7f09948e85.webp",
         "status": "verified"
       }
     },
@@ -4960,7 +4960,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/benson-alias-57f6b0ff-0021-4af5-b5df-470e717a5a52.png",
+        "object_path": "components/benson-alias-57f6b0ff-0021-4af5-b5df-470e717a5a52.webp",
         "status": "verified"
       }
     },
@@ -4977,7 +4977,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/whole-wheat-penne.png",
+        "object_path": "components/whole-wheat-penne.webp",
         "status": "verified"
       }
     },
@@ -4994,7 +4994,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "components/diced-zucchini.png",
+        "object_path": "components/diced-zucchini.webp",
         "status": "verified"
       }
     },
@@ -5011,7 +5011,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/build-your-own-acai-bowl.png",
+        "object_path": "dishes/build-your-own-acai-bowl.webp",
         "status": "verified"
       }
     },
@@ -5028,7 +5028,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/buttermilk-pie-with-whipped-cream-and-fresh-fruit.png",
+        "object_path": "dishes/buttermilk-pie-with-whipped-cream-and-fresh-fruit.webp",
         "status": "verified"
       }
     },
@@ -5045,7 +5045,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/chocolate-covered-caramel-apple.png",
+        "object_path": "dishes/chocolate-covered-caramel-apple.webp",
         "status": "verified"
       }
     },
@@ -5062,7 +5062,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/el-sur-empanada-manzana.png",
+        "object_path": "dishes/el-sur-empanada-manzana.webp",
         "status": "verified"
       }
     },
@@ -5079,7 +5079,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/gingerbread-latte-mousse.png",
+        "object_path": "dishes/gingerbread-latte-mousse.webp",
         "status": "verified"
       }
     },
@@ -5096,7 +5096,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/holiday-caramel-apple.png",
+        "object_path": "dishes/holiday-caramel-apple.webp",
         "status": "verified"
       }
     },
@@ -5113,7 +5113,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/key-lime-cloud-pie.png",
+        "object_path": "dishes/key-lime-cloud-pie.webp",
         "status": "verified"
       }
     },
@@ -5130,7 +5130,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/pecant-pie.png",
+        "object_path": "dishes/pecant-pie.webp",
         "status": "verified"
       }
     },
@@ -5147,7 +5147,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/side-of-bacon-2.png",
+        "object_path": "dishes/side-of-bacon-2.webp",
         "status": "verified"
       }
     },
@@ -5164,7 +5164,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/benson-alias-60ef5a41-0f6b-4785-a095-c8ddf6668935.png",
+        "object_path": "dishes/benson-alias-60ef5a41-0f6b-4785-a095-c8ddf6668935.webp",
         "status": "verified"
       }
     },
@@ -5181,7 +5181,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/benson-alias-630f3668-2a77-47af-8d49-36e21a8273e4.png",
+        "object_path": "dishes/benson-alias-630f3668-2a77-47af-8d49-36e21a8273e4.webp",
         "status": "verified"
       }
     },
@@ -5198,7 +5198,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/four-piece-buffalo-wings.png",
+        "object_path": "dishes/four-piece-buffalo-wings.webp",
         "status": "verified"
       }
     },
@@ -5215,7 +5215,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/furikake-fries.png",
+        "object_path": "dishes/furikake-fries.webp",
         "status": "verified"
       }
     },
@@ -5232,7 +5232,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/mexican-pizza.png",
+        "object_path": "dishes/mexican-pizza.webp",
         "status": "verified"
       }
     },
@@ -5249,7 +5249,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/mini-corn-dogs.png",
+        "object_path": "dishes/mini-corn-dogs.webp",
         "status": "verified"
       }
     },
@@ -5266,7 +5266,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/quesadilla-bites.png",
+        "object_path": "dishes/quesadilla-bites.webp",
         "status": "verified"
       }
     },
@@ -5283,7 +5283,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/chips-and-guacamole.png",
+        "object_path": "dishes/chips-and-guacamole.webp",
         "status": "verified"
       }
     },
@@ -5300,7 +5300,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/chips-and-pico-de-gallo.png",
+        "object_path": "dishes/chips-and-pico-de-gallo.webp",
         "status": "verified"
       }
     },
@@ -5317,7 +5317,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/la-parrilla-builder.png",
+        "object_path": "dishes/la-parrilla-builder.webp",
         "status": "verified"
       }
     },
@@ -5334,7 +5334,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/bacon-egg-cheese-breakfast-sandwich.png",
+        "object_path": "dishes/bacon-egg-cheese-breakfast-sandwich.webp",
         "status": "verified"
       }
     },
@@ -5351,7 +5351,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/blueberry-muffin.png",
+        "object_path": "dishes/blueberry-muffin.webp",
         "status": "verified"
       }
     },
@@ -5368,7 +5368,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/brownie.png",
+        "object_path": "dishes/brownie.webp",
         "status": "verified"
       }
     },
@@ -5385,7 +5385,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/chia-seed-pudding.png",
+        "object_path": "dishes/chia-seed-pudding.webp",
         "status": "verified"
       }
     },
@@ -5402,7 +5402,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/chocolate-chip-banana-loaf-cake.png",
+        "object_path": "dishes/chocolate-chip-banana-loaf-cake.webp",
         "status": "verified"
       }
     },
@@ -5419,7 +5419,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/chocolate-chip-cookie.png",
+        "object_path": "dishes/chocolate-chip-cookie.webp",
         "status": "verified"
       }
     },
@@ -5436,7 +5436,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/chocolate-chip-muffin.png",
+        "object_path": "dishes/chocolate-chip-muffin.webp",
         "status": "verified"
       }
     },
@@ -5453,7 +5453,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/chocolate-chip-scone.png",
+        "object_path": "dishes/chocolate-chip-scone.webp",
         "status": "verified"
       }
     },
@@ -5470,7 +5470,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/chocolate-croissant.png",
+        "object_path": "dishes/chocolate-croissant.webp",
         "status": "verified"
       }
     },
@@ -5487,7 +5487,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/benson-alias-7dc90b6c-30bd-4635-8f10-f5f5a37c3c93.png",
+        "object_path": "dishes/benson-alias-7dc90b6c-30bd-4635-8f10-f5f5a37c3c93.webp",
         "status": "verified"
       }
     },
@@ -5504,7 +5504,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/cranberry-scone.png",
+        "object_path": "dishes/cranberry-scone.webp",
         "status": "verified"
       }
     },
@@ -5521,7 +5521,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/croissant.png",
+        "object_path": "dishes/croissant.webp",
         "status": "verified"
       }
     },
@@ -5538,7 +5538,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/double-chocolate-cookie.png",
+        "object_path": "dishes/double-chocolate-cookie.webp",
         "status": "verified"
       }
     },
@@ -5555,7 +5555,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/egg-cheese-breakfast-sandwich.png",
+        "object_path": "dishes/egg-cheese-breakfast-sandwich.webp",
         "status": "verified"
       }
     },
@@ -5572,7 +5572,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/benson-alias-15ea8bab-46ac-4b67-92d2-902aebc7270c.png",
+        "object_path": "dishes/benson-alias-15ea8bab-46ac-4b67-92d2-902aebc7270c.webp",
         "status": "verified"
       }
     },
@@ -5589,7 +5589,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/el-sur-breakfast-empanada.png",
+        "object_path": "dishes/el-sur-breakfast-empanada.webp",
         "status": "verified"
       }
     },
@@ -5606,7 +5606,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/benson-alias-4530a11d-a625-4f2c-9859-5256f94981b2.png",
+        "object_path": "dishes/benson-alias-4530a11d-a625-4f2c-9859-5256f94981b2.webp",
         "status": "verified"
       }
     },
@@ -5623,7 +5623,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/benson-alias-d7556055-8689-4f86-a886-1d47f95bf39a.png",
+        "object_path": "dishes/benson-alias-d7556055-8689-4f86-a886-1d47f95bf39a.webp",
         "status": "verified"
       }
     },
@@ -5640,7 +5640,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/benson-alias-85ebf5cc-aff5-415e-8cc8-41d8a8177816.png",
+        "object_path": "dishes/benson-alias-85ebf5cc-aff5-415e-8cc8-41d8a8177816.webp",
         "status": "verified"
       }
     },
@@ -5657,7 +5657,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/el-sur-sweet-empanada.png",
+        "object_path": "dishes/el-sur-sweet-empanada.webp",
         "status": "verified"
       }
     },
@@ -5674,7 +5674,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/espresso.png",
+        "object_path": "dishes/espresso.webp",
         "status": "verified"
       }
     },
@@ -5691,7 +5691,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/fruit-cup-12oz.png",
+        "object_path": "dishes/fruit-cup-12oz.webp",
         "status": "verified"
       }
     },
@@ -5708,7 +5708,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/ham-cheese-croissant.png",
+        "object_path": "dishes/ham-cheese-croissant.webp",
         "status": "verified"
       }
     },
@@ -5725,7 +5725,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/ham-croissant-breakfast-sandwich.png",
+        "object_path": "dishes/ham-croissant-breakfast-sandwich.webp",
         "status": "verified"
       }
     },
@@ -5742,7 +5742,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/hard-boiled-eggs-2.png",
+        "object_path": "dishes/hard-boiled-eggs-2.webp",
         "status": "verified"
       }
     },
@@ -5759,7 +5759,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/havana-cappuccino.png",
+        "object_path": "dishes/havana-cappuccino.webp",
         "status": "verified"
       }
     },
@@ -5776,7 +5776,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/benson-alias-f8bc4e8b-f8af-4a10-9776-f326a1ec6fc8.png",
+        "object_path": "dishes/benson-alias-f8bc4e8b-f8af-4a10-9776-f326a1ec6fc8.webp",
         "status": "verified"
       }
     },
@@ -5793,7 +5793,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/holiday-spice-latte.png",
+        "object_path": "dishes/holiday-spice-latte.webp",
         "status": "verified"
       }
     },
@@ -5810,7 +5810,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/benson-alias-5dd25e66-f983-4960-9a54-456e18f7a375.png",
+        "object_path": "dishes/benson-alias-5dd25e66-f983-4960-9a54-456e18f7a375.webp",
         "status": "verified"
       }
     },
@@ -5827,7 +5827,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/hot-cappuccino.png",
+        "object_path": "dishes/hot-cappuccino.webp",
         "status": "verified"
       }
     },
@@ -5844,7 +5844,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/hot-caramel-macchiato.png",
+        "object_path": "dishes/hot-caramel-macchiato.webp",
         "status": "verified"
       }
     },
@@ -5861,7 +5861,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/hot-chai-latte.png",
+        "object_path": "dishes/hot-chai-latte.webp",
         "status": "verified"
       }
     },
@@ -5878,7 +5878,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/benson-alias-2ab1c0fc-8794-42ba-be68-dc4c285d8080.png",
+        "object_path": "dishes/benson-alias-2ab1c0fc-8794-42ba-be68-dc4c285d8080.webp",
         "status": "verified"
       }
     },
@@ -5895,7 +5895,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/hot-black-coffee.png",
+        "object_path": "dishes/hot-black-coffee.webp",
         "status": "verified"
       }
     },
@@ -5912,7 +5912,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/hot-latte.png",
+        "object_path": "dishes/hot-latte.webp",
         "status": "verified"
       }
     },
@@ -5929,7 +5929,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/hot-matcha-latte.png",
+        "object_path": "dishes/hot-matcha-latte.webp",
         "status": "verified"
       }
     },
@@ -5946,7 +5946,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/hot-tea.png",
+        "object_path": "dishes/hot-tea.webp",
         "status": "verified"
       }
     },
@@ -5963,7 +5963,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/benson-alias-028708c9-bdcb-45c0-90ae-69242ea748d5.png",
+        "object_path": "dishes/benson-alias-028708c9-bdcb-45c0-90ae-69242ea748d5.webp",
         "status": "verified"
       }
     },
@@ -5980,7 +5980,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/benson-alias-9ba28bb8-d95d-4ecd-9c70-acaef1f9ac1b.png",
+        "object_path": "dishes/benson-alias-9ba28bb8-d95d-4ecd-9c70-acaef1f9ac1b.webp",
         "status": "verified"
       }
     },
@@ -5997,7 +5997,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/iced-cappuccino.png",
+        "object_path": "dishes/iced-cappuccino.webp",
         "status": "verified"
       }
     },
@@ -6014,7 +6014,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/iced-caramel-macchiato.png",
+        "object_path": "dishes/iced-caramel-macchiato.webp",
         "status": "verified"
       }
     },
@@ -6031,7 +6031,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/iced-chai-latte.png",
+        "object_path": "dishes/iced-chai-latte.webp",
         "status": "verified"
       }
     },
@@ -6048,7 +6048,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/iced-black-coffee.png",
+        "object_path": "dishes/iced-black-coffee.webp",
         "status": "verified"
       }
     },
@@ -6065,7 +6065,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/iced-holiday-spice-latte.png",
+        "object_path": "dishes/iced-holiday-spice-latte.webp",
         "status": "verified"
       }
     },
@@ -6082,7 +6082,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/iced-latte.png",
+        "object_path": "dishes/iced-latte.webp",
         "status": "verified"
       }
     },
@@ -6099,7 +6099,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/benson-alias-bb6a05c6-70b9-408d-9372-5da95042e651.png",
+        "object_path": "dishes/benson-alias-bb6a05c6-70b9-408d-9372-5da95042e651.webp",
         "status": "verified"
       }
     },
@@ -6116,7 +6116,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/iced-matcha-latte.png",
+        "object_path": "dishes/iced-matcha-latte.webp",
         "status": "verified"
       }
     },
@@ -6133,7 +6133,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/iced-mocha.png",
+        "object_path": "dishes/iced-mocha.webp",
         "status": "verified"
       }
     },
@@ -6150,7 +6150,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/iced-oatmeal-cookie-chai-latte.png",
+        "object_path": "dishes/iced-oatmeal-cookie-chai-latte.webp",
         "status": "verified"
       }
     },
@@ -6167,7 +6167,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/iced-peppermint-mocha.png",
+        "object_path": "dishes/iced-peppermint-mocha.webp",
         "status": "verified"
       }
     },
@@ -6184,7 +6184,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/iced-peppermint-white-mocha.png",
+        "object_path": "dishes/iced-peppermint-white-mocha.webp",
         "status": "verified"
       }
     },
@@ -6201,7 +6201,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/iced-tea.png",
+        "object_path": "dishes/iced-tea.webp",
         "status": "verified"
       }
     },
@@ -6218,7 +6218,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/benson-alias-5cf23c83-1e26-4859-b8e4-e554dd25a2d0.png",
+        "object_path": "dishes/benson-alias-5cf23c83-1e26-4859-b8e4-e554dd25a2d0.webp",
         "status": "verified"
       }
     },
@@ -6235,7 +6235,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/italian-soda.png",
+        "object_path": "dishes/italian-soda.webp",
         "status": "verified"
       }
     },
@@ -6252,7 +6252,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/cafe-lemonade.png",
+        "object_path": "dishes/cafe-lemonade.webp",
         "status": "verified"
       }
     },
@@ -6269,7 +6269,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/benson-alias-eeacf80b-c986-40b7-905b-e15712f81426.png",
+        "object_path": "dishes/benson-alias-eeacf80b-c986-40b7-905b-e15712f81426.webp",
         "status": "verified"
       }
     },
@@ -6286,7 +6286,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/lox-bagel-sandwich.png",
+        "object_path": "dishes/lox-bagel-sandwich.webp",
         "status": "verified"
       }
     },
@@ -6303,7 +6303,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/candy-cookie.png",
+        "object_path": "dishes/candy-cookie.webp",
         "status": "verified"
       }
     },
@@ -6320,7 +6320,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/hot-mocha.png",
+        "object_path": "dishes/hot-mocha.webp",
         "status": "verified"
       }
     },
@@ -6337,7 +6337,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/mocha-butterscotch-muffin.png",
+        "object_path": "dishes/mocha-butterscotch-muffin.webp",
         "status": "verified"
       }
     },
@@ -6354,7 +6354,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/oatmeal-cookie-chai-latte.png",
+        "object_path": "dishes/oatmeal-cookie-chai-latte.webp",
         "status": "verified"
       }
     },
@@ -6371,7 +6371,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/overnight-oats.png",
+        "object_path": "dishes/overnight-oats.webp",
         "status": "verified"
       }
     },
@@ -6388,7 +6388,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/peppermint-mocha.png",
+        "object_path": "dishes/peppermint-mocha.webp",
         "status": "verified"
       }
     },
@@ -6405,7 +6405,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/peppermint-white-mocha.png",
+        "object_path": "dishes/peppermint-white-mocha.webp",
         "status": "verified"
       }
     },
@@ -6422,7 +6422,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/rice-krispies-treat.png",
+        "object_path": "dishes/rice-krispies-treat.webp",
         "status": "verified"
       }
     },
@@ -6439,7 +6439,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/sausage-egg-cheese-sandwich.png",
+        "object_path": "dishes/sausage-egg-cheese-sandwich.webp",
         "status": "verified"
       }
     },
@@ -6456,7 +6456,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/shaken-lemonade-tea.png",
+        "object_path": "dishes/shaken-lemonade-tea.webp",
         "status": "verified"
       }
     },
@@ -6473,7 +6473,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/steamer.png",
+        "object_path": "dishes/steamer.webp",
         "status": "verified"
       }
     },
@@ -6490,7 +6490,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/strawberry-yogurt-parfait.png",
+        "object_path": "dishes/strawberry-yogurt-parfait.webp",
         "status": "verified"
       }
     },
@@ -6507,7 +6507,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/sugar-cookie.png",
+        "object_path": "dishes/sugar-cookie.webp",
         "status": "verified"
       }
     },
@@ -6524,7 +6524,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/benson-alias-01b99e4f-7002-4fa9-a7f5-402bb6cc7c60.png",
+        "object_path": "dishes/benson-alias-01b99e4f-7002-4fa9-a7f5-402bb6cc7c60.webp",
         "status": "verified"
       }
     },
@@ -6541,7 +6541,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/whole-fruit.png",
+        "object_path": "dishes/whole-fruit.webp",
         "status": "verified"
       }
     },
@@ -6558,7 +6558,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/build-your-own-poke-bowl.png",
+        "object_path": "dishes/build-your-own-poke-bowl.webp",
         "status": "verified"
       }
     },
@@ -6575,7 +6575,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/aji-roasted-chicken.png",
+        "object_path": "dishes/aji-roasted-chicken.webp",
         "status": "verified"
       }
     },
@@ -6592,7 +6592,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/baked-cajun-style-cauliflower-wings.png",
+        "object_path": "dishes/baked-cajun-style-cauliflower-wings.webp",
         "status": "verified"
       }
     },
@@ -6609,7 +6609,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/baked-cajun-style-chicken-wings.png",
+        "object_path": "dishes/baked-cajun-style-chicken-wings.webp",
         "status": "verified"
       }
     },
@@ -6626,7 +6626,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/braised-beef-short-rib.png",
+        "object_path": "dishes/braised-beef-short-rib.webp",
         "status": "verified"
       }
     },
@@ -6643,7 +6643,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/grilled-new-york-steak.png",
+        "object_path": "dishes/grilled-new-york-steak.webp",
         "status": "verified"
       }
     },
@@ -6660,7 +6660,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/grilled-spiced-portobello.png",
+        "object_path": "dishes/grilled-spiced-portobello.webp",
         "status": "verified"
       }
     },
@@ -6677,7 +6677,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/grilled-vegetable-involtini.png",
+        "object_path": "dishes/grilled-vegetable-involtini.webp",
         "status": "verified"
       }
     },
@@ -6694,7 +6694,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/grilled-vegetable-skewer.png",
+        "object_path": "dishes/grilled-vegetable-skewer.webp",
         "status": "verified"
       }
     },
@@ -6711,7 +6711,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/herb-roasted-turkey-breast.png",
+        "object_path": "dishes/herb-roasted-turkey-breast.webp",
         "status": "verified"
       }
     },
@@ -6728,7 +6728,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/quinoa-and-vegetable-stuffed-portobello.png",
+        "object_path": "dishes/quinoa-and-vegetable-stuffed-portobello.webp",
         "status": "verified"
       }
     },
@@ -6745,7 +6745,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/build-your-own-deli-sandwich.png",
+        "object_path": "dishes/build-your-own-deli-sandwich.webp",
         "status": "verified"
       }
     },
@@ -6762,7 +6762,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/el-sur-empanadas.png",
+        "object_path": "dishes/el-sur-empanadas.webp",
         "status": "verified"
       }
     },
@@ -6779,7 +6779,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/benson-alias-aa909a5d-19dd-4b31-ab3e-be67ca6082e5.png",
+        "object_path": "dishes/benson-alias-aa909a5d-19dd-4b31-ab3e-be67ca6082e5.webp",
         "status": "verified"
       }
     },
@@ -6796,7 +6796,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/fountain-cola.png",
+        "object_path": "dishes/fountain-cola.webp",
         "status": "verified"
       }
     },
@@ -6813,7 +6813,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/benson-alias-007927bc-924c-410f-9448-a6e5d1c3de2f.png",
+        "object_path": "dishes/benson-alias-007927bc-924c-410f-9448-a6e5d1c3de2f.webp",
         "status": "verified"
       }
     },
@@ -6830,7 +6830,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/benson-alias-0b88e1ed-326b-47f1-a64b-3b9d54f2252d.png",
+        "object_path": "dishes/benson-alias-0b88e1ed-326b-47f1-a64b-3b9d54f2252d.webp",
         "status": "verified"
       }
     },
@@ -6847,7 +6847,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/benson-alias-c11ece39-03a1-43f1-b609-ea416e21329a.png",
+        "object_path": "dishes/benson-alias-c11ece39-03a1-43f1-b609-ea416e21329a.webp",
         "status": "verified"
       }
     },
@@ -6864,7 +6864,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/grilled-vegetables.png",
+        "object_path": "dishes/grilled-vegetables.webp",
         "status": "verified"
       }
     },
@@ -6881,7 +6881,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/seasonal-vegetable-sticks-with-ranch.png",
+        "object_path": "dishes/seasonal-vegetable-sticks-with-ranch.webp",
         "status": "verified"
       }
     },
@@ -6898,7 +6898,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/sweet-potato-curly-fries.png",
+        "object_path": "dishes/sweet-potato-curly-fries.webp",
         "status": "verified"
       }
     },
@@ -6915,7 +6915,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/build-your-own-salad.png",
+        "object_path": "dishes/build-your-own-salad.webp",
         "status": "verified"
       }
     },
@@ -6932,7 +6932,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/red-cabbage-and-herb-slaw.png",
+        "object_path": "dishes/red-cabbage-and-herb-slaw.webp",
         "status": "verified"
       }
     },
@@ -6949,7 +6949,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/breaded-celeriac-schnitzel.png",
+        "object_path": "dishes/breaded-celeriac-schnitzel.webp",
         "status": "verified"
       }
     },
@@ -6966,7 +6966,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/breaded-pork-schnitzel-with-lemon.png",
+        "object_path": "dishes/breaded-pork-schnitzel-with-lemon.webp",
         "status": "verified"
       }
     },
@@ -6983,7 +6983,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/chicken-piccata-with-pasta-and-mushrooms.png",
+        "object_path": "dishes/chicken-piccata-with-pasta-and-mushrooms.webp",
         "status": "verified"
       }
     },
@@ -7000,7 +7000,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/seared-eggplant-piccata.png",
+        "object_path": "dishes/seared-eggplant-piccata.webp",
         "status": "verified"
       }
     },
@@ -7017,7 +7017,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/beef-ropa-vieja.png",
+        "object_path": "dishes/beef-ropa-vieja.webp",
         "status": "verified"
       }
     },
@@ -7034,7 +7034,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/crispy-chicken-parmesan-sandwich-on-brioche.png",
+        "object_path": "dishes/crispy-chicken-parmesan-sandwich-on-brioche.webp",
         "status": "verified"
       }
     },
@@ -7051,7 +7051,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/crispy-eggplant-parmesan-sandwich-on-brioche.png",
+        "object_path": "dishes/crispy-eggplant-parmesan-sandwich-on-brioche.webp",
         "status": "verified"
       }
     },
@@ -7068,7 +7068,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/jackfruit-ropa-vieja.png",
+        "object_path": "dishes/jackfruit-ropa-vieja.webp",
         "status": "verified"
       }
     },
@@ -7085,7 +7085,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/lemongrass-tofu-bao-buns.png",
+        "object_path": "dishes/lemongrass-tofu-bao-buns.webp",
         "status": "verified"
       }
     },
@@ -7102,7 +7102,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/pork-belly-bao-buns.png",
+        "object_path": "dishes/pork-belly-bao-buns.webp",
         "status": "verified"
       }
     },
@@ -7119,7 +7119,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/banana-split.png",
+        "object_path": "dishes/banana-split.webp",
         "status": "verified"
       }
     },
@@ -7136,7 +7136,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/brownie-sundae.png",
+        "object_path": "dishes/brownie-sundae.webp",
         "status": "verified"
       }
     },
@@ -7153,7 +7153,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/chocolate-banana-cream-puff.png",
+        "object_path": "dishes/chocolate-banana-cream-puff.webp",
         "status": "verified"
       }
     },
@@ -7170,7 +7170,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/benson-alias-02a2ffae-1c43-4717-ae1d-d884735ab566.png",
+        "object_path": "dishes/benson-alias-02a2ffae-1c43-4717-ae1d-d884735ab566.webp",
         "status": "verified"
       }
     },
@@ -7187,7 +7187,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/chocolate-ice-cream.png",
+        "object_path": "dishes/chocolate-ice-cream.webp",
         "status": "verified"
       }
     },
@@ -7204,7 +7204,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/chocolate-lasagna.png",
+        "object_path": "dishes/chocolate-lasagna.webp",
         "status": "verified"
       }
     },
@@ -7221,7 +7221,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/benson-alias-70f08344-3662-40e1-9f36-c9899948788a.png",
+        "object_path": "dishes/benson-alias-70f08344-3662-40e1-9f36-c9899948788a.webp",
         "status": "verified"
       }
     },
@@ -7238,7 +7238,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/garlic-pizza-sticks.png",
+        "object_path": "dishes/garlic-pizza-sticks.webp",
         "status": "verified"
       }
     },
@@ -7255,7 +7255,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/ice-cream-cookie-sandwich.png",
+        "object_path": "dishes/ice-cream-cookie-sandwich.webp",
         "status": "verified"
       }
     },
@@ -7272,7 +7272,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/ice-cream-sundae.png",
+        "object_path": "dishes/ice-cream-sundae.webp",
         "status": "verified"
       }
     },
@@ -7289,7 +7289,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/mango-sorbet.png",
+        "object_path": "dishes/mango-sorbet.webp",
         "status": "verified"
       }
     },
@@ -7306,7 +7306,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/mint-chocolate-chip-ice-cream.png",
+        "object_path": "dishes/mint-chocolate-chip-ice-cream.webp",
         "status": "verified"
       }
     },
@@ -7323,7 +7323,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/mixed-berry-shortcake.png",
+        "object_path": "dishes/mixed-berry-shortcake.webp",
         "status": "verified"
       }
     },
@@ -7340,7 +7340,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/benson-alias-6e161bcd-34fd-405f-bc42-2806e61311c8.png",
+        "object_path": "dishes/benson-alias-6e161bcd-34fd-405f-bc42-2806e61311c8.webp",
         "status": "verified"
       }
     },
@@ -7357,7 +7357,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/strawberry-ice-cream.png",
+        "object_path": "dishes/strawberry-ice-cream.webp",
         "status": "verified"
       }
     },
@@ -7374,7 +7374,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/vanilla-ice-cream.png",
+        "object_path": "dishes/vanilla-ice-cream.webp",
         "status": "verified"
       }
     },
@@ -7391,7 +7391,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/indonesian-style-chicken-curry.png",
+        "object_path": "dishes/indonesian-style-chicken-curry.webp",
         "status": "verified"
       }
     },
@@ -7408,7 +7408,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/indonesian-style-tempeh-stir-fry.png",
+        "object_path": "dishes/indonesian-style-tempeh-stir-fry.webp",
         "status": "verified"
       }
     },
@@ -7425,7 +7425,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/korean-style-chicken-noodle-stir-fry.png",
+        "object_path": "dishes/korean-style-chicken-noodle-stir-fry.webp",
         "status": "verified"
       }
     },
@@ -7442,7 +7442,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/korean-style-impossible-noodle-stir-fry.png",
+        "object_path": "dishes/korean-style-impossible-noodle-stir-fry.webp",
         "status": "verified"
       }
     },
@@ -7459,7 +7459,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/sweet-and-sour-fried-pork.png",
+        "object_path": "dishes/sweet-and-sour-fried-pork.webp",
         "status": "verified"
       }
     },
@@ -7476,7 +7476,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/sweet-and-sour-fried-tofu.png",
+        "object_path": "dishes/sweet-and-sour-fried-tofu.webp",
         "status": "verified"
       }
     },
@@ -7493,7 +7493,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/chocolate-soft-serve.png",
+        "object_path": "dishes/chocolate-soft-serve.webp",
         "status": "verified"
       }
     },
@@ -7510,7 +7510,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/white-sandwich-bread.png",
+        "object_path": "dishes/white-sandwich-bread.webp",
         "status": "verified"
       }
     },
@@ -7527,7 +7527,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/vanilla-soft-serve.png",
+        "object_path": "dishes/vanilla-soft-serve.webp",
         "status": "verified"
       }
     },
@@ -7544,7 +7544,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/build-your-own-pasta-full.png",
+        "object_path": "dishes/build-your-own-pasta-full.webp",
         "status": "verified"
       }
     },
@@ -7561,7 +7561,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/build-your-own-pasta-half.png",
+        "object_path": "dishes/build-your-own-pasta-half.webp",
         "status": "verified"
       }
     },
@@ -7578,7 +7578,7 @@
       "bundled": true,
       "storage": {
         "bucket": "scu-menu-photos",
-        "object_path": "dishes/garlic-bread-1.png",
+        "object_path": "dishes/garlic-bread-1.webp",
         "status": "verified"
       }
     }

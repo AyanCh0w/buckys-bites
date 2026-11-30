@@ -176,6 +176,7 @@ export type Review = {
   updated_at: string;
   display_name: string;
   avatar_id?: AvatarId;
+  show_rank_ring?: boolean;
   karma: number;
   upvotes: number;
   downvotes: number;
@@ -185,6 +186,7 @@ export type Goals = Partial<Record<Nutrient, number>>;
 export type Profile = {
   display_name: string;
   avatar_id: AvatarId;
+  show_rank_ring?: boolean;
   goals: Goals;
   goals_initialized?: boolean;
   dietary: string[];

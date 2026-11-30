@@ -30,3 +30,7 @@ Generator setting `transparent_background: true`.
 > Photorealistic overhead ingredient cutout. Show only **[INGREDIENT OR PREPARED COMPONENT WITH COUNT, CUT, AND TEXTURE]**. Keep the pieces or dollops together as one compact portion. No bowl, plate, or container. Do not add ingredients, sides, toppings, or garnish beyond those explicitly described. Shoot straight down at 90 degrees. Center the entire portion at about 65% of the square canvas width with generous even margins. Keep the silhouette easy to read at thumbnail size. Use soft, diffused studio light from the upper left, natural colors, and realistic textures. Export a square PNG with true alpha. Keep only the food and a short soft contact shadow that fades into transparency. No text, logos, hands, utensils, props, surfaces, solid-color background, or checkerboard.
 
 Generator setting `transparent_background: true`.
+
+## Hosted delivery images
+
+Preserve original PNG artwork locally. Before uploading to Supabase, encode a WebP delivery copy with quality 80, alpha quality 100 and effort 4; resize dishes to at most 700 px and components to at most 360 px. Use `image/webp` and the same object basename with a `.webp` extension. Keep local source `path` and `png_path` fields pointing to the PNG originals; `storage.object_path` and `catalog_image_assets.storage_object_path` must point to the verified uploaded WebP. Validate the uploaded bytes before updating references. Back up originals before removing old hosted PNGs.

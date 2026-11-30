@@ -1,11 +1,16 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { RefreshControl, View } from "react-native";
 import {
   campusCafeStatus,
   campusMenuEntries,
   type DiningLocation,
 } from "../lib/dining-locations";
-import { campusDate } from "../lib/domain";
+import { campusDate, dateLabel } from "../lib/domain";
+import {
+  freshBytesMenuDate,
+  freshBytesMenuItems,
+} from "../lib/fresh-bytes-menu";
+import { useCampusNow } from "../lib/use-campus-now";
 import { CafeCategory, CafeMenu } from "./cafe-menu";
 import { useApp } from "../state/AppProvider";
 import { useTheme } from "../state/ThemeProvider";
@@ -20,11 +25,7 @@ export function CampusMenu({
 }) {
   const { catalog, data, refreshing, refresh, syncError } = useApp();
   const { s, colors } = useTheme();
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 30000);
-    return () => clearInterval(timer);
-  }, []);
+  const now = useCampusNow();
   const date = campusDate(now);
   const { closure, hasMenu, hours } = campusCafeStatus(
     catalog,
@@ -33,16 +34,43 @@ export function CampusMenu({
   );
   const items = useMemo(
     () =>
-      campusMenuEntries(catalog, location.key, date, data.profile.dietary).map(
-        ({ food, offering, service }) => ({
-          food,
-          offering,
-          meal: service.name === "All Day" ? undefined : service.name,
-        }),
-      ),
+      location.key === "fresh-bytes"
+        ? freshBytesMenuItems(catalog, date, data.profile.dietary)
+        : campusMenuEntries(
+            catalog,
+            location.key,
+            date,
+            data.profile.dietary,
+          ).map(({ food, offering, service }) => ({
+            food,
+            offering,
+            meal: service.name === "All Day" ? undefined : service.name,
+          })),
     [catalog, location, date, data.profile.dietary],
   );
-  const filtered = hasMenu && data.profile.dietary.length > 0;
+  const filtered =
+    (hasMenu || location.key === "fresh-bytes") &&
+    data.profile.dietary.length > 0;
+  const hasReference = items.some(
+    (item) => "reference" in item && item.reference,
+  );
+  const notice =
+    closure || hasReference ? (
+      <View style={{ gap: 4, paddingVertical: 12 }}>
+        {closure && (
+          <T style={{ fontWeight: "600" }}>
+            {closure.closure_message || "Closed today"}
+          </T>
+        )}
+        {hasReference && (
+          <T style={s.caption}>
+            Saved menu ·{" "}
+            {dateLabel(freshBytesMenuDate, { month: "short", day: "numeric" })}.{" "}
+            {closure ? "Browse for your next visit. " : ""}Selection may change.
+          </T>
+        )}
+      </View>
+    ) : undefined;
   const refreshControl = (
     <RefreshControl
       refreshing={refreshing}
@@ -58,6 +86,8 @@ export function CampusMenu({
         items={items}
         date={date}
         refreshControl={refreshControl}
+        notice={notice}
+        closed={hours?.open === false}
       />
     );
   }
@@ -67,6 +97,9 @@ export function CampusMenu({
       collage
       closed={hours?.open === false}
       items={items}
+      categoryOrder={
+        location.key === "fresh-bytes" ? ["Tapas", "Milk Tea Bar"] : undefined
+      }
       categoryHref={(category) => ({
         pathname: "/cafe/[key]/[category]",
         params: { key: location.key, category },
@@ -79,10 +112,11 @@ export function CampusMenu({
         </T>
         <T style={s.caption}>
           {location.building}
-          {hours ? ` · ${hours.label}` : ""}
+          {!closure && ` · ${hours?.label ?? "Hours unavailable"}`}
         </T>
         {syncError && <T style={s.caption}>{syncError}</T>}
       </View>
+      {notice}
       {!items.length && (
         <EmptyState
           title={

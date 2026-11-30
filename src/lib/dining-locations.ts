@@ -1,6 +1,7 @@
 import { kitchenHours } from "./availability";
 import { campusDate } from "./domain";
 import { matchesDietary } from "./discovery";
+import { cafeClosure } from "./cafe-closures";
 import type { Catalog } from "./types";
 
 // Mission Bakery and Marketplace are both in Benson Memorial Center.
@@ -73,12 +74,18 @@ export function campusCafeStatus(catalog: Catalog, key: string, now: Date) {
   );
   const date = campusDate(now);
   const today = services.filter((service) => service.service_date === date);
-  const closure = today.find((service) => service.status === "closed");
-  const hasMenu = today.some((service) => service.status === "published");
+  const closure = cafe && cafeClosure(catalog, cafe.id, date);
+  const hasMenu =
+    !closure && today.some((service) => service.status === "published");
   const hours = closure
     ? { open: false, label: closure.closure_message ?? "Closed today" }
     : hasMenu
-      ? kitchenHours(services, now)
+      ? kitchenHours(
+          services.filter(
+            (s) => !cafeClosure(catalog, s.cafe_id, s.service_date),
+          ),
+          now,
+        )
       : undefined;
   return { closure, hasMenu, hours };
 }
@@ -91,6 +98,7 @@ export function campusMenuEntries(
 ) {
   const cafe = catalog.cafes.find((entry) => entry.source_key === cafeKey);
   if (!cafe) return [];
+  if (cafeClosure(catalog, cafe.id, date)) return [];
   const dated = catalog.services.filter(
     (s) => s.cafe_id === cafe.id && s.service_date === date,
   );
@@ -104,6 +112,11 @@ export function campusMenuEntries(
       if (!offering.is_listed || offering.cafe_id !== cafe.id) return [];
       const service = services.get(offering.menu_service_id);
       const food = foods.get(offering.food_version_id);
+      if (
+        cafeKey === "fresh-bytes" &&
+        food?.name.trim().toLowerCase() === "add toppings"
+      )
+        return [];
       return service && food && matchesDietary(food, dietary)
         ? [{ offering, food, service }]
         : [];
@@ -114,7 +127,7 @@ export function campusMenuEntries(
 // Some campus feeds put both hot and iced drinks under "Coffee". Keep an
 // unfamiliar item in its published section until its category is known.
 export function cafeMenuCategory(
-  food: Catalog["foods"][number],
+  food: Pick<Catalog["foods"][number], "name">,
   offering?: Catalog["offerings"][number],
 ) {
   const section = offering?.menu_section?.trim() || "Other items";

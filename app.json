@@ -29,7 +29,105 @@
       "expo-image",
       "expo-status-bar",
       "expo-font",
-      "expo-apple-authentication"
+      "expo-apple-authentication",
+      [
+        "expo-widgets",
+        {
+          "groupIdentifier": "group.com.buckysbites.app",
+          "widgets": [
+            {
+              "name": "DailyMenuWidget",
+              "displayName": "Today’s Menu",
+              "description": "Rotating kitchens for lunch and dinner. The large widget shows both meals.",
+              "ios": {
+                "supportedFamilies": ["systemSmall", "systemMedium", "systemLarge"],
+                "initialLayout": "src/widgets/DailyMenuWidget.tsx"
+              }
+            },
+            {
+              "name": "KitchenWidget",
+              "displayName": "Kitchen Picks",
+              "description": "Featured dishes or your favorites from any kitchen, including Fresh Bytes.",
+              "ios": {
+                "supportedFamilies": ["systemSmall", "systemMedium", "systemLarge"],
+                "initialLayout": "src/widgets/KitchenWidget.tsx",
+                "configuration": {
+                  "title": "Kitchen Picks",
+                  "description": "Choose a kitchen and what to feature. Favorites are dishes you’ve rated four or five stars.",
+                  "parameters": {
+                    "kitchenKey": {
+                      "title": "Kitchen",
+                      "type": "enum",
+                      "default": "global_grill",
+                      "dynamic": true,
+                      "values": [
+                        { "name": "The Global Grill", "value": "global_grill" },
+                        { "name": "La Parrilla", "value": "la_parrilla" },
+                        { "name": "Mission Bakery", "value": "mission_bakery" },
+                        { "name": "Fresh Bytes", "value": "fresh_bytes" },
+                        { "name": "The Fire", "value": "fire" },
+                        { "name": "Slice", "value": "slice" },
+                        { "name": "Spice Market", "value": "spice_market" },
+                        { "name": "Trattoria", "value": "trattoria" },
+                        { "name": "Simply Oasis", "value": "simply_oasis" },
+                        { "name": "Sushi", "value": "sushi" },
+                        { "name": "Chef’s Table", "value": "chef_s_table" },
+                        { "name": "Stacks Deli", "value": "stacks_deli" },
+                        { "name": "Garden", "value": "garden" },
+                        { "name": "Açaí", "value": "acai" }
+                      ]
+                    },
+                    "mode": {
+                      "title": "Show",
+                      "type": "enum",
+                      "default": "featured",
+                      "values": [
+                        {
+                          "name": "Rotating featured dishes",
+                          "value": "featured"
+                        },
+                        {
+                          "name": "My favorites",
+                          "value": "favorites"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "ReviewsWidget",
+              "displayName": "Campus Reviews",
+              "description": "Read recent reviews or the week’s top reviews, ranked by helpful votes.",
+              "ios": {
+                "supportedFamilies": ["systemSmall", "systemMedium", "systemLarge"],
+                "initialLayout": "src/widgets/ReviewsWidget.tsx",
+                "configuration": {
+                  "title": "Campus Reviews",
+                  "parameters": {
+                    "mode": {
+                      "title": "Show",
+                      "type": "enum",
+                      "default": "recent",
+                      "values": [
+                        {
+                          "name": "Recent reviews",
+                          "value": "recent"
+                        },
+                        {
+                          "name": "Top this week",
+                          "value": "top"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

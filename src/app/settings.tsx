@@ -22,6 +22,8 @@ import type { Goals } from "../lib/types";
 import { AVATARS, avatarId, type AvatarId } from "../lib/avatars";
 import { Avatar } from "../components/Avatar";
 import { HomeLayoutArt } from "../components/home-layout-art";
+import { KarmaRankCustomizer } from "../components/karma-rank-customizer";
+import { reviewerKarma } from "../lib/karma-ranks";
 
 const nutritionSections = {
   dietary: "Dietary Preferences",
@@ -31,6 +33,7 @@ const nutritionSections = {
 type PreferenceDraft = {
   name?: string;
   avatar?: AvatarId;
+  showRankRing?: boolean;
   haptics?: boolean;
   goals?: Record<string, string>;
 };
@@ -117,6 +120,8 @@ function SettingsForm({
     data,
     local,
     userId,
+    backendAvailable,
+    refreshAccount,
     saveProfile,
     saveMealPreferences,
     requestAccountDeletion,
@@ -124,6 +129,9 @@ function SettingsForm({
   } = useApp();
   const [editedName, setName] = useState(initialDraft?.name);
   const [editedAvatar, setAvatar] = useState(initialDraft?.avatar);
+  const [editedRankRing, setRankRing] = useState(initialDraft?.showRankRing);
+  const showRankRing = editedRankRing ?? data.profile.show_rank_ring === true;
+  const karma = reviewerKarma(data.reviews, userId);
   const name = editedName ?? data.profile.display_name;
   const avatar = editedAvatar ?? avatarId(data.profile.avatar_id);
   const { width } = useWindowDimensions();
@@ -147,7 +155,7 @@ function SettingsForm({
   const title =
     (
       {
-        profile: "Your Profile",
+        profile: "Customize Profile",
         nutrition: "Nutrition Settings",
         ...nutritionSections,
         privacy: "Privacy & Your Data",
@@ -183,6 +191,7 @@ function SettingsForm({
         await saveProfile({
           display_name: name,
           avatar_id: avatar,
+          show_rank_ring: showRankRing,
         });
       }
       if (section !== "general" || haptics) playHaptic("success");
@@ -254,7 +263,12 @@ function SettingsForm({
         {section === "profile" && (
           <>
             <View style={{ alignItems: "center" }}>
-              <Avatar value={avatar} size={92} />
+              <Avatar
+                value={avatar}
+                size={104}
+                karma={karma}
+                showRankRing={showRankRing}
+              />
             </View>
             <View
               accessibilityRole="radiogroup"
@@ -320,6 +334,25 @@ function SettingsForm({
               maxLength={40}
               accessibilityLabel="Public display name"
               placeholder="Display name"
+            />
+            <KarmaRankCustomizer
+              karma={karma}
+              avatar={avatar}
+              showRing={showRankRing}
+              onShowRingChange={setRankRing}
+              disabled={saving}
+              status={
+                backendAvailable === null
+                  ? "loading"
+                  : backendAvailable
+                    ? "ready"
+                    : "error"
+              }
+              onRetry={() =>
+                refreshAccount().catch(() =>
+                  notify("Couldn’t load your karma. Try again."),
+                )
+              }
             />
           </>
         )}
@@ -515,6 +548,7 @@ function SettingsForm({
                   onSignIn({
                     name: editedName,
                     avatar: editedAvatar,
+                    showRankRing: editedRankRing,
                     haptics: editedHaptics,
                     goals: editedGoals,
                   })

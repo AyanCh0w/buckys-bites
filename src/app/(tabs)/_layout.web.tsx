@@ -82,7 +82,7 @@ export default function TabsLayout() {
                       tintColor={
                         state.index === i ? colors.accent : colors.muted
                       }
-                      accessible={false}
+                      aria-hidden
                     />
                     <T
                       style={{

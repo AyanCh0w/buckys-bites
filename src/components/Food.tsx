@@ -9,15 +9,16 @@ import { dishContext, displayName, ratingFor } from "../lib/domain";
 import type { Catalog, Food, FoodLog, Offering } from "../lib/types";
 import { AssetImage, Icon, T, Tap } from "./ui";
 import { money } from "../lib/menu-options";
+import { freshBytesArtwork } from "../lib/fresh-bytes-menu";
 import { FoodNutrition } from "./nutrient-display";
 import { RatingBadge, RatingScore } from "./rating-score";
 import { MenuEntrance } from "./MenuEntrance";
 
-export function foodArtwork(catalog: Catalog, food: Food) {
+export function foodArtwork(catalog: Catalog, food: Pick<Food, "food_item_id" | "name">) {
   const key = catalog.images
     .find((image) => image.foodId === food.food_item_id && image.path)
     ?.path?.replace(/\.png$/, "");
-  return key ? assets[key] : undefined;
+  return (key ? assets[key] : undefined) ?? assets[freshBytesArtwork(food.name) ?? ""];
 }
 
 export function FoodImage({
@@ -91,7 +92,7 @@ export function BuckyRating({
   );
 }
 export function openDish(
-  food: Food,
+  food: Pick<Food, "id">,
   date?: string,
   meal?: string,
   offering?: string,

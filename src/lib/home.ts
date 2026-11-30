@@ -1,6 +1,7 @@
 import type { AppData, Catalog, Food, Review } from "./types";
 import { campusMenuEntries, diningLocations } from "./dining-locations";
 import { campusDate } from "./domain";
+import { cafeClosure } from "./cafe-closures";
 import { foodIsOpen, serviceIsOpen } from "./availability";
 import { serviceMatchesMeal } from "./menu";
 import { kitchenKey } from "./theme";
@@ -218,7 +219,7 @@ export function homeSelection(
   const today = campusDate(now);
   const services = catalog.services.filter((s) => s.service_date === today);
   const closedCafes = new Set(
-    services.filter((s) => s.status === "closed").map((s) => s.cafe_id),
+    services.filter((s) => cafeClosure(catalog, s.cafe_id, today)).map((s) => s.cafe_id),
   );
   const published = new Set(
     services

@@ -212,13 +212,16 @@ export function applyProfile(
     ...data,
     profile,
     reviews:
-      changes.avatar_id || changes.display_name
+      changes.avatar_id ||
+      changes.display_name ||
+      changes.show_rank_ring !== undefined
         ? data.reviews.map((r) =>
             r.user_id === userId
               ? {
                   ...r,
                   display_name: profile.display_name,
                   avatar_id: profile.avatar_id,
+                  show_rank_ring: profile.show_rank_ring === true,
                 }
               : r,
           )

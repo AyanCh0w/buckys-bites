@@ -44,11 +44,37 @@ def publication_dates(page):
         for cafe, day in DAY_LINK.findall(page)
     }
 
+def published_closure(page, day):
+    """Only a dated Café Closed notice can override published dayparts."""
+    for block in re.findall(r'''<div[^>]*class=["']cafe-hours-special["'][^>]*>(.*?)</div>''', page, re.S):
+        reason = re.search(r'''<i[^>]*class=["']cafe-hour-message["'][^>]*>([^<]+)</i>''', block)
+        for row in re.findall(r'<li[^>]*>(.*?)</li>', block, re.S):
+            text = html.unescape(re.sub(r'<[^>]+>', ' ', row))
+            match = re.search(r'Caf[eé]\s+Closed\s+([A-Za-z]+)\s+(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s*$', text, re.I)
+            if not match:
+                continue
+            month, start, end = match.groups()
+            first = datetime.strptime(f'{day.year} {month} {start}', '%Y %B %d').date()
+            last = first.replace(day=int(end or start))
+            if first <= day <= last:
+                return 'Closed for ' + html.unescape(reason[1]).strip() if reason else 'Closed today'
+    return None
+
 def parse_menu(page, url, effective_url, cafe, day):
     if urlsplit(effective_url).path.rstrip("/") != urlsplit(url).path.rstrip("/"):
         raise ValueError(f"Dated menu redirected to {effective_url}")
     if "site-panel__cafenav-days-trigger" not in page:
         raise ValueError("Café menu navigation could not be verified")
+    closure = published_closure(page, day)
+    if closure:
+        if (cafe, day) not in publication_dates(page):
+            raise ValueError("Closure date could not be verified")
+        return {
+            "cafe": cafe, "date": day.isoformat(), "source": url,
+            "fetched_at": datetime.now(timezone.utc).isoformat(),
+            "status": "closed", "closure_message": closure,
+            "items": {}, "placements": {},
+        }
     observed_dates = set(re.findall(r'data-end-date="(\d{4}-\d{2}-\d{2})"', page))
     item_match = ITEMS.search(page)
     if item_match and observed_dates != {day.isoformat()}:

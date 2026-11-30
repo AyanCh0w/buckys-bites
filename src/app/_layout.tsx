@@ -13,6 +13,7 @@ import { StatusBar } from "expo-status-bar";
 import { useFonts } from "expo-font";
 import { useReducedMotion } from "react-native-reanimated";
 import { AppProvider, useApp } from "../state/AppProvider";
+import WidgetSync from "../components/WidgetSync";
 import { fontAssets } from "../lib/fonts";
 import { BAKERY_KEY } from "../lib/menu";
 import {
@@ -52,6 +53,7 @@ function ThemedRoot() {
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.canvas }}>
       <SafeAreaProvider>
         <AppProvider>
+          <WidgetSync />
           <GoalEstimateDraftProvider>
             <AppShell />
           </GoalEstimateDraftProvider>
@@ -157,6 +159,7 @@ function AppShell() {
             <Stack.Screen name="kitchen/[key]" />
             <Stack.Screen name="kitchen/[key]/[category]" />
             <Stack.Screen name="cafe/[key]/[category]" />
+            <Stack.Screen name="fresh-bytes/[item]" />
             <Stack.Screen name="dish-info" />
             <Stack.Screen name="food-history" />
             <Stack.Screen name="nutrients" />

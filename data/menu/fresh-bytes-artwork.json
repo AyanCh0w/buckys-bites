@@ -1,0 +1,107 @@
+{
+  "tool": "Built-in image_gen",
+  "created": "2026-11-26",
+  "transparent_background": true,
+  "assets": [
+    {
+      "key": "fresh-bytes/strawnana",
+      "path": "assets/fresh-bytes/strawnana.webp",
+      "prompt": "Use case: product-mockup. Asset type: small illustrated food card in an existing university dining app. One strawberry banana smoothie, pale strawberry pink with a fine blended texture, in a plain clear round glass, no toppings. Photorealistic food cutout photographed exactly from directly overhead, centered with the entire circular food or glass rim visible. Match a clean food catalog: soft diffused natural lighting, realistic appetizing textures, no harsh shadows. Square image with 16% clear padding all around. Fully transparent background with real alpha, no table, no labels, no logo, no text, no hands, no extra props."
+    },
+    {
+      "key": "fresh-bytes/sun-kissed-mango",
+      "path": "assets/fresh-bytes/sun-kissed-mango.webp",
+      "prompt": "Use case: product-mockup. Asset type: small illustrated food card in an existing university dining app. One mango peach smoothie, rich golden orange-yellow with a fine blended texture, in a plain clear round glass, no toppings. Photorealistic food cutout photographed exactly from directly overhead, centered with the entire circular food or glass rim visible. Match a clean food catalog: soft diffused natural lighting, realistic appetizing textures, no harsh shadows. Square image with 16% clear padding all around. Fully transparent background with real alpha, no table, no labels, no logo, no text, no hands, no extra props."
+    },
+    {
+      "key": "fresh-bytes/mixed-berry-blast",
+      "path": "assets/fresh-bytes/mixed-berry-blast.webp",
+      "prompt": "Use case: product-mockup. Asset type: small illustrated food card in an existing university dining app. One mixed berry yogurt smoothie, muted purple berry color with fine tiny berry flecks, in a plain clear round glass, no toppings. Photorealistic food cutout photographed exactly from directly overhead, centered with the entire circular food or glass rim visible. Match a clean food catalog: soft diffused natural lighting, realistic appetizing textures, no harsh shadows. Square image with 16% clear padding all around. Fully transparent background with real alpha, no table, no labels, no logo, no text, no hands, no extra props."
+    },
+    {
+      "key": "fresh-bytes/peach-paradise",
+      "path": "assets/fresh-bytes/peach-paradise.webp",
+      "prompt": "Use case: product-mockup. Asset type: small illustrated food card in an existing university dining app. One peach banana yogurt smoothie, pale creamy peach color with a fine blended texture, in a plain clear round glass, no toppings. Photorealistic food cutout photographed exactly from directly overhead, centered with the entire circular food or glass rim visible. Match a clean food catalog: soft diffused natural lighting, realistic appetizing textures, no harsh shadows. Square image with 16% clear padding all around. Fully transparent background with real alpha, no table, no labels, no logo, no text, no hands, no extra props."
+    },
+    {
+      "key": "fresh-bytes/brown-sugar-boba",
+      "path": "assets/fresh-bytes/brown-sugar-boba.webp",
+      "prompt": "Use case: product-mockup. Asset type: small illustrated food card in an existing university dining app. One brown sugar milk boba in a plain clear glass, caramel brown syrup marbled through creamy milk, dark tapioca pearls visible through the milk and clustered near the edge, a few ice cubes. Photorealistic food cutout photographed exactly from directly overhead, centered with the entire circular food or glass rim visible. Match a clean food catalog: soft diffused natural lighting, realistic appetizing textures, no harsh shadows. Square image with 16% clear padding all around. Fully transparent background with real alpha, no table, no labels, no logo, no text, no hands, no extra props."
+    },
+    {
+      "key": "fresh-bytes/taro-honeydew-cream",
+      "path": "assets/fresh-bytes/taro-honeydew-cream.webp",
+      "prompt": "Use case: product-mockup. Asset type: small illustrated food card in an existing university dining app. One taro honeydew cream tea in a plain clear glass, pale lavender creamy drink with a few ice cubes, no boba. Photorealistic food cutout photographed exactly from directly overhead, centered with the entire circular food or glass rim visible. Match a clean food catalog: soft diffused natural lighting, realistic appetizing textures, no harsh shadows. Square image with 16% clear padding all around. Fully transparent background with real alpha, no table, no labels, no logo, no text, no hands, no extra props."
+    },
+    {
+      "key": "fresh-bytes/glazed-donut",
+      "path": "assets/fresh-bytes/glazed-donut.webp",
+      "prompt": "Use case: product-mockup. Asset type: small illustrated food card in an existing university dining app. One fresh golden brown ring doughnut with a glossy thin sugar glaze, single doughnut, no plate. Photorealistic food cutout photographed exactly from directly overhead, centered with the entire circular food or glass rim visible. Match a clean food catalog: soft diffused natural lighting, realistic appetizing textures, no harsh shadows. Square image with 16% clear padding all around. Fully transparent background with real alpha, no table, no labels, no logo, no text, no hands, no extra props."
+    },
+    {
+      "key": "fresh-bytes/plain-bagel",
+      "path": "assets/fresh-bytes/plain-bagel.webp",
+      "prompt": "Use case: product-mockup. Asset type: small illustrated food card in an existing university dining app. One fresh golden brown plain ring bagel, smooth baked crust with a central hole, no toppings, single bagel, no plate. Photorealistic food cutout photographed exactly from directly overhead, centered with the entire circular food or glass rim visible. Match a clean food catalog: soft diffused natural lighting, realistic appetizing textures, no harsh shadows. Square image with 16% clear padding all around. Fully transparent background with real alpha, no table, no labels, no logo, no text, no hands, no extra props."
+    },
+    {
+      "key": "fresh-bytes/chocolate-donut",
+      "path": "assets/fresh-bytes/chocolate-donut.webp",
+      "prompt": "Use case: product-mockup. Asset type: small illustrated food card in an existing university dining app. One golden brown raised ring doughnut topped with smooth dark chocolate icing, no sprinkles, no plate. Photorealistic food cutout photographed exactly from directly overhead, centered with the entire food or glass visible. Match a clean food catalog: soft diffused natural lighting, realistic appetizing textures, no harsh shadows. Square image with 16% clear padding all around. Fully transparent background with real alpha, no table, no labels, no logo, no text, no hands, no extra props."
+    },
+    {
+      "key": "fresh-bytes/old-fashioned-donut",
+      "path": "assets/fresh-bytes/old-fashioned-donut.webp",
+      "prompt": "Use case: product-mockup. Asset type: small illustrated food card in an existing university dining app. One old fashioned cake ring doughnut with a craggy cracked golden brown surface and a thin shiny sugar glaze, no plate. Photorealistic food cutout photographed exactly from directly overhead, centered with the entire food or glass visible. Match a clean food catalog: soft diffused natural lighting, realistic appetizing textures, no harsh shadows. Square image with 16% clear padding all around. Fully transparent background with real alpha, no table, no labels, no logo, no text, no hands, no extra props."
+    },
+    {
+      "key": "fresh-bytes/apple-fritter",
+      "path": "assets/fresh-bytes/apple-fritter.webp",
+      "prompt": "Use case: product-mockup. Asset type: small illustrated food card in an existing university dining app. One irregular flattened apple fritter, roughly square and knobbly, golden brown fried dough with visible apple pieces and a thin sugar glaze, no hole, no plate. Photorealistic food cutout photographed exactly from directly overhead, centered with the entire food or glass visible. Match a clean food catalog: soft diffused natural lighting, realistic appetizing textures, no harsh shadows. Square image with 16% clear padding all around. Fully transparent background with real alpha, no table, no labels, no logo, no text, no hands, no extra props."
+    },
+    {
+      "key": "fresh-bytes/morning-bun",
+      "path": "assets/fresh-bytes/morning-bun.webp",
+      "prompt": "Use case: product-mockup. Asset type: small illustrated food card in an existing university dining app. One round laminated morning bun with a visible spiral of rolled pastry dough and a fine cinnamon sugar dusting, no icing, no plate. Photorealistic food cutout photographed exactly from directly overhead, centered with the entire food or glass visible. Match a clean food catalog: soft diffused natural lighting, realistic appetizing textures, no harsh shadows. Square image with 16% clear padding all around. Fully transparent background with real alpha, no table, no labels, no logo, no text, no hands, no extra props."
+    },
+    {
+      "key": "fresh-bytes/cinnamon-twist",
+      "path": "assets/fresh-bytes/cinnamon-twist.webp",
+      "prompt": "Use case: product-mockup. Asset type: small illustrated food card in an existing university dining app. One elongated twisted cinnamon sugar pastry, two strips of golden baked dough twisted together with visible cinnamon, no plate. Photorealistic food cutout photographed exactly from directly overhead, centered with the entire food or glass visible. Match a clean food catalog: soft diffused natural lighting, realistic appetizing textures, no harsh shadows. Square image with 16% clear padding all around. Fully transparent background with real alpha, no table, no labels, no logo, no text, no hands, no extra props."
+    },
+    {
+      "key": "fresh-bytes/sweet-cheese-pastry",
+      "path": "assets/fresh-bytes/sweet-cheese-pastry.webp",
+      "prompt": "Use case: product-mockup. Asset type: small illustrated food card in an existing university dining app. One square golden flaky Danish pastry with folded corners and a pale cream cheese filling exposed in the center, no fruit, no plate. Photorealistic food cutout photographed exactly from directly overhead, centered with the entire food or glass visible. Match a clean food catalog: soft diffused natural lighting, realistic appetizing textures, no harsh shadows. Square image with 16% clear padding all around. Fully transparent background with real alpha, no table, no labels, no logo, no text, no hands, no extra props."
+    },
+    {
+      "key": "fresh-bytes/blueberry-scone",
+      "path": "assets/fresh-bytes/blueberry-scone.webp",
+      "prompt": "Use case: product-mockup. Asset type: small illustrated food card in an existing university dining app. One triangular golden blueberry scone, tender rough crumb with visible dark blue berries, no icing, no plate. Photorealistic food cutout photographed exactly from directly overhead, centered with the entire food or glass visible. Match a clean food catalog: soft diffused natural lighting, realistic appetizing textures, no harsh shadows. Square image with 16% clear padding all around. Fully transparent background with real alpha, no table, no labels, no logo, no text, no hands, no extra props."
+    },
+    {
+      "key": "fresh-bytes/lemon-curd-scone",
+      "path": "assets/fresh-bytes/lemon-curd-scone.webp",
+      "prompt": "Use case: product-mockup. Asset type: small illustrated food card in an existing university dining app. One triangular pale golden scone with a visible small lemon curd filling and white lemon icing drizzled across its top, no plate. Photorealistic food cutout photographed exactly from directly overhead, centered with the entire food or glass visible. Match a clean food catalog: soft diffused natural lighting, realistic appetizing textures, no harsh shadows. Square image with 16% clear padding all around. Fully transparent background with real alpha, no table, no labels, no logo, no text, no hands, no extra props."
+    },
+    {
+      "key": "fresh-bytes/marble-loaf",
+      "path": "assets/fresh-bytes/marble-loaf.webp",
+      "prompt": "Use case: product-mockup. Asset type: small illustrated food card in an existing university dining app. One thick slice of marble loaf cake, irregular swirls of chocolate and vanilla sponge inside a golden baked crust, no plate. Photorealistic food cutout photographed exactly from directly overhead, centered with the entire food or glass visible. Match a clean food catalog: soft diffused natural lighting, realistic appetizing textures, no harsh shadows. Square image with 16% clear padding all around. Fully transparent background with real alpha, no table, no labels, no logo, no text, no hands, no extra props."
+    },
+    {
+      "key": "fresh-bytes/citrus-loaf",
+      "path": "assets/fresh-bytes/citrus-loaf.webp",
+      "prompt": "Use case: product-mockup. Asset type: small illustrated food card in an existing university dining app. One thick slice of golden citrus loaf cake with a pale lemon glaze on the top crust, no toppings, no plate. Photorealistic food cutout photographed exactly from directly overhead, centered with the entire food or glass visible. Match a clean food catalog: soft diffused natural lighting, realistic appetizing textures, no harsh shadows. Square image with 16% clear padding all around. Fully transparent background with real alpha, no table, no labels, no logo, no text, no hands, no extra props."
+    },
+    {
+      "key": "fresh-bytes/strawberry-matcha",
+      "path": "assets/fresh-bytes/strawberry-matcha.webp",
+      "prompt": "Use case: product-mockup. Asset type: small illustrated food card in an existing university dining app. One iced strawberry matcha latte in a clear round glass, pale green matcha with creamy milk and a visible red strawberry puree swirl along one edge, a few ice cubes, no toppings. Photorealistic food cutout photographed exactly from directly overhead, centered with the entire food or glass visible. Match a clean food catalog: soft diffused natural lighting, realistic appetizing textures, no harsh shadows. Square image with 16% clear padding all around. Fully transparent background with real alpha, no table, no labels, no logo, no text, no hands, no extra props."
+    },
+    {
+      "key": "fresh-bytes/thai-milk-tea",
+      "path": "assets/fresh-bytes/thai-milk-tea.webp",
+      "prompt": "Use case: product-mockup. Asset type: small illustrated food card in an existing university dining app. One iced Thai milk tea in a plain clear round glass, rich creamy orange caramel tea with a few ice cubes, no boba, no toppings. Photorealistic food cutout photographed exactly from directly overhead, centered with the entire food or glass visible. Match a clean food catalog: soft diffused natural lighting, realistic appetizing textures, no harsh shadows. Square image with 16% clear padding all around. Fully transparent background with real alpha, no table, no labels, no logo, no text, no hands, no extra props."
+    }
+  ]
+}

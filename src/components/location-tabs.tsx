@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useCampusNow } from "../lib/use-campus-now";
 import { useApp } from "../state/AppProvider";
 import { ScrollView, View } from "react-native";
 import {
@@ -20,7 +21,7 @@ export function LocationTabs({
 }) {
   const { colors } = useTheme();
   const { catalog } = useApp();
-  const [now, setNow] = useState(() => new Date());
+  const now = useCampusNow();
   const benson = useMemo(
     () => browsingCatalog(locationCatalog(catalog, "benson")),
     [catalog],
@@ -31,10 +32,6 @@ export function LocationTabs({
       kitchenMenus(benson, now).every((kitchen) => !kitchen.open),
     [benson, now],
   );
-  useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 30000);
-    return () => clearInterval(timer);
-  }, []);
   return (
     <View style={{ borderBottomWidth: 1, borderColor: colors.rule }}>
       <ScrollView
