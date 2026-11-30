@@ -156,6 +156,12 @@ function BensonMenu() {
       )}
       {kitchens.map((kitchen, index) => {
         const isStarred = starred.includes(kitchen.key);
+        const kitchenArt = (
+          <Art
+            name={kitchenArtwork[kitchen.key] ?? "icons/bucky-chef"}
+            size={artSize}
+          />
+        );
         return (
           <React.Fragment key={kitchen.key}>
             {index === highlightPosition && mealHighlights}
@@ -207,12 +213,13 @@ function BensonMenu() {
                         size={artSize}
                       />
                     ) : kitchen.featured ? (
-                      <FoodImage food={kitchen.featured} size={artSize} />
-                    ) : (
-                      <Art
-                        name={kitchenArtwork[kitchen.key] ?? "icons/bucky-chef"}
+                      <FoodImage
+                        food={kitchen.featured}
                         size={artSize}
+                        fallback={kitchenArt}
                       />
+                    ) : (
+                      kitchenArt
                     )}
                   </View>
                   <View style={{ flex: 1, gap: 4 }}>

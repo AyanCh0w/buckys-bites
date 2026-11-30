@@ -26,7 +26,9 @@ export function FoodImage({
   size,
   style,
   hideIfUnavailable,
-  fallback,
+  fallback = (
+    <Icon name="restaurant-outline" size={Math.min(40, (size ?? 80) * 0.5)} />
+  ),
   rating,
   badgeSize = 26,
 }: {
