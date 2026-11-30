@@ -17,7 +17,7 @@ Start with Product page for paste-ready listing fields, Description for the publ
 | Marketing URL | https://bucky.eat/ · verified as the app’s public waitlist |
 | Support URL | https://bucky.eat/support/ |
 | Privacy Policy URL | https://bucky.eat/privacy/ |
-| Version | 1.0 is the current App Store Connect draft. The Expo project declares 1.0.0. Use the version under which Apple processes the release binary. |
+| Version | App Store Connect displays version 1.0 and the signed build declares 1.0.0. |
 | Copyright | 2026 Ayan Chowdhary |
 | What’s New | Omit for the initial release. |
 
@@ -74,13 +74,13 @@ The app supports iPhone and iPad. App Store Connect has five en-US screenshots f
 | --- | --- |
 | Platform, primary language | iOS · English (U.S.) |
 | Bundle ID | com.buckysbites.app |
-| App Store draft / project release version | 1.0 / 1.0.0. Check which version train contains the processed build before selecting it. |
+| App Store draft / project release version | The App Store draft displays 1.0. The TestFlight train is 1.0.0. |
 | SKU / Apple ID | Keep the existing record’s SKU and Apple-assigned numeric ID. Both are visible under App Information. |
-| Build | Version 1.0 currently has build 7 selected and is rejected. Select the signed replacement that passes the physical-device walkthrough. |
+| Build | Build 11 is valid and in internal TestFlight testing. The rejected App Store draft still selects build 7. Select build 11 when signed in with an Account Holder, Admin or App Manager account. |
 | Price and availability | Suggested launch settings are Free and United States. Confirm price, territories, and tax category in the account. |
 | Release | Manual release suggested so launch timing stays with the owner. |
 | License agreement | Apple’s standard EULA unless the owner has a custom agreement. |
-| Seller and rights | Use the developer account’s legal identity. Confirm rights to display the SCU Dining content and use the supplied brand/artwork before answering the content-rights question. |
+| Seller and rights | Use the developer account’s legal identity. Written clearance for the dining publisher’s content and SCU mascot branding is outstanding. [Rights assessment](review-qa/content-rights.md) |
 | Encryption | app.json sets ITSAppUsesNonExemptEncryption to false. Confirm the archived binary and its shipped dependencies support that declaration. |
 | Accessibility | Claim only features tested across the release app. |
 | Regional declarations | Complete any storefront-specific questions presented for the chosen territories, including EU trader status if distributing there. |
@@ -112,17 +112,17 @@ If you intend to launch in China mainland, open General → App Compliance befor
 | First name / Last name | Ayan / Chowdhary |
 | Email | A contact email is saved in the private App Review Information section. |
 | Phone number | A contact phone number is saved in the private App Review Information section. |
-| Notes | The updated private draft is saved. Add the verified device recording and build details before resubmission. |
+| Notes | App Store Connect retains the earlier walkthrough. The current API key cannot edit the private review notes or select a build for this version. The replacement text adds the sample-day instructions and current rights status. Add the verified physical recording before resubmission. |
 
 [Apple’s App Review access guidance](https://developer.apple.com/app-store/review/) · [Guideline 2.1](https://developer.apple.com/app-store/review/guidelines/#app-completeness)
 
 ### Notes for Review
 
-The private draft in App Store Connect covers the app’s audience, guest access, demo login, meal tracking, community safeguards, account deletion, external services, regional behavior and content sources. The saved text matches the local copy. Its opening paragraph identifies the missing physical-device evidence. [Saved reviewer notes](listing-text/notes-for-review.txt)
+The private App Store Connect draft covers the intended audience, demo login, community safeguards, account deletion, services and regions. The local replacement text also identifies build 11, explains how to browse the sample day and states which rights documents are pending. [Reviewer notes for build 11](listing-text/notes-for-review.txt)
 
 ### Release-build checks
 
-The replacement implements reporting, blocking and permanent account deletion, and includes public privacy, support and source links. Simulator tests covered guest browsing, blocking and unblocking, demo sign-in, the report form and the deletion confirmation. The remaining checks require production deployment and the matching TestFlight build on a physical iPhone and iPad. The walkthrough gives the recording sequence, expected results and supporting content records. [Physical-device walkthrough and QA evidence](review-qa/physical-device-walkthrough.md)
+The replacement implements reporting, blocking and permanent account deletion, and includes public privacy, support and source links. Simulator tests covered guest browsing, blocking and unblocking, demo sign-in, the report form and the deletion confirmation. Production now has all seven required migrations. The remaining on-device checks use TestFlight build 11 on a physical iPhone and iPad. The walkthrough gives the recording sequence, expected results and supporting content records. [Physical-device walkthrough and QA evidence](review-qa/physical-device-walkthrough.md)
 
 ## App Privacy questionnaire draft
 

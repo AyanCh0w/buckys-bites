@@ -1,0 +1,29 @@
+# Content rights for Bucky’s Bites
+
+Reviewed November 30, 2026 for the iOS app, widget, website and App Store listing.
+
+## Fonts and icons
+
+**BDO Grotesk can ship in this app and on its website, including commercially.** The author publishes it under the SIL Open Font License 1.1. The four files extracted from the signed build 11 archive (Regular, Medium, DemiBold and Bold) match the author’s published TrueType files byte for byte. The website uses the same Regular and Bold files. The notices retain both the copyright statement in the fonts and the project’s copyright notice. The font license travels with copies of the fonts. It allows app bundling and embedding and prohibits selling the font by itself. [Author’s source files](https://github.com/LCTipografi/BDO-Grotesk/tree/bbabafbd7bbddb106852d4a5e138fffcc1d3d9ef/Fonts/TTF) · [Author’s license](https://github.com/LCTipografi/BDO-Grotesk/blob/bbabafbd7bbddb106852d4a5e138fffcc1d3d9ef/OFL.txt) · [SIL’s licensing FAQ](https://openfontlicense.org/ofl-faq/) · [Included notices](BDO-OFL.txt)
+
+Ionicons and its Expo vector-icons wrapper carry MIT notices. **Me → About → Font and icon licenses** contains those notices and the BDO license. Apple system symbols are requested through the platform API. [Ionicons license](https://github.com/ionic-team/ionicons/blob/main/LICENSE) · [Expo Vector Icons license](https://github.com/expo/vector-icons/blob/master/LICENSE) · [Included icon notices](icon-licenses.txt)
+
+## Dining menus and nutrition
+
+The app imports SCU Dining’s Bon Appétit publications, saves dated menus in its database, bundles offline copies, and displays some of the publisher’s descriptions alongside ingredients, nutrient amounts, hours and prices. The sample-day feature uses the same archived source. The terms linked on the campus dining site identify Compass Group USA and its affiliates, grant personal, noncommercial use, restrict republication of content, and limit access to their service to the US and Canada. The project contains no separate grant covering this app. A free download and source credit do not establish distribution rights. [SCU Dining terms](https://scudining.cafebonappetit.com/terms-of-use/) · [Publisher’s English terms](https://privacyportal-eu-cdn.onetrust.com/8394ad8c-2b46-4837-8771-cbc69779a644/privacy-notices/460d4e4d-c60e-4740-bd94-30b6dde2e870-en-us.json)
+
+For the current implementation, the missing evidence is permission from the authorized dining publisher for automated retrieval, database and offline storage, and display of the menus and protected wording in the app, widget, website and store materials. The permission should name the app and allowed territories. An authorized feed with terms covering those uses would also address this. Apple requires permission under the service’s terms and may request documentation. [App Review Guideline 5.2.2](https://developer.apple.com/app-store/review/guidelines/#intellectual-property)
+
+US copyright generally leaves factual prices, hours, nutrient amounts, short dish names and basic ingredient lists available for reuse. Original descriptions, photos, illustrations, and creative compilations can receive protection. A version based on independently collected facts, original descriptions and authorized sources would have a different rights basis. The current app still uses the publisher’s service. [US Copyright Office, Circular 33](https://www.copyright.gov/circs/circ33.pdf)
+
+Some estimates cite USDA FoodData Central, which releases its data under CC0. Other estimates cite manufacturer and supplier nutrition information. Preserve those source links and identify estimates as estimates. The USDA grant covers its own data. [FoodData Central licensing](https://fdc.nal.usda.gov/)
+
+## University identity and artwork
+
+Santa Clara University names Bucky, the university name, the SCU monogram, its seals and the Mission Church depiction among its proprietary marks. This app pairs the name **Bucky’s Bites** with a bronco character and a Santa Clara campus dining guide. The project’s generated illustrations establish their production history. They do not establish university permission for the mascot identity or brand use. For the present branding, obtain written SCU clearance covering the name, character, app icon and promotional images, or adopt an independently cleared name and visual identity. Descriptive references identifying the campus are a separate question from using its identity to brand the product. [SCU policy, section 3.6.9](https://www.scu.edu/provost/faculty-affairs/faculty-handbook/ch3/) · [SCU visual identity guidance](https://www.scu.edu/umc/brand/university-logos/)
+
+The repository contains dish-art prompts and an inventory of originals. Retain those records and check the final public screenshots for any third-party logos, original photos or identifiable diner reviews that require permission. Project illustrations and a statement of independence do not resolve the two permissions above. [Artwork inventory](https://github.com/AyanCh0w/buckys-bites/blob/5eec70c4817278aca329e126d0e2e5e3241eba40/design/README.md) · [Dish-art prompts](https://github.com/AyanCh0w/buckys-bites/blob/5eec70c4817278aca329e126d0e2e5e3241eba40/data/menu/scu-menu-2026-11-18-image-prompts.md)
+
+## App Review documentation
+
+The current feature set provides campus dining information and personal meal tracking. It offers no medical diagnosis, treatment, payments or checkout. The outstanding documentation concerns the dining publisher and the university identity. The packet includes the font notices. Attach any rights grants privately in App Store Connect before making a rights declaration or resubmitting the current presentation. [Apple’s intellectual-property guidelines](https://developer.apple.com/app-store/review/guidelines/#intellectual-property)
