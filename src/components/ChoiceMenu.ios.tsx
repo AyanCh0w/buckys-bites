@@ -1,7 +1,11 @@
 import { useTheme } from "../state/ThemeProvider";
 import { Host, RNHostView } from "@expo/ui";
 import { Menu, Button } from "@expo/ui/swift-ui";
-import { font, tint } from "@expo/ui/swift-ui/modifiers";
+import {
+  accessibilityLabel as nativeAccessibilityLabel,
+  font,
+  tint,
+} from "@expo/ui/swift-ui/modifiers";
 import { View } from "react-native";
 import { Icon, T } from "./ui";
 
@@ -39,6 +43,7 @@ export default function ChoiceMenu({
           </RNHostView>
         }
         modifiers={[
+          nativeAccessibilityLabel(accessibilityLabel ?? label),
           tint(colors.ink),
           font({ family: "BDOGrotesk-Medium", textStyle: "body", size: 17 }),
         ]}
