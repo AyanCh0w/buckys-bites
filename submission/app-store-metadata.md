@@ -72,7 +72,7 @@ Add the [portrait app preview](app-preview/buckys-bites-886x1920.mp4) to the sam
 
 These placements are optional. Select the corresponding tab to upload each image, then use Preview to check the crop and text placement on each device. The five portrait images belong in the screenshots tab. For a November 2026 launch, dedicated iPhone Duo screenshots are optional. [Creative asset specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications/) · [Managing creative assets](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-your-app-store-assets/) · [Device screenshot requirements](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)
 
-**Device-family decision.** This packet covers iPhone only. The current Expo configuration enables tablet support. A build that retains iPad support also needs a 13-inch iPad screenshot. For an iPhone-only launch, set the supported device family before building and verify the uploaded binary in App Store Connect. [Apple device requirements](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)
+The app supports iPhone and iPad. App Store Connect has five en-US screenshots for each device family. Additional native release captures for both platforms are included with the QA evidence. [iPhone and iPad captures](buckys-bites-app-store-submission/review-qa/physical-device-walkthrough.md)
 
 ## App record and release
 
@@ -82,7 +82,7 @@ These placements are optional. Select the corresponding tab to upload each image
 | Bundle ID | com.buckysbites.app |
 | App Store draft / project release version | 1.0 / 1.0.0. Check which version train contains the processed build before selecting it. |
 | SKU / Apple ID | Keep the existing record’s SKU and Apple-assigned numeric ID. Both are visible under App Information. |
-| Build | The linked EAS project returned zero iOS builds on November 19. Check TestFlight for an upload from Xcode or another service. If none is available, create a signed App Store distribution build and upload it. Select the processed build matching this version. |
+| Build | Version 1.0 currently has build 7 selected and is rejected. Select the signed replacement that passes the physical-device walkthrough. |
 | Price and availability | Suggested launch settings are Free and United States. Confirm price, territories, and tax category in the account. |
 | Release | Manual release suggested so launch timing stays with the owner. |
 | License agreement | Apple’s standard EULA unless the owner has a custom agreement. |
@@ -98,7 +98,7 @@ These placements are optional. Select the corresponding tab to upload each image
 | Routing App Coverage File | Leave empty. Bucky’s Bites does not provide routing directions. |
 | App Clip / iMessage App | Leave empty. The project contains neither extension. |
 | Game Center | Leave off. |
-| Attachment | Optional. Include a short walkthrough if helpful or substantiating documents if Apple requests them. |
+| Attachment | App Review requested a physical-device screen recording of the replacement. Reference it in the private Notes field. Include any applicable third-party authorization. |
 | App Store Version Release | Suggested choice: Manually release this version. After approval, use Release This Version when ready. |
 | Previews, In-App Events, Custom Product Pages, Product Page Optimization, Nominations, Promo Codes | Optional marketing features. |
 | In-App Purchases / Subscriptions | No products identified for this release. |
@@ -114,28 +114,21 @@ If you intend to launch in China mainland, open General → App Compliance befor
 | Review field | Entry |
 | --- | --- |
 | Sign-in required | Yes for full access. Guests can browse menus and reviews. Adding food and reviewing require an account. |
-| User name / Password | Enter the dedicated App Review username and password in the private sign-in fields. |
+| User name / Password | The dedicated login in App Store Connect was verified. Choose **Sign in with username and password** in the app. |
 | First name / Last name | Ayan / Chowdhary |
-| Email | bucky@redbot.pro, if monitored for review questions. |
-| Phone number | **Owner action.** Enter a reachable number, including country code, directly in App Store Connect. |
-| Notes | Paste the text below. Add the tested demo-access instructions that apply to the submitted binary. |
+| Email | A contact email is saved in the private App Review Information section. |
+| Phone number | A contact phone number is saved in the private App Review Information section. |
+| Notes | The updated private draft is saved. Add the verified device recording and build details before resubmission. |
 
 [Apple’s App Review access guidance](https://developer.apple.com/app-store/review/) · [Guideline 2.1](https://developer.apple.com/app-store/review/guidelines/#app-completeness)
 
 ### Notes for Review
 
-Bucky’s Bites is an independent student dining app for Santa Clara University. Complete the introduction to browse as a guest. In Menu, select a kitchen and then a dish. The Nutrition tab on a dish shows available ingredients and nutrients. Ratings shows written dish reviews.
-
-To test contributions, open a dish and tap “Add to today’s food.” Choose “Sign in with username and password,” enter the credentials provided in App Review Information, and save a portion. Return to the dish and tap “Write a review.” A new review requires a meal logged for that dish within the last 72 hours and is limited to one per dish in a rolling seven-day period. Nutrition shows the user’s private food log and totals.
-
-A signed-in user can open Me → Privacy to export data or initiate an account deletion request. The artwork for the Ratings screen uses fictional sample data.
+The private draft in App Store Connect covers the app’s audience, guest access, demo login, meal tracking, community safeguards, account deletion, external services, regional behavior and content sources. The saved text matches the local copy. Its opening paragraph identifies the missing physical-device evidence. [Saved reviewer notes](buckys-bites-app-store-submission/listing-text/notes-for-review.txt)
 
 ### Release-build checks
 
-- Make the published privacy policy readily accessible inside the release app. The local settings screen explains data handling, but I found no link to https://bucky.eat/privacy/ in the app source. [Apple guideline 5.1.1](https://developer.apple.com/app-store/review/guidelines/#data-collection-and-storage)
-- Verify the full Apple sign-in, food logging, and review flow with the production backend. The captures demonstrate browsing and the Ratings interface.
-- Verify the public-review safeguards in the shipped UI. The code includes a report-writing service and moderation language. The current review cards expose voting, and I could not find a wired report or block-author action. Confirm filtering, reporting, blocking, a reachable contact, and an operational response process before submission. [Apple guideline 1.2](https://developer.apple.com/app-store/review/guidelines/#user-generated-content)
-- Verify that a deletion request reaches an operator, completes within the period communicated to the user, and covers the account and associated data. Check the Sign in with Apple token-revocation flow. [Apple account deletion guidance](https://developer.apple.com/support/offering-account-deletion-in-your-app/)
+The replacement implements reporting, blocking and permanent account deletion, and includes public privacy, support and source links. Simulator tests covered guest browsing, blocking and unblocking, demo sign-in, the report form and the deletion confirmation. The remaining checks require production deployment and the matching TestFlight build on a physical iPhone and iPad. The walkthrough gives the recording sequence, expected results and supporting content records. [Physical-device walkthrough and QA evidence](buckys-bites-app-store-submission/review-qa/physical-device-walkthrough.md)
 
 ## App Privacy questionnaire draft
 

@@ -56,13 +56,27 @@ native changes. Its App ID in the Apple Developer account must have the Sign in
 with Apple capability enabled; EAS can synchronize this during credential setup.
 Expo Go already includes the required native modules and only needs a reload.
 
+## Account deletion
+
+In **Me → Privacy → Delete account**, the diner enters **DELETE** and confirms.
+The database removes the authenticated account and its associated records.
+The client clears its session after the server confirms deletion. A failed
+request leaves the diner signed in so they can retry.
+
+This native flow exchanges an Apple ID token with Supabase. At account deletion
+the app has no stored Apple refresh token, access token or usable authorization
+code. An Apple-authenticated diner sees instructions for removing Bucky’s Bites
+from Sign in with Apple in Settings. The app also listens for the native
+credential-revoked notification and clears the current Apple session. [Apple technote TN3194](https://developer.apple.com/documentation/technotes/tn3194-handling-account-deletions-and-revoking-tokens-for-sign-in-with-apple)
+
 ## Verification
 
 - Unit coverage verifies hashed/raw nonce boundaries, state validation, missing
   tokens, cancellation, exchange failures, missing sessions, retries, and safe
   error messages.
-- End-to-end Apple sign-in still needs the owner's
-  confirmation on a physical iPhone. No Apple credentials are requested in chat.
+- The review username and password were exercised on iPhone and iPad release
+  simulators. End-to-end Apple registration and deletion still need a separate
+  QA Apple identity on the physical release devices. [Release walkthrough](../submission/buckys-bites-app-store-submission/review-qa/physical-device-walkthrough.md)
 
 References: [Supabase native Apple configuration](https://supabase.com/docs/guides/auth/social-sign-in/auth-apple),
 [Expo SDK 58 AppleAuthentication](https://docs.expo.dev/versions/v58.0.0/sdk/apple-authentication/).

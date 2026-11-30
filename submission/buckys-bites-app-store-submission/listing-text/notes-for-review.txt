@@ -1,5 +1,18 @@
-Bucky’s Bites is an independent student dining app for Santa Clara University. Complete the introduction to browse as a guest. In Menu, select a kitchen and then a dish. The Nutrition tab on a dish shows available ingredients and nutrients. Ratings shows written dish reviews.
+Draft for the replacement build. Physical-device testing, the required launch-to-deletion recording, and selection of a signed replacement build are pending. The walkthrough below describes that replacement.
 
-To test contributions, open a dish and tap “Add to today’s food.” Sign in with Apple and save a portion. Return to the dish and tap “Write a review.” A new review requires a meal logged for that dish within the last 72 hours and is limited to one per dish in a rolling seven-day period. Nutrition shows the user’s private food log and totals.
+Bucky’s Bites helps students, staff, and visitors at Santa Clara University decide where to eat, check ingredients and available nutrients, track meals privately, and read other diners’ experiences. It is an independent, free dining guide for the public. A university affiliation, campus login, location permission, and sample files are unnecessary.
 
-A signed-in user can open Me → Privacy to export data or initiate an account deletion request. The artwork for the Ratings screen uses fictional sample data.
+Reviewer access and walkthrough
+1. Launch the app and finish the introduction with Let’s eat. Guests can open Menu, choose a location and kitchen, and tap a dish. Dish details show available nutrition, ingredients, and reviews. Fresh Bytes includes a dated, illustrated reference menu that remains browsable outside service hours. To test food logging, use a catalog dish with Add to today’s food.
+2. Open Me → Sign in. Sign in with Apple is the normal registration and login flow. First authorization creates a diner account. For an existing account choose Sign in with username and password and use the demo credentials in the private App Review sign-in fields. Both methods give the same diner features. Internet access is needed for account actions.
+3. Open a catalog dish → Add to today’s food. Choose a portion and meal, then tap I ate this · Add to my food. Open Nutrition to see the log and totals. On the same dish open Reviews → Write a review. Select stars, add a comment, and publish. One new review per dish is allowed in seven days, and the dish must have been logged within 72 hours.
+4. Open Ratings and another diner’s Review options. Report review lets a signed-in diner enter a reason and send it to moderation. Block author hides that diner’s reviews. Me → Privacy lists blocked authors and lets you unblock them. Moderators can remove public reviews and suspend posting. Contact information is in Me → About → App support.
+5. For account deletion, use a separate test account to keep the shared demo available. Open Me → Privacy → Delete account, enter DELETE, then choose Permanently delete account. Confirmation deletes the account and associated data and signs the diner out. Apple-authenticated users also see instructions for removing the app’s Apple authorization.
+
+Services and regional behavior
+SCU Dining’s public Bon Appétit menus supply campus listings, hours, ingredients, and available nutrition. The app bundles a catalog for offline browsing. Supabase provides PostgreSQL, menu refresh, authentication, private logs, and community reviews. Apple provides Sign in with Apple and WidgetKit. Expo and React Native provide the client. Illustrations are generated ahead of time. The app offers no checkout, payment processing, subscriptions, in-app purchases, or live AI service.
+
+The English interface and features are the same wherever the app is distributed. All users see the Santa Clara, California campus. Dates and service hours use Pacific time. Published menus and closures change by day.
+
+Content and rights
+The app provides general food information and personal tracking. It is independent of Santa Clara University and Bon Appétit. Food and mascot art are project illustrations. Diners supply their own reviews. Publisher credit and a source link are in Me → About, along with the bundled BDO Grotesk font license. A separate authorization to republish the dining provider’s material has not been supplied.
