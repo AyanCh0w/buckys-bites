@@ -129,6 +129,7 @@ export type ComponentLink = {
   choice_group: string | null;
 };
 export type Catalog = {
+  hostedDishImages?: Record<string, string>;
   cafes: Cafe[];
   foods: Food[];
   stations: Station[];

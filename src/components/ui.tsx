@@ -126,19 +126,23 @@ export function Icon({
 }
 export function AssetImage({
   source,
+  backupSource,
   style,
   accessibilityLabel,
   fallback,
 }: {
-  source?: number;
+  source?: number | string;
+  backupSource?: number;
   style?: StyleProp<ViewStyle>;
   accessibilityLabel?: string;
   fallback?: React.ReactNode;
 }) {
   const { s } = useTheme();
-  const [failedSource, setFailedSource] = useState<number>();
-
-  if (source == null || failedSource === source) {
+  const [failedSource, setFailedSource] = useState<number | string>();
+  if (source != null && failedSource === source && backupSource != null && backupSource !== source) {
+    return <AssetImage source={backupSource} style={style} accessibilityLabel={accessibilityLabel} fallback={fallback} />;
+  }
+  if (source == null || source === failedSource) {
     if (fallback === null) return null;
     return (
       <View style={[style, { alignItems: "center", justifyContent: "center" }]}>
@@ -160,13 +164,14 @@ export function AssetImage({
 
   return (
     <Image
+      key={source}
       source={source}
+      cachePolicy="memory-disk"
       style={style as any}
       contentFit="contain"
       accessibilityLabel={accessibilityLabel}
       accessibilityIgnoresInvertColors
       onError={() => setFailedSource(source)}
-      onLoad={() => setFailedSource(undefined)}
     />
   );
 }

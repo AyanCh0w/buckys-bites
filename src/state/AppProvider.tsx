@@ -27,6 +27,7 @@ import {
   loggedFoodNutrition,
   withCatalogNutrition,
 } from "../lib/catalog-nutrition";
+import { useDishImages } from "./use-dish-images";
 import snapshot from "../data/catalog.json";
 import { withCampusMenus, withSampleDay } from "../lib/campus-catalog";
 import { supabase } from "../lib/supabase";
@@ -197,12 +198,17 @@ async function selectAll(table: string, columns = "*", orderBy = "id") {
   }
 }
 
+async function loadDishImages() {
+  return (await selectAll("bites_dish_images", "path,revision,food_item_id", "path")).data;
+}
+
 export function AppProvider({ children }: React.PropsWithChildren) {
   const [sourceCatalog, setCatalog] = useState<Catalog>(snapshot as Catalog);
+  const { index: hostedDishImages, refresh: refreshDishImages } = useDishImages(loadDishImages);
   const [sampleMenu, setSampleMenu] = useState(false);
   const campusCatalog = useMemo(
-    () => withCampusMenus(sourceCatalog),
-    [sourceCatalog],
+    () => withCampusMenus({ ...sourceCatalog, hostedDishImages }),
+    [sourceCatalog, hostedDishImages],
   );
   const liveCatalog = useMemo(
     () => withCatalogNutrition(withBurgerBreadOptions(campusCatalog)),
@@ -498,6 +504,7 @@ export function AppProvider({ children }: React.PropsWithChildren) {
 
   const catalogRefreshRunning = useRef(false);
   const refresh = useCallback(async () => {
+    refreshDishImages();
     if (catalogRefreshRunning.current) return;
     catalogRefreshRunning.current = true;
     setRefreshing(true);
@@ -534,7 +541,7 @@ export function AppProvider({ children }: React.PropsWithChildren) {
       catalogRefreshRunning.current = false;
       setRefreshing(false);
     }
-  }, []);
+  }, [refreshDishImages]);
 
   useEffect(() => {
     let alive = true;

@@ -19,10 +19,10 @@ const tiles = new Map(sheet.keys.map((key, index) => [assets[key], index]));
 
 // One random priority per image keeps a visit's choices stable if the menu is re-ranked.
 export function makePicker() {
-  const priorities = new Map(
+  const priorities = new Map<number | string, number>(
     Object.values(assets).map((source) => [source, Math.random()]),
   );
-  return (sources: (number | undefined)[], count = 1) =>
+  return (sources: (number | string | undefined)[], count = 1) =>
     [...new Set(sources.filter((source) => source != null))]
       .sort((a, b) => (priorities.get(a) ?? 1) - (priorities.get(b) ?? 1))
       .slice(0, count);
@@ -85,13 +85,13 @@ export function BakeryThumbnail({
   style,
   fallback,
 }: {
-  source?: number;
+  source?: number | string;
   size: number;
   style?: ViewStyle;
   fallback?: ReactNode;
 }) {
   const { image } = useBakeryThumbnails();
-  const tile = source == null ? undefined : tiles.get(source);
+  const tile = typeof source === "number" ? tiles.get(source) : undefined;
   const frame = { width: size, height: size, ...style };
   if (!image || tile == null)
     return <AssetImage source={source} style={frame} fallback={fallback} />;

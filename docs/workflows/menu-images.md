@@ -34,3 +34,9 @@ Generator setting `transparent_background: true`.
 ## Hosted delivery images
 
 Preserve original PNG artwork locally. Before uploading to Supabase, encode a WebP delivery copy with quality 80, alpha quality 100 and effort 4; resize dishes to at most 700 px and components to at most 360 px. Use `image/webp` and the same object basename with a `.webp` extension. Keep local source `path` and `png_path` fields pointing to the PNG originals; `storage.object_path` and `catalog_image_assets.storage_object_path` must point to the verified uploaded WebP. Validate the uploaded bytes before updating references. Back up originals before removing old hosted PNGs.
+
+### Show a new dish image in the app
+
+Upload the finished WebP to the private Supabase Storage bucket `scu-menu-photos`. For an exact match, name it `dishes/<food_item_id>.webp` using the ID from `food_items`. For artwork shared by recurring dishes with the same name, use a lowercase hyphenated filename such as `dishes/creamy-lentils-and-kidney-beans.webp`. The app also reads existing `catalog_image_assets` links. An exact ID filename takes precedence. To replace the illustration, overwrite the same object.
+
+The app checks Storage when opened, on returning to the foreground, on menu refresh, and about once per minute while active. It signs read-only downloads and uses the object's modification time to refresh replaced artwork. Bundled dish images are available offline.

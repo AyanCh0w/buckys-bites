@@ -32,10 +32,10 @@ export function BakeryMenuArt({
         .map((service) => service.id),
     );
     const foods = new Map(catalog.foods.map((food) => [food.id, food]));
-    const drinks = new Set<number>();
-    const pastries = new Set<number>();
-    const todayDrinks = new Set<number>();
-    const todayPastries = new Set<number>();
+    const drinks = new Set<number | string>();
+    const pastries = new Set<number | string>();
+    const todayDrinks = new Set<number | string>();
+    const todayPastries = new Set<number | string>();
     for (const offering of catalog.offerings) {
       if (!offering.is_listed || !stations.has(offering.station_id ?? ""))
         continue;

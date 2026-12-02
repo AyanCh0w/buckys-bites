@@ -82,7 +82,7 @@ function CafeCategoryCover({
   size,
   fallback,
 }: {
-  sources: number[];
+  sources: (number | string)[];
   size: number;
   fallback: ReactNode;
 }) {

@@ -13,12 +13,22 @@ import { freshBytesArtwork } from "../lib/fresh-bytes-menu";
 import { FoodNutrition } from "./nutrient-display";
 import { RatingBadge, RatingScore } from "./rating-score";
 import { MenuEntrance } from "./MenuEntrance";
+import { dishArtworkKey } from "../lib/dish-artwork";
 
-export function foodArtwork(catalog: Catalog, food: Pick<Food, "food_item_id" | "name">) {
+import { hostedDishArtwork } from "../lib/hosted-dish-art";
+
+function bundledFoodArtwork(catalog: Catalog, food: Pick<Food, "food_item_id" | "name">) {
   const key = catalog.images
     .find((image) => image.foodId === food.food_item_id && image.path)
     ?.path?.replace(/\.png$/, "");
-  return (key ? assets[key] : undefined) ?? assets[freshBytesArtwork(food.name) ?? ""];
+  return (key ? assets[key] : undefined)
+    ?? assets[freshBytesArtwork(food.name) ?? ""]
+    ?? assets[dishArtworkKey(food.name)];
+}
+
+export function foodArtwork(catalog: Catalog, food: Pick<Food, "food_item_id" | "name">) {
+  return hostedDishArtwork(catalog.hostedDishImages, food.food_item_id, food.name)
+    ?? bundledFoodArtwork(catalog, food);
 }
 
 export function FoodImage({
@@ -44,6 +54,7 @@ export function FoodImage({
   const image = (
     <AssetImage
       source={foodArtwork(catalog, food)}
+      backupSource={bundledFoodArtwork(catalog, food)}
       style={[{ width: size ?? "100%", height: size, aspectRatio: 1 }, style]}
       accessibilityLabel={`${displayName(food.name)}, illustrative image`}
       fallback={hideIfUnavailable ? null : fallback}

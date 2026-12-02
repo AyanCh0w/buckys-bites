@@ -53131,6 +53131,198 @@
       "source_references": [
         "frequent-menu-manifest-2026.json#/entries/dish:vegetarian-curry-soup"
       ]
+    },
+    "dish:creamy-lentils-and-kidney-beans": {
+      "name": "Creamy Lentils and Kidney Beans",
+      "aliases": [],
+      "type": "dish",
+      "food": "lentils, chili peppers, kidney beans, cream, fenugreek, garlic, fennel seed, ginger root, chili powder, cloves, cinnamon, asafetida, cardamom",
+      "sides": null,
+      "source": "https://scudining.cafebonappetit.com/cafe/marketplace-2/2026-12-02/",
+      "prompt": "Square photorealistic straight-down menu photograph of Creamy Lentils and Kidney Beans. Published composition: lentils, chili peppers, kidney beans, cream, fenugreek, garlic, fennel seed, ginger root, chili powder, cloves, cinnamon, asafetida, cardamom. Show one representative serving only, in a perfectly round shallow matte ivory bowl centered at 78% of canvas width. Soft diffused upper-left lighting, realistic texture, entire rim visible and short contact shadow fading to true alpha. No unlisted sides, dips, garnishes, utensils, branding or text.",
+      "generator_settings": {
+        "transparent_background": true
+      },
+      "generator": "built-in ImageGen",
+      "path": "dishes/creamy-lentils-and-kidney-beans.png",
+      "status": "ready",
+      "sha256": "a07a87ae1a0c3146a2342470450edb273e6ae3659265b4c3c15480284befdd48"
+    },
+    "dish:diy-gingerbread-house-and-royal-icing": {
+      "name": "DIY Gingerbread House and Royal Icing",
+      "aliases": [],
+      "type": "dish",
+      "food": "DIY Gingerbread House and Royal Icing",
+      "sides": null,
+      "source": "https://scudining.cafebonappetit.com/cafe/marketplace-2/2026-12-02/",
+      "prompt": "Square photorealistic straight-down menu photograph of DIY Gingerbread House and Royal Icing.  Show one representative serving only, in a perfectly round shallow matte ivory bowl centered at 78% of canvas width. Soft diffused upper-left lighting, realistic texture, entire rim visible and short contact shadow fading to true alpha. No unlisted sides, dips, garnishes, utensils, branding or text.",
+      "generator_settings": {
+        "transparent_background": true
+      },
+      "generator": "built-in ImageGen",
+      "path": "dishes/diy-gingerbread-house-and-royal-icing.png",
+      "status": "ready",
+      "sha256": "da6f24cd4f32acbdbe41a63f49b11e1caf65f08550d7cd389cf62216bb547219"
+    },
+    "dish:diy-gingerbread-man-cookie": {
+      "name": "DIY Gingerbread Man Cookie",
+      "aliases": [],
+      "type": "dish",
+      "food": "DIY Gingerbread Man Cookie",
+      "sides": null,
+      "source": "https://scudining.cafebonappetit.com/cafe/marketplace-2/2026-12-02/",
+      "prompt": "Square photorealistic straight-down menu photograph of DIY Gingerbread Man Cookie.  Show one representative serving only, in a perfectly round shallow matte ivory bowl centered at 78% of canvas width. Soft diffused upper-left lighting, realistic texture, entire rim visible and short contact shadow fading to true alpha. No unlisted sides, dips, garnishes, utensils, branding or text.",
+      "generator_settings": {
+        "transparent_background": true
+      },
+      "generator": "built-in ImageGen",
+      "path": "dishes/diy-gingerbread-man-cookie.png",
+      "status": "ready",
+      "sha256": "25ef1bab72e098d0a4ecc1384d4d5ec132eb169eea553a859742301bbc414e87"
+    },
+    "dish:diy-ornament-sugar-cookie": {
+      "name": "DIY Ornament Sugar Cookie",
+      "aliases": [],
+      "type": "dish",
+      "food": "DIY Ornament Sugar Cookie",
+      "sides": null,
+      "source": "https://scudining.cafebonappetit.com/cafe/marketplace-2/2026-12-02/",
+      "prompt": "Square photorealistic straight-down menu photograph of DIY Ornament Sugar Cookie.  Show one representative serving only, in a perfectly round shallow matte ivory bowl centered at 78% of canvas width. Soft diffused upper-left lighting, realistic texture, entire rim visible and short contact shadow fading to true alpha. No unlisted sides, dips, garnishes, utensils, branding or text.",
+      "generator_settings": {
+        "transparent_background": true
+      },
+      "generator": "built-in ImageGen",
+      "path": "dishes/diy-ornament-sugar-cookie.png",
+      "status": "ready",
+      "sha256": "f4b220807882fbcb096ae1c30683b22d43ed797c1d9022a253536b5171fdf446"
+    },
+    "dish:filipino-style-pork-and-shrimp-noodles": {
+      "name": "Filipino Style Pork and Shrimp Noodles",
+      "aliases": [],
+      "type": "dish",
+      "food": "lo mein noodles, ground pork, ground beef ,Vince's Shellfish Company shrimp, green onion, napa cabbage, cage-free egg, sugar, cornstarch, lemon juice, made without gluten tamari, celery, carrot, garlic, ginger root, chili sauce, maggi seasoning",
+      "sides": null,
+      "source": "https://scudining.cafebonappetit.com/cafe/marketplace-2/2026-12-02/",
+      "prompt": "Square photorealistic straight-down menu photograph of Filipino Style Pork and Shrimp Noodles. Published composition: lo mein noodles, ground pork, ground beef ,Vince's Shellfish Company shrimp, green onion, napa cabbage, cage-free egg, sugar, cornstarch, lemon juice, made without gluten tamari, celery, carrot, garlic, ginger root, chili sauce, maggi seasoning. Show one representative serving only, in a perfectly round shallow matte ivory bowl centered at 78% of canvas width. Soft diffused upper-left lighting, realistic texture, entire rim visible and short contact shadow fading to true alpha. No unlisted sides, dips, garnishes, utensils, branding or text.",
+      "generator_settings": {
+        "transparent_background": true
+      },
+      "generator": "built-in ImageGen",
+      "path": "dishes/filipino-style-pork-and-shrimp-noodles.png",
+      "status": "ready",
+      "sha256": "97eeb2d218b62f51a2b3cec155bdc6e294a9f8669aa8b86985cdca64f92289c4"
+    },
+    "dish:filipino-style-seitan-noodles": {
+      "name": "Filipino Style Seitan Noodles",
+      "aliases": [],
+      "type": "dish",
+      "food": "seitan (wheat gluten), lo mein noodles, snow peas, green onion, cage-free egg, napa cabbage, sugar, cornstarch, lemon juice, made without gluten tamari, celery, carrot, garlic, ginger root, chili sauce, maggi seasoning",
+      "sides": null,
+      "source": "https://scudining.cafebonappetit.com/cafe/marketplace-2/2026-12-02/",
+      "prompt": "Square photorealistic straight-down menu photograph of Filipino Style Seitan Noodles. Published composition: seitan (wheat gluten), lo mein noodles, snow peas, green onion, cage-free egg, napa cabbage, sugar, cornstarch, lemon juice, made without gluten tamari, celery, carrot, garlic, ginger root, chili sauce, maggi seasoning. Show one representative serving only, in a perfectly round shallow matte ivory bowl centered at 78% of canvas width. Soft diffused upper-left lighting, realistic texture, entire rim visible and short contact shadow fading to true alpha. No unlisted sides, dips, garnishes, utensils, branding or text.",
+      "generator_settings": {
+        "transparent_background": true
+      },
+      "generator": "built-in ImageGen",
+      "path": "dishes/filipino-style-seitan-noodles.png",
+      "status": "ready",
+      "sha256": "fbdc3327ea32ab4d48820d2a9745df6e7b694e8b5efa29b15c39718d5513a3f1"
+    },
+    "dish:golden-waffles-with-triple-berry-compote": {
+      "name": "Golden Waffles with Triple Berry Compote",
+      "aliases": [],
+      "type": "dish",
+      "food": "Golden waffles topped with a vibrant triple berry compote bursting with sweet, juicy flavor",
+      "sides": null,
+      "source": "https://scudining.cafebonappetit.com/cafe/marketplace-2/2026-12-02/",
+      "prompt": "Square photorealistic straight-down menu photograph of Golden Waffles with Triple Berry Compote. Published composition: Golden waffles topped with a vibrant triple berry compote bursting with sweet, juicy flavor. Show one representative serving only, in a perfectly round shallow matte ivory bowl centered at 78% of canvas width. Soft diffused upper-left lighting, realistic texture, entire rim visible and short contact shadow fading to true alpha. No unlisted sides, dips, garnishes, utensils, branding or text.",
+      "generator_settings": {
+        "transparent_background": true
+      },
+      "generator": "built-in ImageGen",
+      "path": "dishes/golden-waffles-with-triple-berry-compote.png",
+      "status": "ready",
+      "sha256": "d75993acc01cf7f34b1781bb7cf3762356bb761ae8271b278a168c9c363c106f"
+    },
+    "dish:lemon-mousse-with-sable-cookie-and-raspberry": {
+      "name": "Lemon Mousse with Sable Cookie & Raspberry",
+      "aliases": [],
+      "type": "dish",
+      "food": "Lemon mousse with sable cookie & raspberry",
+      "sides": null,
+      "source": "https://scudining.cafebonappetit.com/cafe/marketplace-2/2026-12-02/",
+      "prompt": "Square photorealistic straight-down menu photograph of Lemon Mousse with Sable Cookie & Raspberry. Published composition: Lemon mousse with sable cookie & raspberry. Show one representative serving only, in a perfectly round shallow matte ivory bowl centered at 78% of canvas width. Soft diffused upper-left lighting, realistic texture, entire rim visible and short contact shadow fading to true alpha. No unlisted sides, dips, garnishes, utensils, branding or text.",
+      "generator_settings": {
+        "transparent_background": true
+      },
+      "generator": "built-in ImageGen",
+      "path": "dishes/lemon-mousse-with-sable-cookie-and-raspberry.png",
+      "status": "ready",
+      "sha256": "090358cec068db55477b6a9b8d65d16f40184a76ca49a00db5e191ac22d71148"
+    },
+    "dish:pesto-burrata-pizza": {
+      "name": "Pesto Burrata Pizza",
+      "aliases": [],
+      "type": "dish",
+      "food": "pizza dough, mozzarella cheese, pesto (basil, olive oil, parmesan cheese, garlic, salt), burrata cheese, Brussels sprouts, watercress",
+      "sides": null,
+      "source": "https://scudining.cafebonappetit.com/cafe/marketplace-2/2026-12-02/",
+      "prompt": "Square photorealistic straight-down menu photograph of Pesto Burrata Pizza. Published composition: pizza dough, mozzarella cheese, pesto (basil, olive oil, parmesan cheese, garlic, salt), burrata cheese, Brussels sprouts, watercress. Show one representative serving only, in a perfectly round shallow matte ivory bowl centered at 78% of canvas width. Soft diffused upper-left lighting, realistic texture, entire rim visible and short contact shadow fading to true alpha. No unlisted sides, dips, garnishes, utensils, branding or text.",
+      "generator_settings": {
+        "transparent_background": true
+      },
+      "generator": "built-in ImageGen",
+      "path": "dishes/pesto-burrata-pizza.png",
+      "status": "ready",
+      "sha256": "c1ff271fcd3d44a3b7f2a3c33d9b49999c8e425b4735d15bdddeed631fc43ab3"
+    },
+    "dish:portobello-mushroom-fajitas": {
+      "name": "Portobello Mushroom Fajitas",
+      "aliases": [],
+      "type": "dish",
+      "food": "mushrooms, onion, bell pepper, rice bran oil, cilantro, garlic, salt, chili powder, lime juice, coriander, cumin, paprika, cayenne pepper",
+      "sides": null,
+      "source": "https://scudining.cafebonappetit.com/cafe/marketplace-2/2026-12-02/",
+      "prompt": "Square photorealistic straight-down menu photograph of Portobello Mushroom Fajitas. Published composition: mushrooms, onion, bell pepper, rice bran oil, cilantro, garlic, salt, chili powder, lime juice, coriander, cumin, paprika, cayenne pepper. Show one representative serving only, in a perfectly round shallow matte ivory bowl centered at 78% of canvas width. Soft diffused upper-left lighting, realistic texture, entire rim visible and short contact shadow fading to true alpha. No unlisted sides, dips, garnishes, utensils, branding or text.",
+      "generator_settings": {
+        "transparent_background": true
+      },
+      "generator": "built-in ImageGen",
+      "path": "dishes/portobello-mushroom-fajitas.png",
+      "status": "ready",
+      "sha256": "8fcd262bf2f2285c32927f5f87f2d551160e4e99bfac97f7c7d76894ad7a987b"
+    },
+    "dish:shrimp-fajitas": {
+      "name": "Shrimp Fajitas",
+      "aliases": [],
+      "type": "dish",
+      "food": "shrimp, onion, bell pepper, rice bran oil, cilantro, garlic, salt, chili powder, lime juice, coriander, cumin, paprika, cayenne pepper",
+      "sides": null,
+      "source": "https://scudining.cafebonappetit.com/cafe/marketplace-2/2026-12-02/",
+      "prompt": "Square photorealistic straight-down menu photograph of Shrimp Fajitas. Published composition: shrimp, onion, bell pepper, rice bran oil, cilantro, garlic, salt, chili powder, lime juice, coriander, cumin, paprika, cayenne pepper. Show one representative serving only, in a perfectly round shallow matte ivory bowl centered at 78% of canvas width. Soft diffused upper-left lighting, realistic texture, entire rim visible and short contact shadow fading to true alpha. No unlisted sides, dips, garnishes, utensils, branding or text.",
+      "generator_settings": {
+        "transparent_background": true
+      },
+      "generator": "built-in ImageGen",
+      "path": "dishes/shrimp-fajitas.png",
+      "status": "ready",
+      "sha256": "335b6268b8045fd6402e6d980314fec14ff9b9e6c02f63f3b20113ff23783f7b"
+    },
+    "dish:tahini-chocolate-cake-with-tahini-buttercream-and-sesame-florentine": {
+      "name": "Tahini Chocolate Cake with Tahini Buttercream and Sesame Florentine",
+      "aliases": [],
+      "type": "dish",
+      "food": "Tahini chocolate cake with Tahini buttercream and sesame Florentine",
+      "sides": null,
+      "source": "https://scudining.cafebonappetit.com/cafe/marketplace-2/2026-12-02/",
+      "prompt": "Square photorealistic straight-down menu photograph of Tahini Chocolate Cake with Tahini Buttercream and Sesame Florentine. Published composition: Tahini chocolate cake with Tahini buttercream and sesame Florentine. Show one representative serving only, in a perfectly round shallow matte ivory bowl centered at 78% of canvas width. Soft diffused upper-left lighting, realistic texture, entire rim visible and short contact shadow fading to true alpha. No unlisted sides, dips, garnishes, utensils, branding or text.",
+      "generator_settings": {
+        "transparent_background": true
+      },
+      "generator": "built-in ImageGen",
+      "path": "dishes/tahini-chocolate-cake-with-tahini-buttercream-and-sesame-florentine.png",
+      "status": "ready",
+      "sha256": "84f67ecd474bfedfda6114579dd58cf266504d8a6f30777dac10598a8f662d8c"
     }
   }
 }
