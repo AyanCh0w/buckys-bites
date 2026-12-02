@@ -8,6 +8,19 @@
   <title>Bucky’s Bites · SCU dining waitlist</title>
   <link rel="icon" href="assets/bucky-classic.webp">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    const hostname = window.location.hostname;
+    if (hostname === "bucky.eat" || hostname === "www.bucky.eat" || hostname.endsWith(".vercel.app")) {
+      window.va = window.va || function () {
+        (window.vaq = window.vaq || []).push(arguments);
+      };
+
+      const analyticsScript = document.createElement("script");
+      analyticsScript.src = "/_vercel/insights/script.js";
+      analyticsScript.async = true;
+      document.head.append(analyticsScript);
+    }
+  </script>
   <script defer src="page.js"></script>
 </head>
 <body>
