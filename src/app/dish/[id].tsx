@@ -1,7 +1,7 @@
 import { useTheme } from "../../state/ThemeProvider";
 import React, { useEffect, useRef, useState } from "react";
 import { ScrollView, View, useWindowDimensions } from "react-native";
-import { router, useLocalSearchParams } from "expo-router";
+import { Link, router, useLocalSearchParams } from "expo-router";
 import { useApp } from "../../state/AppProvider";
 import {
   Art,
@@ -35,12 +35,15 @@ import {
   dishContext,
   nextReviewTime,
   recentDishReview,
+  timeLabel,
 } from "../../lib/domain";
 import { hasReviewText } from "../../lib/discovery";
 import { kitchenName } from "../../lib/theme";
 import {
+  canLogMenuFood,
   initialChoices,
   initialSize,
+  money,
   savedChoiceKeys,
 } from "../../lib/menu-options";
 import { menuNutrition, menuNutritionNote } from "../../lib/menu-nutrition";
@@ -127,6 +130,11 @@ export default function DishDetail() {
   const hasOptions = Boolean(
     offering?.modifier_groups?.length || offering?.serving_options?.length,
   );
+  const pairings = offering?.website_options;
+  const sides =
+    pairings?.type === "items" && Array.isArray(pairings.values)
+      ? pairings.values.filter((side) => typeof side?.label === "string")
+      : [];
   const selection = draft?.offering_id === offering?.id && draft;
   const size = selection ? selection.size : initialSize(offering, saved?.size);
   const choices = selection
@@ -144,9 +152,11 @@ export default function DishDetail() {
       : menuNutrition(food, offering, catalog.components, size, choices);
   const nutritionNote = menuNutritionNote(nutrition);
   const facts = foodNutritionFacts(nutrition);
-  const ingredients = catalog.links
-    .filter((l) => l.food_version_id === food.id)
-    .sort((a, b) => a.position - b.position);
+  const ingredients = service?.website_verified
+    ? []
+    : catalog.links
+        .filter((l) => l.food_version_id === food.id)
+        .sort((a, b) => a.position - b.position);
   const reviews = data.reviews
     .filter((r) => r.food_item_id === food.food_item_id && hasReviewText(r))
     .sort((a, b) => b.created_at.localeCompare(a.created_at));
@@ -167,7 +177,12 @@ export default function DishDetail() {
         bar={
           <View style={{ paddingHorizontal: 24, paddingTop: 10 }}>
             <AddFoodButton
-              title="Add to today’s food"
+              title={
+                canLogMenuFood(food, offering)
+                  ? "Add to today’s food"
+                  : "Food logging available after sync"
+              }
+              disabled={!canLogMenuFood(food, offering)}
               onPress={() => {
                 router.push({
                   pathname: "/log",
@@ -259,6 +274,25 @@ export default function DishDetail() {
                   </View>
                 )}
               </View>
+              {sides.length > 0 && (
+                <T style={s.caption}>
+                  {[
+                    pairings?.connector,
+                    sides.map((side) => side.label).join(", "),
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
+                </T>
+              )}
+              {service?.website_verified &&
+                service.starts_at &&
+                service.ends_at && (
+                  <T style={s.caption}>
+                    {service.name} · {timeLabel(service.starts_at)} –{" "}
+                    {timeLabel(service.ends_at)}
+                    {offering?.price != null && ` · ${money(offering.price)}`}
+                  </T>
+                )}
               <View
                 style={{
                   flexDirection: "row",
@@ -367,6 +401,16 @@ export default function DishDetail() {
                         Nutrition published by Bon Appétit.
                       </T>
                     )}
+                  {offering?.menu_source_url?.startsWith(
+                    "https://scudining.cafebonappetit.com/cafe/",
+                  ) && (
+                    <Link
+                      href={offering.menu_source_url as `https://${string}`}
+                      style={{ color: colors.action }}
+                    >
+                      View the published menu
+                    </Link>
+                  )}
                   {Boolean(food.description) && (
                     <T style={[s.body, { marginTop: 8 }]}>{food.description}</T>
                   )}
@@ -411,6 +455,45 @@ export default function DishDetail() {
                     showMissing={Boolean(nutrition.estimated_nutrition)}
                   />
                 </View>
+                {sides.length > 0 && (
+                  <SectionHeading
+                    title={displayName(pairings?.label || "Accompaniments")}
+                  />
+                )}
+                {sides.map((side) => {
+                  const published = side.side_nutrition_details;
+                  const serving = published?.servingSize;
+                  return (
+                    <View
+                      key={side.id}
+                      style={[s.inset, { paddingVertical: 12, gap: 8 }]}
+                    >
+                      <T accessibilityRole="header" style={s.body}>
+                        {displayName(side.label)}
+                      </T>
+                      {Boolean(side.description) && (
+                        <T style={s.caption}>{side.description}</T>
+                      )}
+                      {Boolean(side.ingredients) && (
+                        <T style={s.caption}>{side.ingredients}</T>
+                      )}
+                      {published && Object.keys(published).length > 0 && (
+                        <View>
+                          <NutritionSummary
+                            published={published}
+                            serving={
+                              serving &&
+                              [serving.value, serving.unit]
+                                .filter(Boolean)
+                                .join(" ")
+                            }
+                          />
+                          <NutritionDetails published={published} />
+                        </View>
+                      )}
+                    </View>
+                  );
+                })}
               </View>
             )}
           </ScrollView>

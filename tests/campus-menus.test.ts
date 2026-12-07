@@ -20,7 +20,7 @@ import type { AppData, Catalog } from "../src/lib/types";
 const catalog = withCampusMenus(base as Catalog);
 const day = "2026-11-19";
 const now = new Date(day + "T20:00:00Z");
-test("the sample restores all six menus after a refresh drops the archived day", () => {
+test("the sample restores the seven website publications after a refresh drops the archived day", () => {
   const date = campusDate(sampleMenuTime);
   const historical = new Set(
     catalog.services.filter((s) => s.service_date === date).map((s) => s.id),
@@ -43,12 +43,13 @@ test("the sample restores all six menus after a refresh drops the archived day",
     ]),
   );
   assert.deepEqual(counts, {
-    "marketplace-2": 134,
-    "mission-bakery": 68,
-    "the-sunstream-cafe": 50,
-    "side-bar-cafe": 51,
-    "cadence-cyber-cafe": 44,
-    "fresh-bytes": 2,
+    "marketplace-2": 621,
+    "mission-bakery": 80,
+    "the-sunstream-cafe": 73,
+    "side-bar-cafe": 63,
+    "cadence-cyber-cafe": 73,
+    "fresh-bytes": 8,
+    "cellar-market": 0,
   });
   assert.ok(
     served.every((o) => sample.foods.some((f) => f.id === o.food_version_id)),
@@ -69,6 +70,7 @@ test("location tabs isolate each dated menu and preserve both Benson cafés", ()
       "fresh-bytes",
       "cadence-cyber-cafe",
       "side-bar-cafe",
+      "cellar-market",
     ],
   );
   assert.deepEqual(
@@ -86,7 +88,8 @@ test("location tabs isolate each dated menu and preserve both Benson cafés", ()
       day,
       [],
     );
-    assert.ok(entries.length > 0, location.name);
+    if (location.key === "cellar-market") assert.equal(entries.length, 0);
+    else assert.ok(entries.length > 0, location.name);
     assert.ok(
       entries.every(
         (e) => e.offering.cafe_id === cafe.id && e.service.service_date === day,
@@ -172,12 +175,7 @@ test("café categories use the dated offering and have artwork for every seeded 
     }
     return result;
   };
-  assert.deepEqual(counts("side-bar-cafe"), {
-    Pastries: 15,
-    "Hot Drinks": 14,
-    "Cold Drinks": 14,
-    "Specialty Drinks": 8,
-  });
+  assert.deepEqual(counts("side-bar-cafe"), { Pastries: 15, Coffee: 36 });
   assert.deepEqual(counts("fresh-bytes"), { Desserts: 2 });
   assert.deepEqual(counts("fresh-bytes", "2026-11-23"), {});
   const illustrated = new Set(
@@ -185,7 +183,12 @@ test("café categories use the dated offering and have artwork for every seeded 
   );
   const foods = new Map(catalog.foods.map((f) => [f.id, f]));
   for (const location of diningLocations.slice(1))
-    for (const offering of locationCatalog(catalog, location.key).offerings)
+    for (const { offering } of campusMenuEntries(
+      catalog,
+      location.key,
+      day,
+      [],
+    ))
       assert.ok(
         illustrated.has(foods.get(offering.food_version_id)!.food_item_id),
       );

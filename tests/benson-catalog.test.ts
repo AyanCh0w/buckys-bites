@@ -35,7 +35,7 @@ const readSnapshot = async (cafe: string, day: string) => {
   return { items, parts: [...parts.values()] };
 };
 
-test("dated Benson ingestion preserves recurring items, rotation, holiday hours and option evidence", async () => {
+test("Benson upgrade preserves food logs and syncs dated SCU Dining publications for all seven cafés", async () => {
   const db = new PGlite();
   try {
     await db.exec(`
@@ -460,6 +460,152 @@ test("dated Benson ingestion preserves recurring items, rotation, holiday hours 
       ).rows.length,
       2,
     );
+    await db.exec(
+      await readMigration("20261119120400_benson_nutrition_estimates"),
+    );
+    await db.exec(
+      await readMigration("20261207000000_dining_website_publications"),
+    );
+    await db.exec(
+      "update cafes set source_url='https://scudining.cafebonappetit.com/cafe/marketplace-2/' where source_key='marketplace-2'",
+    );
+    const day = "2026-12-07";
+    function websitePage(cafe: string, includeFood: boolean) {
+      const url = `https://scudining.cafebonappetit.com/cafe/${cafe}/`;
+      const row = (label: string, value: string) =>
+        `<li><span class="dotted-leader-content pull-left">${label}</span><span class="dotted-leader-content pull-right">${value}</span></li>`;
+      const part = {
+        id: "1910",
+        label: "Lunch",
+        starttime: "10:30",
+        endtime: "14:30",
+        stations: [{ id: "9009", label: "Tapas", items: ["1"] }],
+      };
+      const item = {
+        id: "1",
+        label: "Spiced shrimp",
+        price: "7.95",
+        connector: "with",
+        options: {
+          type: "items",
+          label: "sides",
+          values: [{ id: "2", label: "succotash" }],
+        },
+      };
+      return [
+        `<link rel="canonical" href="${url}" />`,
+        `<div id="site-panel__cafenav-days-trigger"><a href="${url}${day}/">Today</a></div>`,
+        `<input type="hidden" name="_wp_http_referer" value="/cafe/${cafe}/${day}/" />`,
+        '<section><div class="site-panel__cafeinfo-inner"><h2 class="site-panel__cafeinfo-title">Campus Café</h2>',
+        '<ul class="site-panel__cafeinfo-hours">' +
+          row("Open", "Served from 7:30 am - 5:00 pm") +
+          row("Tapas", "10:30 am - 2:30 pm") +
+          "</ul>",
+        "<p class='current-status'>Weekly Schedule</p><ul>" +
+          row("Open", "Mon-Fri, 7:30 am - 5:00 pm") +
+          "</ul></div></section>",
+        ...(includeFood
+          ? [
+              `<div data-end-date="${day}" data-daypart-id="1910"></div>`,
+              `Bamco.menu_items = ${JSON.stringify({ "1": item })};`,
+              `Bamco.dayparts['1910'] = ${JSON.stringify(part)};`,
+            ]
+          : []),
+        "</html>",
+      ].join("\n");
+    }
+    const publish = async (key: string, page: string) => {
+      await db.query("update test_http set content=$1", [page]);
+      return (
+        await db.query<{ result: string }>(
+          "select benson_private.sync_cafe($1,$2) result",
+          [key, day],
+        )
+      ).rows[0].result;
+    };
+    for (const key of [
+      "marketplace-2",
+      "fresh-bytes",
+      "side-bar-cafe",
+      "mission-bakery",
+      "the-sunstream-cafe",
+      "cadence-cyber-cafe",
+      "cellar-market",
+    ]) {
+      const page = websitePage(key, true);
+      assert.equal(await publish(key, page), "published 1 placements", key);
+      const result = (
+        await db.query<{
+          website_info: {
+            daily: { starts_at: string }[];
+            weekly: unknown[];
+            source: string;
+          };
+        }>("select website_info from cafes where source_key=$1", [key])
+      ).rows[0].website_info;
+      assert.equal(result.daily.length, 2);
+      assert.equal(
+        Date.parse(result.daily[0].starts_at),
+        Date.parse(day + "T07:30:00-08:00"),
+      );
+      assert.equal(result.weekly.length, 1);
+      assert.ok(result.source.endsWith(`/${key}/${day}/`));
+    }
+    const listed = () =>
+      db.query<{ id: string }>(
+        "select o.id from menu_offerings o join cafes c on c.id=o.cafe_id join menu_services s on s.id=o.menu_service_id where c.source_key='cellar-market' and o.is_listed and s.website_verified and s.service_date=$1",
+        [day],
+      );
+    const original = (await listed()).rows;
+    assert.equal(original.length, 1);
+    const pairing = await db.query<{ side: string; modifiers: unknown[] }>(
+      "select website_options#>>'{values,0,label}' side, modifier_groups modifiers from menu_offerings where id=$1",
+      [original[0].id],
+    );
+    assert.deepEqual(pairing.rows, [{ side: "succotash", modifiers: [] }]);
+    const cellar = websitePage("cellar-market", true);
+    assert.equal(
+      await publish("cellar-market", cellar),
+      "published 1 placements",
+    );
+    assert.deepEqual((await listed()).rows, original);
+    for (const bad of [
+      websitePage("fresh-bytes", false),
+      websitePage("cellar-market", false).replace(
+        'value="/cafe/cellar-market/2026-12-07/"',
+        'value="/cafe/cellar-market/2026-12-08/"',
+      ),
+      cellar.replace('data-daypart-id="1910"', 'data-daypart-id="9999"'),
+      cellar.replace('"items":["1"]', '"items":["missing"]'),
+    ]) {
+      assert.match(await publish("cellar-market", bad), /^failed:/);
+      assert.deepEqual((await listed()).rows, original);
+    }
+    assert.equal(
+      await publish("cellar-market", websitePage("cellar-market", false)),
+      "published 0 placements",
+    );
+    assert.deepEqual((await listed()).rows, []);
+    const explicit = closureHtml.slice(
+      closureHtml.indexOf("<div class='cafe-hours-special'"),
+      closureHtml.indexOf("<p class='current-status'>Weekly Schedule"),
+    );
+    assert.equal(
+      await publish(
+        "cellar-market",
+        cellar.replace(
+          "</section>",
+          explicit.replace("November 23-27", "December 6-8") + "</section>",
+        ),
+      ),
+      "Closed for Thanksgiving Break",
+    );
+    assert.deepEqual((await listed()).rows, []);
+    assert.equal(
+      await publish("cellar-market", cellar),
+      "published 1 placements",
+    );
+    assert.deepEqual((await listed()).rows, original);
   } finally {
     await db.close();
   }

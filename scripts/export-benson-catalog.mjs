@@ -17,13 +17,14 @@ const key =
   config.match(/"(sb_publishable_[^"]+)"/)?.[1];
 if (!api || !key) throw new Error("Set the project URL and publishable key.");
 
-async function fetchRows(table) {
+async function fetchRows(table, parameters = {}) {
   const rows = [];
   const limit = 500;
   for (let offset = 0; ; offset += limit) {
     const url = new URL(`/rest/v1/${table}`, api);
     url.search = new URLSearchParams({
       select: "*",
+      ...parameters,
       order: "id.asc",
       limit: String(limit),
       offset: String(offset),
@@ -44,6 +45,107 @@ async function writeAtomic(target, value) {
   const temp = target + `.${process.pid}.tmp`;
   await writeFile(temp, JSON.stringify(value, null, 2) + "\n");
   await rename(temp, target);
+}
+
+// The app's offline publication contains only one verified campus date.
+if (process.argv[2] === "--website-day") {
+  const day = process.argv[3];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day ?? ""))
+    throw new Error("Pass --website-day YYYY-MM-DD.");
+  const keys = [
+    "marketplace-2",
+    "fresh-bytes",
+    "side-bar-cafe",
+    "mission-bakery",
+    "the-sunstream-cafe",
+    "cadence-cyber-cafe",
+    "cellar-market",
+  ];
+  const cafes = await fetchRows("cafes", {
+    source_key: `in.(${keys.join(",")})`,
+  });
+  if (
+    cafes.length !== keys.length ||
+    cafes.some((c) => c.website_info?.date !== day)
+  )
+    throw new Error(
+      "All seven cafés must have a verified website publication for this date.",
+    );
+  const [services, placements, allStations] = await Promise.all([
+    fetchRows("menu_services", {
+      service_date: "eq." + day,
+      website_verified: "eq.true",
+      status: "in.(published,closed)",
+    }),
+    fetchRows("menu_offerings", {
+      select: "*,menu_services!inner(service_date,status,website_verified)",
+      "menu_services.service_date": "eq." + day,
+      "menu_services.website_verified": "eq.true",
+      "menu_services.status": "eq.published",
+      is_listed: "eq.true",
+    }),
+    fetchRows("stations"),
+  ]);
+  const byService = new Set(services.map((s) => s.id));
+  const offerings = placements.map(({ menu_services, ...o }) => o);
+  if (offerings.some((o) => !byService.has(o.menu_service_id)))
+    throw new Error(
+      "Publication changed during export. Retry the dated export.",
+    );
+  const stationIds = new Set(offerings.map((o) => o.station_id));
+  const stations = allStations.filter((s) => stationIds.has(s.id));
+  async function referencedRows(table, ids) {
+    const result = [];
+    const unique = [...new Set(ids)];
+    for (let i = 0; i < unique.length; i += 60)
+      result.push(
+        ...(await fetchRows(table, {
+          id: `in.(${unique.slice(i, i + 60).join(",")})`,
+        })),
+      );
+    return result;
+  }
+  const [foods, components] = await Promise.all([
+    referencedRows(
+      "food_versions",
+      offerings.map((o) => o.food_version_id),
+    ),
+    referencedRows(
+      "menu_components",
+      offerings.flatMap((o) =>
+        (o.modifier_groups ?? []).flatMap((g) =>
+          g.options.map((option) => option.component_id).filter(Boolean),
+        ),
+      ),
+    ),
+  ]);
+  const latest = await fetchRows("cafes", {
+    source_key: `in.(${keys.join(",")})`,
+  });
+  if (
+    latest.some(
+      (c, i) =>
+        c.website_info?.captured_at !== cafes[i]?.website_info?.captured_at,
+    )
+  )
+    throw new Error(
+      "Publication changed during export. Retry the dated export.",
+    );
+  const target = path("src", "data", "website-menu.json");
+  const tables = { cafes, stations, services, offerings, foods, components };
+  const json = Object.entries(tables)
+    .map(
+      ([name, rows]) =>
+        `  "${name}": [\n${rows.map((row) => "    " + JSON.stringify(row)).join(",\n")}\n  ]`,
+    )
+    .join(",\n");
+  const temporary = target + `.${process.pid}.tmp`;
+  await writeFile(temporary, "{\n" + json + "\n}\n");
+  await rename(temporary, target);
+  console.log(
+    `Saved ${day} for ${cafes.length} cafés (${offerings.length} placements).`,
+  );
+  process.exit(0);
 }
 
 const [

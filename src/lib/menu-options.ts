@@ -1,5 +1,6 @@
 import type {
   Catalog,
+  Food,
   MenuOption,
   ModifierGroup,
   Offering,
@@ -42,6 +43,16 @@ export function withBurgerBreadOptions(catalog: Catalog): Catalog {
       };
     }),
   };
+}
+
+/** Snapshot-only IDs have no corresponding row for the food-log RPC yet. */
+export function canLogMenuFood(food: Pick<Food, "id">, offering?: Offering) {
+  const configured =
+    offering?.serving_options?.length || offering?.modifier_groups?.length;
+  return (
+    !food.id.startsWith("website:") &&
+    !(configured && offering?.id.startsWith("website:"))
+  );
 }
 
 export function money(price: number) {

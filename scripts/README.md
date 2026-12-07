@@ -9,6 +9,7 @@ Run these commands from the project root. App setup uses the committed catalog a
 | `node scripts/prepare-assets.mjs` | Reads local originals from `design/originals/` and `data/menu/scu-images/`; writes optimized artwork and `src/data/assets.ts`. Restore the complete original artwork before running this on another checkout. |
 | `python3 scripts/build-benson-catalog-rules.py --check` | Checks the committed SQL migration against saved menu snapshots, `benson-holiday-hours.json`, and `benson-transact.json`; does not change files or contact Supabase. |
 | `python3 scripts/build-benson-catalog-rules.py` | Regenerates the local catalog rules SQL migration from the same evidence. It does not apply that migration. |
+| `node scripts/export-benson-catalog.mjs --website-day YYYY-MM-DD` | Exports the seven verified SCU Dining publications for that day to the app’s offline menu and sample. Run after the website sync has fetched all seven cafés. |
 | `node scripts/export-benson-catalog.mjs` | Reads the live public Supabase catalog; updates `src/data/catalog.json` and `data/menu/benson-catalog-image-targets.json`. Coordinate catalog and artwork changes before exporting. |
 | `python3 scripts/menu/fetch_scu_menu.py --published` | Fetches public menus using Python and curl; updates dated snapshots and the cumulative catalog under `data/menu/scu-catalog/`. Use `--help` for date, café, fixture, and output options. |
 | `python3 scripts/menu/audit_scu_nutrition.py` | Rebuilds the November 18 nutrition audit from saved snapshots, menu notes, and the image manifest. |

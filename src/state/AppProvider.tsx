@@ -37,6 +37,7 @@ import { previewAccountEnabled } from "../lib/config";
 import { avatarId, isAvatarId } from "../lib/avatars";
 import { DEFAULT_STARRED_KITCHENS } from "../lib/menu";
 import {
+  canLogMenuFood,
   validMenuSelection,
   withBurgerBreadOptions,
 } from "../lib/menu-options";
@@ -644,19 +645,21 @@ export function AppProvider({ children }: React.PropsWithChildren) {
       },
     );
     let menuDay = campusDate();
-    const refreshOnNewDay = () => {
+    let menuCheckedAt = Date.now();
+    const refreshMenuIfDue = () => {
       const today = campusDate();
-      if (today === menuDay) return;
+      if (today === menuDay && Date.now() - menuCheckedAt < 60 * 60 * 1000) return;
       menuDay = today;
+      menuCheckedAt = Date.now();
       void refresh();
     };
     const sub = AppState.addEventListener("change", (state) => {
       if (state === "active") {
         supabase.auth.startAutoRefresh();
-        refreshOnNewDay();
+        refreshMenuIfDue();
       } else supabase.auth.stopAutoRefresh();
     });
-    const checkDay = setInterval(refreshOnNewDay, 60_000);
+    const checkDay = setInterval(refreshMenuIfDue, 60_000);
     void refresh();
     return () => {
       alive = false;
@@ -737,6 +740,8 @@ export function AppProvider({ children }: React.PropsWithChildren) {
       catalog.offerings.find(
         (o) => o.id === selection.offering_id && o.food_version_id === food.id,
       );
+    if (!canLogMenuFood(food, offering || undefined))
+      throw new Error("This item is available to log after the menu syncs.");
     if (selection && !offering)
       throw new Error("This dish option is unavailable.");
     if (

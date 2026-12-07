@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import base from "../src/data/catalog.json";
-import { withCampusMenus } from "../src/lib/campus-catalog";
+import { withArchivedCampusMenus } from "../src/lib/campus-catalog";
 import {
   loggedFoodNutrition,
   withCatalogNutrition,
@@ -25,7 +25,7 @@ import {
 import { nutritionTotals } from "../src/lib/domain";
 import type { Catalog, Food, FoodLog } from "../src/lib/types";
 
-const catalog = withCatalogNutrition(withCampusMenus(base as Catalog));
+const catalog = withCatalogNutrition(withArchivedCampusMenus(base as Catalog));
 
 test("older blank size logs recover without changing their identity or substituting newer recipes", () => {
   const { food, offering } = dish("Iced Latte");

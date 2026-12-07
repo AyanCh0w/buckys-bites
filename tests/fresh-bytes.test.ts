@@ -13,11 +13,9 @@ import {
 } from "../src/lib/dining-locations";
 import { foodIsOpen } from "../src/lib/availability";
 import {
-  freshBytesMenuItems,
   freshBytesReferenceItems,
   freshBytesArtwork,
 } from "../src/lib/fresh-bytes-menu";
-import { itemCategory } from "../src/lib/cafe-menu-items";
 import { campusPicks, currentMealPicks, homeSelection } from "../src/lib/home";
 import type { AppData, Catalog } from "../src/lib/types";
 
@@ -173,26 +171,9 @@ test("closed Fresh Bytes dishes cannot leak into open-food badges or Home recomm
   );
 });
 
-test("illustrated reference menu stays browsable while closed without creating available offerings", () => {
-  const items = freshBytesMenuItems(raw, "2026-11-26", []);
-  assert.equal(items.length, 42);
-  assert.ok(items.every((item) => item.reference && !item.offering));
-  assert.deepEqual(
-    Object.fromEntries(
-      [...new Set(items.map(itemCategory))].map((section) => [
-        section,
-        items.filter((i) => itemCategory(i) === section).length,
-      ]),
-    ),
-    {
-      Desserts: 2,
-      Smoothies: 4,
-      Pastries: 20,
-      Tapas: 8,
-      "Milk Tea Bar": 8,
-    },
-  );
-  assert.equal(new Set(items.map((i) => i.food.id)).size, items.length);
+test("archived artwork stays available without adding dishes to a closed or unpublished day", () => {
+  assert.deepEqual(campusMenuEntries(raw, "fresh-bytes", "2026-11-26", []), []);
+  assert.deepEqual(campusMenuEntries(raw, "fresh-bytes", "2027-02-01", []), []);
   const registered = readFileSync("src/data/assets.ts", "utf8");
   for (const item of freshBytesReferenceItems) {
     assert.ok(existsSync(`assets/${item.artwork}.webp`), item.artwork);
@@ -200,34 +181,15 @@ test("illustrated reference menu stays browsable while closed without creating a
   }
 });
 
-test("saved menu respects dietary filters, source prices and live item deduplication", () => {
-  const items = freshBytesMenuItems(raw, "2026-11-19", []);
-  assert.equal(items.length, 42);
-  assert.equal(items.filter((i) => !i.reference).length, 2);
-  const vegan = freshBytesMenuItems(raw, "2026-11-26", ["Vegan"]);
-  assert.ok(vegan.some((i) => i.food.name === "Strawnana"));
+test("Fresh Bytes shows only the selected day's published items and dietary labels", () => {
+  const entries = campusMenuEntries(raw, "fresh-bytes", "2026-11-19", []);
+  assert.equal(entries.length, 2);
   assert.ok(
-    !vegan.some((i) =>
-      /Whole Milk|Mixed Berry Blast|Peach Paradise/.test(i.food.name),
-    ),
+    entries.every((entry) => entry.offering.menu_section === "Desserts"),
   );
-  assert.equal(
-    vegan.find((i) => i.food.name === "Brown Sugar Boba (Oat Milk)")?.reference
-      ?.price,
-    8.4,
-  );
-  assert.ok(!items.some((i) => i.food.name === "Add Toppings"));
-  const first = campusMenuEntries(raw, "fresh-bytes", "2026-11-19", [])[0];
-  const changed = {
-    ...raw,
-    foods: raw.foods.map((f) =>
-      f.id === first.food.id ? { ...f, dietary_tags: [] } : f,
-    ),
-  };
-  assert.ok(
-    !freshBytesMenuItems(changed, "2026-11-19", ["Vegetarian"]).some(
-      (i) => i.food.name === first.food.name,
-    ),
+  assert.deepEqual(
+    campusMenuEntries(raw, "fresh-bytes", "2026-11-19", ["Vegan"]),
+    [],
   );
 });
 
@@ -276,17 +238,16 @@ test("newly synced Fresh Bytes items retain their identities, prices, and artwor
       },
     ],
   };
-  const items = freshBytesMenuItems(catalog, "2026-11-19", []);
+  const items = campusMenuEntries(catalog, "fresh-bytes", "2026-11-19", []);
   const matches = items.filter((i) => i.food.name === "Strawnana");
   assert.equal(matches.length, 1);
   assert.equal(matches[0].food.id, smoothie.id);
   assert.equal(matches[0].offering?.price, 8.25);
-  assert.equal(matches[0].reference, undefined);
   assert.equal(
     freshBytesArtwork(matches[0].food.name),
     "fresh-bytes/strawnana",
   );
-  assert.ok(!items.some((i) => i.food.name === "Add Toppings"));
+  assert.ok(items.some((i) => i.food.name === "Add Toppings"));
 });
 
 test("snapshot collector recognizes special closures before stale dayparts and rejects wrong dates", () => {

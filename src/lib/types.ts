@@ -44,7 +44,24 @@ export type Food = Nutrition & {
   published_nutrition: NutritionFacts;
   estimated_nutrition?: NutritionEstimate | null;
 };
+export type WebsiteHours = {
+  label: string;
+  value: string;
+  starts_at?: string;
+  ends_at?: string;
+};
+export type CafeWebsiteInfo = {
+  date: string;
+  source: string;
+  captured_at: string;
+  summary: string | null;
+  daily: WebsiteHours[];
+  weekly: WebsiteHours[];
+  next_window?: WebsiteHours | null;
+  special: string[];
+};
 export type Cafe = {
+  website_info?: CafeWebsiteInfo | null;
   id: string;
   name: string;
   source_key: string;
@@ -59,6 +76,7 @@ export type Station = {
 };
 export type StationExtra = { source_id: string; name: string; section: string };
 export type Service = {
+  website_verified?: boolean;
   closure_message?: string | null;
   station_extras?: Partial<Record<string, StationExtra[]>>;
   id: string;
@@ -109,6 +127,18 @@ export type Offering = {
   price: number | null;
   menu_section?: string | null;
   menu_source_url?: string | null;
+  website_options?: {
+    type?: string;
+    label?: string;
+    connector?: string;
+    values?: {
+      id: string;
+      label: string;
+      description?: string;
+      ingredients?: string;
+      side_nutrition_details?: NutritionFacts;
+    }[];
+  } | null;
   source_occurrence_key?: string;
   is_special?: boolean;
   serving_options?: ServingOption[];

@@ -10,6 +10,7 @@ import {
 import { router } from "expo-router";
 import { useApp } from "../../state/AppProvider";
 import ChoiceMenu from "../../components/ChoiceMenu";
+import { sampleDate, sampleMenuTime } from "../../lib/campus-catalog";
 import { useCampusNow } from "../../lib/use-campus-now";
 import {
   Art,
@@ -40,6 +41,7 @@ import {
   type DiningLocation,
 } from "../../lib/dining-locations";
 import { LocationTabs } from "../../components/location-tabs";
+import { CafeHours } from "../../components/cafe-hours";
 import { CampusMenu } from "../../components/campus-menu";
 
 // Keep kitchen links illustrated when a closure leaves no featured dish.
@@ -65,13 +67,18 @@ export default function Menu() {
       tab
       right={
         <ChoiceMenu
-          label={sampleMenu ? "Sample · Nov 18" : "Today"}
+          label={sampleMenu ? `Sample · ${dateLabel(sampleDate)}` : "Today"}
           accessibilityLabel={
-            sampleMenu ? "Menu day, sample November 18" : "Menu day, today"
+            sampleMenu
+              ? `Menu day, sample ${dateLabel(sampleDate)}`
+              : "Menu day, today"
           }
           options={[
             { value: "today", label: "Today" },
-            { value: "sample", label: "Sample day · Nov 18, 2026" },
+            {
+              value: "sample",
+              label: `Sample day · ${dateLabel(sampleDate, { month: "short", day: "numeric", year: "numeric" })}`,
+            },
           ]}
           selected={sampleMenu ? "sample" : "today"}
           onSelect={(value) => setSampleMenu(value === "sample")}
@@ -165,10 +172,20 @@ function BensonMenu() {
         />
       }
     >
+      <CafeHours catalog={fullCatalog} cafeKey="marketplace-2" now={now} />
+      <CafeHours catalog={fullCatalog} cafeKey="mission-bakery" now={now} />
       {!kitchens.length && (
         <EmptyState
-          title="No Matching Meals"
-          text="You can change your dietary preferences in Nutrition settings."
+          title={
+            data.profile.dietary.length
+              ? "No Matching Meals"
+              : "No Dishes Listed"
+          }
+          text={
+            data.profile.dietary.length
+              ? "You can change your dietary preferences in Nutrition settings."
+              : "The dining website has no listed dishes for this day."
+          }
         />
       )}
       {kitchens.map((kitchen, index) => {
@@ -292,7 +309,7 @@ function BensonMenu() {
         ]}
       >
         {sampleMenu
-          ? "Saved menu · November 18, 2026 · 12:15 PM Pacific"
+          ? `Saved menu · ${dateLabel(sampleDate, { month: "long", day: "numeric", year: "numeric" })} · ${timeLabel(sampleMenuTime.toISOString())} Pacific`
           : (syncError ??
             (sync
               ? "Updated " +

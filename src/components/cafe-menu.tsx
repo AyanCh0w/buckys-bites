@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Link, router, type Href } from "expo-router";
+import { Link, type Href } from "expo-router";
 import {
   ScrollView,
   StyleSheet,
@@ -11,8 +11,6 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { displayName } from "../lib/domain";
 import { itemCategory, type CafeMenuItem } from "../lib/cafe-menu-items";
-import { assets } from "../data/assets";
-import { menuSectionLabel } from "../lib/menu";
 import { fontFamily, textSizes } from "../lib/fonts";
 import { money } from "../lib/menu-options";
 import type { Offering } from "../lib/types";
@@ -36,14 +34,6 @@ import {
   useBakeryThumbnails,
 } from "./bakery-thumbnail";
 
-const sectionLabels = new Map([
-  ["Pastries", "Pastries"],
-  ["Hot Drinks", "Hot Drinks"],
-  ["Cold Drinks", "Cold Drinks"],
-  ["Breakfast Grab & Go", "Breakfast"],
-  ["Fruit & Fruit Cup", "Fruit"],
-]);
-
 function menuPrice(offering?: Offering) {
   if (offering?.price != null) return money(offering.price);
   const prices = (offering?.serving_options ?? [])
@@ -54,15 +44,6 @@ function menuPrice(offering?: Offering) {
   return lowest === Math.max(...prices)
     ? money(lowest)
     : `From ${money(lowest)}`;
-}
-
-function itemArtwork(
-  catalog: Parameters<typeof foodArtwork>[0],
-  item: CafeMenuItem,
-) {
-  return item.reference
-    ? assets[item.reference.artwork]
-    : foodArtwork(catalog, item.food);
 }
 
 const coverSize = 96;
@@ -117,16 +98,8 @@ function CafeCategoryCover({
   );
 }
 
-function categoryLabel(category: string) {
-  if (category === "Milk Tea Bar") return "Boba & Milk Tea";
-  return (
-    sectionLabels.get(category) ?? (menuSectionLabel(category) || "Other Items")
-  );
-}
-
 export function CafeMenu({
   items,
-  categoryOrder = [],
   categoryHref,
   children,
   refreshControl,
@@ -136,7 +109,6 @@ export function CafeMenu({
   topInset = 0,
 }: {
   items: CafeMenuItem[];
-  categoryOrder?: readonly string[];
   categoryHref: (category: string) => Href;
   children?: ReactNode;
   refreshControl?: ScrollViewProps["refreshControl"];
@@ -160,10 +132,7 @@ export function CafeMenu({
     if (group) group.push(item);
     else groups.set(key, [item]);
   }
-  const ordered = [
-    ...new Set([...categoryOrder, ...sectionLabels.keys(), ...groups.keys()]),
-  ];
-  const fillRows = groups.size >= sectionLabels.size;
+  const fillRows = groups.size >= 5;
 
   return (
     <ScrollView
@@ -180,77 +149,72 @@ export function CafeMenu({
       ]}
     >
       {children}
-      {ordered
-        .filter((key) => groups.has(key))
-        .map((key, sectionIndex) => {
-          const items = groups.get(key);
-          if (!items) return null;
-          const label = categoryLabel(key);
-          const count = `${items.length} ${items.length === 1 ? "item" : "items"}`;
-          const covers = pickCovers(
-            items.map((item) => itemArtwork(catalog, item)),
-            collage ? 3 : 1,
-          );
-          return (
-            <MenuEntrance
-              key={key}
-              sequence={sectionIndex}
-              style={[
-                styles.section,
-                { borderColor: colors.rule },
-                fillRows && styles.grow,
-              ]}
-            >
-              <Link href={categoryHref(key)} asChild push>
-                <Tap
-                  padding="none"
-                  accessibilityRole="link"
-                  accessibilityLabel={`${label}, ${count}`}
-                  style={{
-                    flexGrow: fillRows ? 1 : undefined,
-                    marginHorizontal: -12,
-                    marginVertical: 4,
-                  }}
-                  contentStyle={[
-                    styles.categoryRow,
-                    collage && styles.collageRow,
-                    fillRows && styles.grow,
-                  ]}
-                >
-                  <View style={{ opacity: closed ? 0.35 : 1 }}>
-                    <CafeCategoryCover
-                      sources={covers}
-                      size={collage ? collageSize : coverSize}
-                      fallback={
-                        <Icon
-                          name="restaurant-outline"
-                          size={36}
-                          color={colors.faint}
-                        />
-                      }
-                    />
-                  </View>
-                  <View style={styles.categoryCopy}>
-                    <T
-                      style={[
-                        styles.categoryName,
-                        closed && { color: colors.muted },
-                      ]}
-                    >
-                      {label}
-                    </T>
-                    <T style={s.caption}>{count}</T>
-                  </View>
-                  <Icon
-                    name="chevron-forward"
-                    size={16}
-                    color={closed ? colors.faint : colors.muted}
+      {Array.from(groups, ([label, items], sectionIndex) => {
+        const count = `${items.length} ${items.length === 1 ? "item" : "items"}`;
+        const covers = pickCovers(
+          items.map((item) => foodArtwork(catalog, item.food)),
+          collage ? 3 : 1,
+        );
+        return (
+          <MenuEntrance
+            key={label}
+            sequence={sectionIndex}
+            style={[
+              styles.section,
+              { borderColor: colors.rule },
+              fillRows && styles.grow,
+            ]}
+          >
+            <Link href={categoryHref(label)} asChild push>
+              <Tap
+                padding="none"
+                accessibilityRole="link"
+                accessibilityLabel={`${label}, ${count}`}
+                style={{
+                  flexGrow: fillRows ? 1 : undefined,
+                  marginHorizontal: -12,
+                  marginVertical: 4,
+                }}
+                contentStyle={[
+                  styles.categoryRow,
+                  collage && styles.collageRow,
+                  fillRows && styles.grow,
+                ]}
+              >
+                <View style={{ opacity: closed ? 0.35 : 1 }}>
+                  <CafeCategoryCover
+                    sources={covers}
+                    size={collage ? collageSize : coverSize}
+                    fallback={
+                      <Icon
+                        name="restaurant-outline"
+                        size={36}
+                        color={colors.faint}
+                      />
+                    }
                   />
-                </Tap>
-              </Link>
-            </MenuEntrance>
-          );
-        })}
+                </View>
+                <View style={styles.categoryCopy}>
+                  <T
+                    style={[
+                      styles.categoryName,
+                      closed && { color: colors.muted },
+                    ]}
+                  >
+                    {label}
+                  </T>
+                  <T style={s.caption}>{count}</T>
+                </View>
+                <Icon
+                  name="chevron-forward"
+                  size={16}
+                  color={closed ? colors.faint : colors.muted}
+                />
+              </Tap>
+            </Link>
+          </MenuEntrance>
+        );
+      })}
     </ScrollView>
   );
 }
@@ -283,10 +247,9 @@ export function CafeCategory({
       : width < 420 || fontScale > 1.1 || categoryItems.length <= 4
         ? 2
         : 3;
-  const mixedMenu = categoryItems.some((item) => !item.reference);
 
   return (
-    <FixedScreen back extendToBottom title={categoryLabel(category)}>
+    <FixedScreen back extendToBottom title={category}>
       <ScrollEdgeFade inline edge="top" id="cafeCategoryEdge" />
       <ScrollView
         style={styles.fill}
@@ -304,11 +267,9 @@ export function CafeCategory({
         ) : (
           <View style={styles.grid}>
             {categoryItems.map((item, index) => {
-              const { food, offering, meal, reference } = item;
+              const { food, offering, meal } = item;
               const name = displayName(food.name);
-              const price = reference
-                ? money(reference.price)
-                : menuPrice(offering);
+              const price = menuPrice(offering);
               return (
                 <MenuEntrance
                   key={offering?.id ?? food.id}
@@ -325,18 +286,11 @@ export function CafeCategory({
                     accessibilityLabel={[name, price]
                       .filter(Boolean)
                       .join(", ")}
-                    onPress={() =>
-                      reference
-                        ? router.push({
-                            pathname: "/fresh-bytes/[item]",
-                            params: { item: reference.id },
-                          })
-                        : openDish(food, date, meal, offering?.id)
-                    }
+                    onPress={() => openDish(food, date, meal, offering?.id)}
                   >
                     <View style={styles.photo}>
                       <AssetImage
-                        source={itemArtwork(catalog, item)}
+                        source={foodArtwork(catalog, item.food)}
                         style={[styles.art, closed && { opacity: 0.55 }]}
                         accessibilityLabel={`${name}, illustrative image`}
                         fallback={
@@ -355,9 +309,6 @@ export function CafeCategory({
                       <T numeric style={s.caption}>
                         {price}
                       </T>
-                    )}
-                    {reference && mixedMenu && (
-                      <T style={s.caption}>Saved menu</T>
                     )}
                   </Tap>
                 </MenuEntrance>

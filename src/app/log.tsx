@@ -12,6 +12,7 @@ import { MEALS, parseServings } from "../lib/food-log";
 import { MenuOptions } from "../components/MenuOptions";
 import { menuNutrition, menuNutritionNote } from "../lib/menu-nutrition";
 import {
+  canLogMenuFood,
   initialChoices,
   initialSize,
   validMenuSelection,
@@ -87,7 +88,7 @@ function FoodLogForm() {
   const size = sizeOverride ?? initialSize(offering, requestedSize);
   const choices = choiceOverride ?? initialChoices(offering, requestedChoices);
   const valid =
-    (!offeringId || Boolean(offering)) &&
+    food && canLogMenuFood(food, offering) && (!offeringId || Boolean(offering)) &&
     validMenuSelection(offering, size, choices);
   const [portion, setPortion] = useState<string>();
   const portionText = portion ?? String(previous?.servings ?? 1);

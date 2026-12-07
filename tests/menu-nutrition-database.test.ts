@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { PGlite } from "@electric-sql/pglite";
 import base from "../src/data/catalog.json";
-import { withCampusMenus } from "../src/lib/campus-catalog";
+import { withArchivedCampusMenus } from "../src/lib/campus-catalog";
 import { withCatalogNutrition } from "../src/lib/catalog-nutrition";
 import { menuNutrition } from "../src/lib/menu-nutrition";
 import {
@@ -52,7 +52,7 @@ test("saved nutrition matches previews for every sized dish and representative c
     ])
       await db.exec(await readMigration(name));
 
-    const source = withCampusMenus(base as Catalog);
+    const source = withArchivedCampusMenus(base as Catalog);
     const catalog = withCatalogNutrition(source);
     async function insert(table: string, records: object[]) {
       const { rows } = await db.query<{ column_name: string }>(

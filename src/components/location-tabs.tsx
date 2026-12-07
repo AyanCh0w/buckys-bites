@@ -1,14 +1,11 @@
-import { useMemo } from "react";
 import { useCampusNow } from "../lib/use-campus-now";
 import { useApp } from "../state/AppProvider";
 import { ScrollView, View } from "react-native";
 import {
   campusCafeStatus,
   diningLocations,
-  locationCatalog,
   type DiningLocation,
 } from "../lib/dining-locations";
-import { browsingCatalog, kitchenMenus } from "../lib/menu";
 import { useTheme } from "../state/ThemeProvider";
 import { Art, T, Tap } from "./ui";
 
@@ -22,15 +19,8 @@ export function LocationTabs({
   const { colors } = useTheme();
   const { catalog } = useApp();
   const now = useCampusNow();
-  const benson = useMemo(
-    () => browsingCatalog(locationCatalog(catalog, "benson")),
-    [catalog],
-  );
-  const bensonClosed = useMemo(
-    () =>
-      benson.stations.length > 0 &&
-      kitchenMenus(benson, now).every((kitchen) => !kitchen.open),
-    [benson, now],
+  const bensonClosed = ["marketplace-2", "mission-bakery"].every(
+    (key) => campusCafeStatus(catalog, key, now).hours?.open === false,
   );
   return (
     <View style={{ borderBottomWidth: 1, borderColor: colors.rule }}>
@@ -52,7 +42,7 @@ export function LocationTabs({
               key={location.key}
               padding="none"
               accessibilityRole="tab"
-              accessibilityLabel={`${location.name}, ${location.building}${closed ? ", closed" : ""}`}
+              accessibilityLabel={`${location.name}${closed ? ", closed" : ""}`}
               aria-selected={active}
               accessibilityState={{ selected: active }}
               haptic={active ? false : "select"}

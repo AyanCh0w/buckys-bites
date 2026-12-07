@@ -1,12 +1,11 @@
 import type { Catalog, Component, Food, Offering, Service } from "./types";
 import { campusDate, displayName } from "./domain";
 import { kitchenKey, kitchenName } from "./theme";
-import { diningLocations } from "./dining-locations";
+import { campusCafeStatus, diningLocations } from "./dining-locations";
 import { preferredOfferings } from "./menu-variants";
 
 export { serviceIsOpen } from "./availability";
 import { kitchenHours } from "./availability";
-import { operatingServices } from "./kitchen-hours";
 import {
   compareFoodPreference,
   matchesDietary,
@@ -70,6 +69,10 @@ export function kitchenDishSections(
   placements?: ReadonlyMap<string, Offering>,
 ) {
   const rows = foods.map((food) => {
+    const placement = placements?.get(food.id);
+    // Every website placement carries the publisher's options object, even when empty.
+    if (placement?.website_options != null)
+      return { food, order: 0, section: placement.menu_section ?? "" };
     const index =
       key === "fire"
         ? fireMenuOrder.findIndex(([, dish]) => dish.test(food.name))
@@ -78,8 +81,7 @@ export function kitchenDishSections(
       food,
       order: index < 0 ? fireMenuOrder.length : index,
       section:
-        fireMenuOrder[index]?.[0] ??
-        menuSectionLabel(placements?.get(food.id)?.menu_section),
+        fireMenuOrder[index]?.[0] ?? menuSectionLabel(placement?.menu_section),
     };
   });
   if (key === "fire") rows.sort((a, b) => a.order - b.order);
@@ -97,8 +99,20 @@ export function browsingCatalog(
   dietary: string[] = [],
   screen: "menu" | "home" = "menu",
 ): Catalog {
-  const stations = catalog.stations.filter((station) =>
-    visibleKitchens.has(kitchenKey(station.name)),
+  const verified = new Set(
+    catalog.services
+      .filter((s) => s.website_verified && s.status === "published")
+      .map((s) => s.id),
+  );
+  const websiteStations = new Set(
+    catalog.offerings
+      .filter((o) => o.is_listed && verified.has(o.menu_service_id))
+      .map((o) => o.station_id),
+  );
+  const stations = catalog.stations.filter(
+    (station) =>
+      visibleKitchens.has(kitchenKey(station.name)) ||
+      websiteStations.has(station.id),
   );
   const stationIds = new Set(stations.map((station) => station.id));
   const offerings = catalog.offerings.filter((offering) =>
@@ -176,13 +190,22 @@ export function kitchenMenus(
         serviceIds,
       );
       const featured = dishes[0];
-      const hours = closure
-        ? { open: false, label: closure.closure_message ?? "Closed today" }
-        : kitchenHours(
-            operatingServices(catalog, stations, services, now),
-            now,
-          );
-      if (!dated.length && !("next" in hours && hours.next) && !closure)
+      const cafe = catalog.cafes.find((c) => c.id === stations[0].cafe_id);
+      const cafeHours =
+        cafe && cafe.source_key !== "marketplace-2"
+          ? campusCafeStatus(catalog, cafe.source_key, now).hours
+          : undefined;
+      const hours =
+        cafeHours ??
+        (closure
+          ? { open: false, label: closure.closure_message ?? "Closed today" }
+          : kitchenHours(services, now));
+      if (
+        !cafeHours &&
+        !dated.length &&
+        !("next" in hours && hours.next) &&
+        !closure
+      )
         hours.label = cafePublished
           ? "No service listed today"
           : "Hours unavailable";
@@ -197,7 +220,11 @@ export function kitchenMenus(
         services: dated,
       };
     })
-    .filter((k) => !dietary.length || k.featured)
+    .filter(
+      (k) =>
+        (visibleKitchens.has(k.key) || k.services.length > 0) &&
+        (!dietary.length || k.featured),
+    )
     .sort(
       (a, b) =>
         Number(stars.has(b.key)) - Number(stars.has(a.key)) ||

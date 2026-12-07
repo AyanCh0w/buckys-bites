@@ -1,5 +1,5 @@
 import type { Catalog, Food, Service } from "./types";
-import { stationAllowsService } from "./kitchen-hours";
+import { cafeClosure } from "./cafe-closures";
 import {
   CAMPUS_TZ,
   campusDate,
@@ -10,7 +10,6 @@ import {
 export function serviceIsOpen(service: Service, now = new Date()) {
   return (
     service.status === "published" &&
-    service.service_date === campusDate(now) &&
     !!service.starts_at &&
     !!service.ends_at &&
     new Date(service.starts_at).getTime() <= now.getTime() &&
@@ -32,18 +31,16 @@ export function foodIsOpen(
         (s) =>
           s.id === o.menu_service_id &&
           serviceIsOpen(s, now) &&
-          stationAllowsService(
-            catalog,
-            catalog.stations?.find((station) => station.id === o.station_id),
-            s,
-            now,
-          ),
+          !cafeClosure(catalog, s.cafe_id, s.service_date),
       ),
   );
 }
 
 /** Merge contiguous services so a lunch-to-dinner handoff isn't a closure. */
-export function kitchenHours(services: Service[], now = new Date()) {
+export function kitchenHours(
+  services: Pick<Service, "status" | "starts_at" | "ends_at">[],
+  now = new Date(),
+) {
   const windows = services
     .filter((s) => s.status === "published" && s.starts_at && s.ends_at)
     .map((s) => ({

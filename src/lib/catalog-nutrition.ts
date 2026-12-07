@@ -1,4 +1,8 @@
-import { resolveFoodNutrition } from "./nutrition-values";
+import {
+  nutritionFields,
+  nutritionAmount,
+  resolveFoodNutrition,
+} from "./nutrition-values";
 import { menuNutrition } from "./menu-nutrition";
 import { savedChoiceKeys } from "./menu-options";
 import type { Catalog, Food, FoodLog } from "./types";
@@ -24,11 +28,36 @@ export function catalogFoodNutrition(food: Food, foods: Food[]): Food {
 }
 
 export function withCatalogNutrition(catalog: Catalog): Catalog {
+  const services = new Set(
+    catalog.services.filter((s) => s.website_verified).map((s) => s.id),
+  );
+  const published = new Set(
+    catalog.offerings
+      .filter((o) => o.is_listed && services.has(o.menu_service_id))
+      .map((o) => o.food_version_id),
+  );
   return {
     ...catalog,
-    foods: catalog.foods.map((food) =>
-      catalogFoodNutrition(food, catalog.foods),
-    ),
+    foods: catalog.foods.map((food) => {
+      if (!published.has(food.id))
+        return catalogFoodNutrition(food, catalog.foods);
+      if (!food.estimated_nutrition && food.nutrition_source !== "estimated")
+        return food;
+      const facts = food.published_nutrition;
+      return {
+        ...food,
+        ...Object.fromEntries(
+          nutritionFields.map(([field, key, unit]) => [
+            field,
+            nutritionAmount(facts, key, unit),
+          ]),
+        ),
+        estimated_nutrition: null,
+        nutrition_source: Object.keys(facts).length
+          ? "published"
+          : "unavailable",
+      };
+    }),
   };
 }
 

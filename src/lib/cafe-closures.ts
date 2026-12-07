@@ -10,6 +10,7 @@ export function cafeClosure(catalog: Catalog, cafeId: string, date: string) {
   );
   if (explicit) return explicit;
   const cafe = catalog.cafes.find((c) => c.id === cafeId);
+  if (cafe?.website_info?.date === date) return undefined;
   const notice = notices.find(
     (n) => n.cafe === cafe?.source_key && n.start <= date && date <= n.end,
   );
@@ -38,7 +39,8 @@ export function withCafeClosures(catalog: Catalog): Catalog {
       date <= notice.end;
       date = shiftDate(date, 1)
     ) {
-      closures.set(`${cafe.id}:${date}`, cafeClosure(catalog, cafe.id, date)!);
+      const closure = cafeClosure(catalog, cafe.id, date);
+      if (closure) closures.set(`${cafe.id}:${date}`, closure);
     }
   }
   for (const service of catalog.services) {

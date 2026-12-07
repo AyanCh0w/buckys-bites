@@ -49,6 +49,12 @@ npm run export
 
 The SQL tests run in isolated PGlite databases and do not modify the live Supabase project. Python 3.10+ is needed for menu maintenance and the catalog rules check; normal app development only needs Node/npm. The export command checks the iOS JavaScript/Hermes bundle and the web bundle; it does not create a signed native app.
 
+## Dining publications
+
+The menu reads the dated Bon Appétit page for each of the seven SCU venues through the Supabase catalog sync. The two Benson cafés share a navigation tab. Each café’s hours expand to show its published schedule and source link. A café can publish hours without listing individual items.
+
+Apply the [dining website migration](supabase/migrations/20261207000000_dining_website_publications.sql) to enable the four-hour production refresh. A verified empty publication withdraws that day’s dishes. A failed fetch retains the last verified publication. The app bundles a dated website snapshot for offline browsing and sample mode. Items with a website-only ID can be logged once the server has synced the corresponding catalog record.
+
 ## Maintenance
 
 - [Scripts and their inputs/outputs](scripts/README.md)

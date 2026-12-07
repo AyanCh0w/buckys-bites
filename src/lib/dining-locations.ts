@@ -11,35 +11,36 @@ export const diningLocations = [
     label: "Benson",
     name: "Benson",
     art: "marketplace-2",
-    building: "Benson Memorial Center",
   },
   {
     key: "the-sunstream-cafe",
     label: "Sunstream",
     name: "Sunstream Café",
     art: "the-sunstream-cafe",
-    building: "Learning Commons & Library",
   },
   {
     key: "fresh-bytes",
     label: "Fresh Bytes",
     name: "Fresh Bytes",
     art: "fresh-bytes",
-    building: "Sobrato Campus for Discovery and Innovation",
   },
   {
     key: "cadence-cyber-cafe",
     label: "Cadence",
     name: "Cadence Cyber Café",
     art: "cadence-cyber-cafe",
-    building: "Lucas Hall",
   },
   {
     key: "side-bar-cafe",
     label: "Side Bar",
-    name: "Side Bar Café",
+    name: "Side Bar Cafe",
     art: "side-bar-cafe",
-    building: "Charney Hall",
+  },
+  {
+    key: "cellar-market",
+    label: "Cellar",
+    name: "Cellar Market",
+    art: "cellar-market",
   },
 ] as const;
 
@@ -75,19 +76,41 @@ export function campusCafeStatus(catalog: Catalog, key: string, now: Date) {
   const date = campusDate(now);
   const today = services.filter((service) => service.service_date === date);
   const closure = cafe && cafeClosure(catalog, cafe.id, date);
+  const published = today.filter((service) => service.status === "published");
+  const ids = new Set(published.map((service) => service.id));
   const hasMenu =
-    !closure && today.some((service) => service.status === "published");
+    !closure &&
+    catalog.offerings.some(
+      (offering) => offering.is_listed && ids.has(offering.menu_service_id),
+    );
+  const info =
+    cafe?.website_info?.date === date ? cafe.website_info : undefined;
+  const overnight =
+    cafe?.website_info?.daily.filter(
+      (row) =>
+        row.starts_at &&
+        row.ends_at &&
+        Date.parse(row.starts_at) <= +now &&
+        +now < Date.parse(row.ends_at),
+    ) ?? [];
+  const windows = info
+    ? info.daily.filter((row) => row.starts_at && row.ends_at)
+    : [...published.filter((s) => s.starts_at && s.ends_at), ...overnight];
+  const next = info?.next_window;
+  const scheduled = next && windows.length ? [...windows, next] : windows;
   const hours = closure
     ? { open: false, label: closure.closure_message ?? "Closed today" }
-    : hasMenu
+    : windows.length
       ? kitchenHours(
-          services.filter(
-            (s) => !cafeClosure(catalog, s.cafe_id, s.service_date),
-          ),
+          scheduled.map((row) => ({
+            starts_at: row.starts_at ?? null,
+            ends_at: row.ends_at ?? null,
+            status: "published",
+          })),
           now,
         )
       : undefined;
-  return { closure, hasMenu, hours };
+  return { cafe, info, closure, hasMenu, hours };
 }
 
 export function campusMenuEntries(
@@ -112,11 +135,6 @@ export function campusMenuEntries(
       if (!offering.is_listed || offering.cafe_id !== cafe.id) return [];
       const service = services.get(offering.menu_service_id);
       const food = foods.get(offering.food_version_id);
-      if (
-        cafeKey === "fresh-bytes" &&
-        food?.name.trim().toLowerCase() === "add toppings"
-      )
-        return [];
       return service && food && matchesDietary(food, dietary)
         ? [{ offering, food, service }]
         : [];
@@ -124,32 +142,9 @@ export function campusMenuEntries(
     .sort((a, b) => a.offering.sort_order - b.offering.sort_order);
 }
 
-// Some campus feeds put both hot and iced drinks under "Coffee". Keep an
-// unfamiliar item in its published section until its category is known.
 export function cafeMenuCategory(
-  food: Pick<Catalog["foods"][number], "name">,
+  _food: Pick<Catalog["foods"][number], "name">,
   offering?: Catalog["offerings"][number],
 ) {
-  const section = offering?.menu_section?.trim() || "Other items";
-  if (section === "Specialty") return "Specialty Drinks";
-  if (section.toLowerCase() === "all day" && offering?.is_special) {
-    return /latte|mocha|coffee|tea\b/i.test(food.name)
-      ? "Specialty Drinks"
-      : "Specials";
-  }
-  if (section !== "Coffee") return section;
-  if (offering?.is_special) return "Specialty Drinks";
-  if (
-    /^(iced\b|cold brew\b|italian soda\b|lemonade\b|shaken lemonade\b)/i.test(
-      food.name,
-    )
-  )
-    return "Cold Drinks";
-  if (
-    /^(hot\b|espresso$|mocha$|steamer$|traditional cappuccino$)/i.test(
-      food.name,
-    )
-  )
-    return "Hot Drinks";
-  return section;
+  return offering?.menu_section?.trim() || "Other items";
 }
