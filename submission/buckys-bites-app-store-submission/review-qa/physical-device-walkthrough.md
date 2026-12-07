@@ -1,15 +1,16 @@
 # Bucky’s Bites App Review walkthrough
 
-Use **Bucky’s Bites 1.0.0 (11)** for the physical-device review recording. This release includes the app and widget signed with the shared App Group, the six-café sample day, account deletion, review reporting and blocking. Apple reports the build as valid and in beta testing for the existing internal group **Me**. The production database includes the corresponding migrations. [TestFlight build 11](https://appstoreconnect.apple.com/apps/6837031860/testflight/ios/e44e0c03-eb6e-4597-8011-6e6a6beb744c) · [Reviewer notes for this build](../listing-text/notes-for-review.txt)
+Use **Bucky’s Bites 1.0.0 (13)** for the physical-device recording. Apple lists this build as valid for the internal TestFlight group **Me**. It includes the December 7 menus and schedules for all seven SCU Dining venues. [TestFlight build 13](https://appstoreconnect.apple.com/apps/6837031860/testflight/ios/57b41f9e-cbce-44ea-b96b-996ae1ac37fc)
 
 ## QA evidence
 
 | Check | Result |
 | --- | --- |
-| Current sample day | On the iPhone 18 Pro Max and 13-inch iPad Pro (M5) simulators running 27.0, the native Menu picker switched from Today to the archived lunch. The corrected native accessibility labels identified the selected day on both devices and the review author on iPhone. The bundled sample and the production database each contained 349 listed placements across six cafés. |
+| December 7 release | Production synced all seven venues and stored 918 menu entries. The published web menu showed the same Fresh Bytes and Cellar Market hours as SCU Dining. The four-hour refresh is active. All 135 automated tests and the TypeScript check passed. |
+| Earlier sample-day checks | On the iPhone 18 Pro Max and 13-inch iPad Pro (M5) simulators running 27.0, the native Menu picker switched from Today to the archived lunch. The corrected native accessibility labels identified the selected day on both devices and the review author on iPhone. The bundled sample and the production database each contained 349 listed placements across six cafés. |
 | Guest and reviewer flows | Earlier native release checks on the same simulator models covered dish details, guest blocking and unblocking, the private review login, the report form, the deletion confirmation and sign-out. Destructive confirmation was canceled during those runs. |
 | Production account checks | Both private password accounts signed in. Using the separate walkthrough account, QA created and undid a private food log, checked its isolation from the other account, verified that a block persisted after a fresh sign-in, and removed the block. |
-| Automated coverage | All 133 tests passed, including permission checks, report storage, blocking, moderation and cascading account deletion in isolated databases. TypeScript, catalog rules and 228 widget renders passed. |
+| Earlier automated coverage | All 133 tests passed, including permission checks, report storage, blocking, moderation and cascading account deletion in isolated databases. TypeScript, catalog rules and 228 widget renders passed. |
 | Store listing media | The iPhone and iPad sets each contained five screenshots. This folder includes four additional native simulator captures for each platform. [iPhone menu](iphone/01-campus-menu.png) · [iPad menu](ipad/01-campus-menu.png) |
 | Simulator rehearsal | The private 37-second video starts with launch and shows guest browsing, the sample-day picker, a dish and its calories, a café drink with its price and ingredients, and the sign-in options for logging food. It is saved in the local outputs folder as `Buckys-Bites-simulator-walkthrough.mp4`. |
 | Physical hardware | The owner deferred iPhone and iPad testing. Apple registration and return sign-in, the complete moderation and account-deletion flow, widget behavior and the required recording still need on-device verification. |
@@ -18,15 +19,15 @@ Use **Bucky’s Bites 1.0.0 (11)** for the physical-device review recording. Thi
 
 The Apple Developer app ID and widget extension both have `group.com.buckysbites.app` in their distribution profiles and in the signed executables. The main executable also has Sign in with Apple. The production migration ledger includes burger defaults, the campus café schema and saved menus, café closures, karma rank rings, nutrition scaling, and review safety and account deletion. The private reviewer login and the separate walkthrough login serve different purposes. Preserve the reviewer login for Apple.
 
-Install build 11 from the existing internal TestFlight group on a physical iPhone and iPad running their latest publicly released operating systems. Record the device models, OS versions and testing date, and check the Home Screen widget on both. [Apple’s TestFlight guidance](https://developer.apple.com/testflight/)
+Install build 13 from the existing internal TestFlight group on a physical iPhone and iPad running their latest publicly released operating systems. Record the device models, OS versions and testing date, and check the Home Screen widget on both. [Apple’s TestFlight guidance](https://developer.apple.com/testflight/)
 
 ## Set up the two diners before recording
 
 Use the existing **walkthrough password account** for the second diner. Its credentials are saved locally in the private outputs folder. Use a **separate disposable Apple identity** on the iPhone for the account you create and delete on camera. Keep the Apple reviewer login available throughout.
 
-1. For a repeatable meal, open **Menu → Benson**, switch **Today → Sample day · Nov 18, 2026**, and open **The Slice → Lunch → Slice - cheese pizza**. The archived listing shows 500 kcal. On December 2, the same food was present in production. A one-serving lunch entry saved successfully on the walkthrough account, and undo restored its original food log.
-2. The second diner had no public review on December 2. Shortly before filming, use the walkthrough account to log the pizza and publish a written review such as “QA walkthrough for the report and block controls.” Adding text makes it easy to identify. Find it in **Ratings → New**, then sign out of the walkthrough account before recording. This review will be visible to diners.
-3. When filming with the disposable Apple account, log the same pizza and write a different comment, such as “QA walkthrough for account deletion.” Report and block the **second diner’s** contribution. After deleting the disposable account, verify its own comment disappeared. After filming, an authorized moderator can hide the second diner’s QA review using the moderation control documented below.
+1. Open **Menu**, select **Today → Sample day · Dec 7, 2026**, then choose **Fresh Bytes → Tapas → Spiced shrimp**. The December 7 listing shows 550 kcal and names succotash as the side. The same food version is available in the production catalog for logging. [Fresh Bytes menu](https://scudining.cafebonappetit.com/cafe/fresh-bytes/2026-12-07/)
+2. The second diner had no public review on December 2. Shortly before filming, use the walkthrough account to log the spiced shrimp and publish a written review such as “QA walkthrough for the report and block controls.” Adding text makes it easy to identify. Find it in **Ratings → New**, then sign out of the walkthrough account before recording. This review will be visible to diners.
+3. When filming with the disposable Apple account, log the same spiced shrimp and write a different comment, such as “QA walkthrough for account deletion.” Report and block the **second diner’s** contribution. After deleting the disposable account, verify its own comment disappeared. After filming, an authorized moderator can hide the second diner’s QA review using the moderation control documented below.
 
 ## Physical recording
 
@@ -34,7 +35,7 @@ Start iOS Screen Recording from the Home Screen. Open Bucky’s Bites by tapping
 
 | Scene | What to show and verify |
 | --- | --- |
-| Launch and browse | Show first launch and onboarding, tap **Let’s eat**, open **Menu → Today → Sample day · Nov 18, 2026**, and select a kitchen and a dish. Show its available ingredients or nutrition. Fresh Bytes also has a saved illustrated menu outside service hours. |
+| Launch and browse | Show first launch and onboarding, tap **Let’s eat**, open **Menu → Today → Sample day · Dec 7, 2026**, and select a kitchen and a dish. Show its available ingredients or nutrition. The Fresh Bytes sample includes the published lunch service hours and eight tapas. |
 | Register and log in | Open **Me → Sign in → Sign in with Apple** using a fresh QA Apple identity and return to the app. Sign out, then sign back in to that same account. The private review username and password provide an alternative for the reviewer. |
 | Log and review a meal | Choose a catalog dish that offers **Add to today’s food**, select a portion and meal, save it, then show the entry in **Nutrition**. Open that dish’s **Reviews → Write a review**, choose stars and publish a clearly labeled QA contribution. A new review needs a log from the last 72 hours and is limited to one per dish in seven days. |
 | Report and block | Show a designated second QA diner’s review in **Ratings**. Open **Review options → Report review**, explain that it is a QA moderation check and submit. Verify the report appears in the private moderation queue. Choose **Block author** and verify the review disappears. Reopen the app and verify the block persists. In **Me → Privacy**, unblock the author and confirm their review reappears. |

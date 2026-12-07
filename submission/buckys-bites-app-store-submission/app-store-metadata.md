@@ -74,9 +74,9 @@ The app supports iPhone and iPad. App Store Connect has five en-US screenshots f
 | --- | --- |
 | Platform, primary language | iOS · English (U.S.) |
 | Bundle ID | com.buckysbites.app |
-| App Store draft / project release version | The App Store version is 1.0. The selected TestFlight build is 1.0.0 (11). |
+| App Store draft / project release version | The App Store version is 1.0. Build 11 is selected in the App Store draft. Use TestFlight 1.0.0 (13) for the recording. |
 | SKU / Apple ID | Keep the existing record’s SKU and Apple-assigned numeric ID. Both are visible under App Information. |
-| Build | On December 2, version 1.0 had build 11 selected. The build was valid and in internal TestFlight testing. The version item showed Ready for Review within the November 29 submission, which still showed Unresolved Issues. |
+| Build | On December 7, build 13 was available to the internal TestFlight group. Version 1.0 still had build 11 selected, and the review submission showed Unresolved Issues. [TestFlight build 13](https://appstoreconnect.apple.com/apps/6837031860/testflight/ios/57b41f9e-cbce-44ea-b96b-996ae1ac37fc) |
 | Price and availability | Suggested launch settings are Free and United States. Confirm price, territories, and tax category in the account. |
 | Release | App Store Connect is set to release automatically after approval. |
 | License agreement | Apple’s standard EULA unless the owner has a custom agreement. |
@@ -112,7 +112,7 @@ If you intend to launch in China mainland, open General → App Compliance befor
 | First name / Last name | Ayan / Chowdhary |
 | Email | A contact email is saved in the private App Review Information section. |
 | Phone number | A contact phone number is saved in the private App Review Information section. |
-| Notes | The saved build 11 notes match the packet. Add the device model, OS version and recording reference after testing. |
+| Notes | The saved build 11 notes match the packet. For build 13, update the sample date to December 7 and add the tested device, OS version and recording reference. |
 
 [Apple’s App Review access guidance](https://developer.apple.com/app-store/review/) · [Guideline 2.1](https://developer.apple.com/app-store/review/guidelines/#app-completeness)
 
@@ -122,7 +122,7 @@ The saved notes explain the app’s purpose, who it serves, how to access the de
 
 ### Release-build checks
 
-The replacement implements reporting, blocking and permanent account deletion, and includes public privacy, support and source links. Simulator tests covered guest browsing, blocking and unblocking, demo sign-in, the report form and the deletion confirmation. Production now has all seven required migrations. The remaining on-device checks use TestFlight build 11 on a physical iPhone and iPad. The walkthrough gives the recording sequence, expected results and supporting content records. [Physical-device walkthrough and QA evidence](review-qa/physical-device-walkthrough.md)
+The replacement implements reporting, blocking and permanent account deletion, and includes public privacy, support and source links. Simulator tests covered guest browsing, blocking and unblocking, demo sign-in, the report form and the deletion confirmation. Production includes the December 7 dining website migration. The remaining on-device checks use TestFlight build 13 on a physical iPhone and iPad. The walkthrough gives the recording sequence, expected results and supporting content records. [Physical-device walkthrough and QA evidence](review-qa/physical-device-walkthrough.md)
 
 ## App Privacy questionnaire draft
 
@@ -143,10 +143,10 @@ Treat account-associated entries above as linked to the user. No ad network or c
 
 Select user-generated content for public reviews and health or wellness topics for nutrition tracking and goal estimation. The app lets users post dish reviews and vote. No direct messaging, unrestricted in-app browser, ads, gambling, loot boxes, purchases, or parental controls were identified in the reviewed features. The About screen opens specific external sources. Assess the frequency of each content descriptor against the actual production feed. Apple calculates regional ratings from the completed questionnaire. [Apple age rating setup](https://developer.apple.com/help/app-store-connect/manage-app-information/set-an-app-age-rating/)
 
-## Resubmitting build 11
+## Resubmitting build 13
 
 On December 2 the saved demo login worked, the reviewer notes matched the packet, and all five iPhone and five iPad screenshots had finished processing. The marketing, support and privacy URLs opened. The private review attachment list was empty.
 
 1. Run the [physical-device walkthrough](review-qa/physical-device-walkthrough.md), attach the recording or provide a reviewer-accessible link, and update the private notes with the tested device details.
 2. Document the rights to the dining content and branding used in this version. Check that the chosen storefronts are covered. Pricing and storefront availability need confirmation in the account.
-3. Once the outstanding issues are resolved, open the existing submission in App Review and choose **Resubmit to App Review**. The saved release setting is automatic after approval. [Apple’s resubmission instructions](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/manage-a-submission-with-unresolved-issues)
+3. Select build 13 in the version 1.0 draft. Once the outstanding issues are resolved, open the existing submission in App Review and choose **Resubmit to App Review**. The saved release setting is automatic after approval. [Apple’s resubmission instructions](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/manage-a-submission-with-unresolved-issues)
