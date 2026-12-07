@@ -20,6 +20,14 @@ The Apple Developer app ID and widget extension both have `group.com.buckysbites
 
 Install build 11 from the existing internal TestFlight group on a physical iPhone and iPad running their latest publicly released operating systems. Record the device models, OS versions and testing date, and check the Home Screen widget on both. [Apple’s TestFlight guidance](https://developer.apple.com/testflight/)
 
+## Set up the two diners before recording
+
+Use the existing **walkthrough password account** for the second diner. Its credentials are saved locally in the private outputs folder. Use a **separate disposable Apple identity** on the iPhone for the account you create and delete on camera. Keep the Apple reviewer login available throughout.
+
+1. For a repeatable meal, open **Menu → Benson**, switch **Today → Sample day · Nov 18, 2026**, and open **The Slice → Lunch → Slice - cheese pizza**. The archived listing shows 500 kcal. On December 2, the same food was present in production. A one-serving lunch entry saved successfully on the walkthrough account, and undo restored its original food log.
+2. The second diner had no public review on December 2. Shortly before filming, use the walkthrough account to log the pizza and publish a written review such as “QA walkthrough for the report and block controls.” Adding text makes it easy to identify. Find it in **Ratings → New**, then sign out of the walkthrough account before recording. This review will be visible to diners.
+3. When filming with the disposable Apple account, log the same pizza and write a different comment, such as “QA walkthrough for account deletion.” Report and block the **second diner’s** contribution. After deleting the disposable account, verify its own comment disappeared. After filming, an authorized moderator can hide the second diner’s QA review using the moderation control documented below.
+
 ## Physical recording
 
 Start iOS Screen Recording from the Home Screen. Open Bucky’s Bites by tapping its icon with the recorder already running. Enable Focus and keep notifications, private email addresses, passwords and verification codes out of the recording. Use designated QA accounts for the two diners and a different private demo login for App Review.
@@ -44,4 +52,4 @@ The font and icon notices are included. Written clearance for the dining publish
 
 Authorized moderators can inspect `bites_reports`, hide an individual review with `bites_reviews.is_hidden`, or suspend posting with `bites_community_suspensions`. Use a designated QA contribution to demonstrate this workflow on the physical test device. [Apple’s user-generated content guideline](https://developer.apple.com/app-store/review/guidelines/#user-generated-content)
 
-After the physical QA, attach the device recording, update the draft notes with the tested model and OS, complete the content-rights documentation, and resubmit the selected build. [Apple’s submission workflow](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app-for-review/)
+After the physical QA, attach the device recording, update the draft notes with the tested model and OS, complete the content-rights documentation, and resubmit the selected build. [Apple’s submission workflow](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/manage-a-submission-with-unresolved-issues)

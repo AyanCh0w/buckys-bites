@@ -2,7 +2,7 @@
 
 English (U.S.) · first release · App Store Connect draft 1.0 · prepared November 19, 2026
 
-Start with Product page for paste-ready listing fields, Description for the public copy, and Notes for Review for Apple’s private reviewer notes. Media lists each upload. Complete the remaining account and release checks before choosing Add for Review.
+Start with Product page for paste-ready listing fields, Description for the public copy, and Notes for Review for Apple’s private reviewer notes. Media lists each upload. The remaining steps for the existing submission appear at the end of this guide.
 
 ## Product page
 
@@ -80,13 +80,13 @@ The app supports iPhone and iPad. App Store Connect has five en-US screenshots f
 | --- | --- |
 | Platform, primary language | iOS · English (U.S.) |
 | Bundle ID | com.buckysbites.app |
-| App Store draft / project release version | 1.0 / 1.0.0. Check which version train contains the processed build before selecting it. |
+| App Store draft / project release version | The App Store version is 1.0. The selected TestFlight build is 1.0.0 (11). |
 | SKU / Apple ID | Keep the existing record’s SKU and Apple-assigned numeric ID. Both are visible under App Information. |
-| Build | Version 1.0 currently has build 7 selected and is rejected. Select the signed replacement that passes the physical-device walkthrough. |
+| Build | On December 2, version 1.0 had build 11 selected. The build was valid and in internal TestFlight testing. The version item showed Ready for Review within the November 29 submission, which still showed Unresolved Issues. |
 | Price and availability | Suggested launch settings are Free and United States. Confirm price, territories, and tax category in the account. |
-| Release | Manual release suggested so launch timing stays with the owner. |
+| Release | App Store Connect is set to release automatically after approval. |
 | License agreement | Apple’s standard EULA unless the owner has a custom agreement. |
-| Seller and rights | Use the developer account’s legal identity. Confirm rights to display the SCU Dining content and use the supplied brand/artwork before answering the content-rights question. |
+| Seller and rights | The app record declares third-party content. The packet still needs clearance for dining content and SCU mascot branding. [Rights assessment](buckys-bites-app-store-submission/review-qa/content-rights.md) |
 | Encryption | app.json sets ITSAppUsesNonExemptEncryption to false. Confirm the archived binary and its shipped dependencies support that declaration. |
 | Accessibility | Claim only features tested across the release app. |
 | Regional declarations | Complete any storefront-specific questions presented for the chosen territories, including EU trader status if distributing there. |
@@ -99,7 +99,7 @@ The app supports iPhone and iPad. App Store Connect has five en-US screenshots f
 | App Clip / iMessage App | Leave empty. The project contains neither extension. |
 | Game Center | Leave off. |
 | Attachment | App Review requested a physical-device screen recording of the replacement. Reference it in the private Notes field. Include any applicable third-party authorization. |
-| App Store Version Release | Suggested choice: Manually release this version. After approval, use Release This Version when ready. |
+| App Store Version Release | Automatically release this version after approval, as saved on December 2. |
 | Previews, In-App Events, Custom Product Pages, Product Page Optimization, Nominations, Promo Codes | Optional marketing features. |
 | In-App Purchases / Subscriptions | No products identified for this release. |
 
@@ -118,7 +118,7 @@ If you intend to launch in China mainland, open General → App Compliance befor
 | First name / Last name | Ayan / Chowdhary |
 | Email | A contact email is saved in the private App Review Information section. |
 | Phone number | A contact phone number is saved in the private App Review Information section. |
-| Notes | The updated private draft is saved. Add the verified device recording and build details before resubmission. |
+| Notes | The saved build 11 notes match the packet. Add the device model, OS version and recording reference after testing. |
 
 [Apple’s App Review access guidance](https://developer.apple.com/app-store/review/) · [Guideline 2.1](https://developer.apple.com/app-store/review/guidelines/#app-completeness)
 
@@ -128,7 +128,7 @@ The private draft in App Store Connect covers the app’s audience, guest access
 
 ### Release-build checks
 
-The replacement implements reporting, blocking and permanent account deletion, and includes public privacy, support and source links. Simulator tests covered guest browsing, blocking and unblocking, demo sign-in, the report form and the deletion confirmation. The remaining checks require production deployment and the matching TestFlight build on a physical iPhone and iPad. The walkthrough gives the recording sequence, expected results and supporting content records. [Physical-device walkthrough and QA evidence](buckys-bites-app-store-submission/review-qa/physical-device-walkthrough.md)
+The replacement implements reporting, blocking and permanent account deletion, and includes public privacy, support and source links. Simulator tests covered guest browsing, blocking and unblocking, demo sign-in, the report form and the deletion confirmation. The production migrations have been applied. On-device checks use TestFlight build 11 on a physical iPhone and iPad. The walkthrough gives the recording sequence, expected results and supporting content records. [Physical-device walkthrough and QA evidence](buckys-bites-app-store-submission/review-qa/physical-device-walkthrough.md)
 
 ## App Privacy questionnaire draft
 
@@ -149,12 +149,10 @@ Treat account-associated entries above as linked to the user. No ad network or c
 
 Select user-generated content for public reviews and health or wellness topics for nutrition tracking and goal estimation. The app lets users post dish reviews and vote. No direct messaging, unrestricted in-app browser, ads, gambling, loot boxes, purchases, or parental controls were identified in the reviewed features. The About screen opens specific external sources. Assess the frequency of each content descriptor against the actual production feed. Apple calculates regional ratings from the completed questionnaire. [Apple age rating setup](https://developer.apple.com/help/app-store-connect/manage-app-information/set-an-app-age-rating/)
 
-## From draft to submission
+## Resubmitting build 11
 
-1. In General → App Information, confirm the public name, subtitle, categories, age questionnaire, and rights to any third-party content. In Trust & Safety → App Privacy, confirm and publish the privacy answers for the release build and enter the public policy URL. Confirm any agreements or applicable declarations flagged in your account.
-2. In Pricing and Availability, choose the launch price and storefronts. Address any applicable requests in App Compliance. Choose accessibility labels only for capabilities tested throughout the release app.
-3. Once the release build is ready, upload it using your existing EAS or Xcode workflow. For EAS, the project has a production build profile. The commands are `eas build --platform ios --profile production` and, after that build succeeds, `eas submit --platform ios --id <build-id>`. Select the existing app record during submission. Build upload and App Review submission are separate actions.
-4. In the iOS version, paste the listing, upload the device screenshots, select the processed build, and resolve its export-compliance questions. The current configuration declares exempt encryption. Confirm the binary and all included libraries before relying on that declaration. Supply documentation only if Apple’s workflow requires it.
-5. Complete reviewer access and contact information, paste the review notes, and choose the release option. Save, choose **Add for Review**, then open the App Review submission and choose **Submit for Review** when ready.
+On December 2 the saved demo login worked, the reviewer notes matched the packet, and all five iPhone and five iPad screenshots had finished processing. The marketing, support and privacy URLs opened. The private review attachment list was empty.
 
-[Apple’s submission workflow](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app-for-review/)
+1. Run the [physical-device walkthrough](buckys-bites-app-store-submission/review-qa/physical-device-walkthrough.md), attach the recording or provide a reviewer-accessible link, and update the private notes with the tested device details.
+2. Document the rights to the dining content and branding used in this version. Check that the chosen storefronts are covered. Pricing and storefront availability need confirmation in the account.
+3. Once the outstanding issues are resolved, open the existing submission in App Review and choose **Resubmit to App Review**. The saved release setting is automatic after approval. [Apple’s resubmission instructions](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/manage-a-submission-with-unresolved-issues)
